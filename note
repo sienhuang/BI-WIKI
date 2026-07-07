@@ -1,0 +1,162 @@
+"""
+uv run uvicorn app.main:app --reload --port 8100
+"""
+
+"""
+#######
+一会话 复用一个task 。。
+session 长任务多轮信息， 会话多RUN ，肯定不是的感觉，肯定也是一个任务接着一个任务的。
+event 
+seq -- 消息ID ，，
+
+add_put_event, redis里面的是task ， pg里面的是session。。
+
+LLM 透传 和 allowlist 怎么理解
+agent路由（多provider 又应该怎么理解这件事情）
+
+
+provider 无状态 gateway是有状态的。
+
+provider 维护映射？？？怎么理解
+provider 接口 + 
+
+协议 schema 
+
+1. 注意，configure里面获取providerConfig的的注册信息了。
+2.  
+
+
+ 两个关键设计(防 bug):                                                                                                                                                                                                                                                                                                      
+  - 先注册订阅、再补发历史:否则"补发历史"和"接收实时"之间的空档会漏事件。补发和实时之间用一个 seen 集合去重。                                                                                                                                                                                                                
+  - 心跳不在这做:交给 SSE 框架自带的 ping(保持长连接活着),让中转站逻辑保持单纯。
+
+curl -N -m 60 http://localhost:19001/v1/threads/thread-ae36c4900c71/runs/run-18419e10f90f/stream
+
+
+###直接先按照逻辑先操作
+1. 表格直接json 生成entity的逻辑
+2. 然后血缘直接生成图表的逻辑操作。硬性追踪。
+
+确定性渲染 + LLM 富化
+
+dwd_wefly_cpe_feature_stage_hi
+
+"""
+
+
+"""
+疑似重复:db_bytedance.gameserver_gameserver_login_plugin_check_hi ↔ db_bytedance.battleserver_battle_plugin_check_hi
+embedding 是怎样的东西。
+
+1. 添加血缘
+   那么应该如何添加呢。。
+2. 添加被使用次数 -- 以及最多的用户信息，
+3. 指标信息的添加。。
+
+
+其实没必要纠结这么多的东西。想要得到的结果太多了？
+1. 还不如直接提升搜索的准确度。。为什么我想要的信息出不来？
+2. 数据库表格的层级，也是有讲究的。
+3. 
+
+
+1. 区分项目
+2. 添加ETL任务信息，然后把信息权重加上。
+   1. 上游依赖
+   2. 查询被使用次数
+
+NL2SQL的时候，需要把权重给加上。。
+
+todo：
+1. 要做一个自动化的pipeline，然后自动加载不同的步骤和prompt信息。。
+   还有就是这些步骤和prompt理论上也是可以直接使用AI生成的。
+2. 同时应该是支持metric的搜索信息的。要跨不同的知识库获取不同的信息获取内容信息。
+3. 要整个流程都打通。而不是每个环节还是脱节的。
+
+目标：
+1. 直接获取到准备的表格
+2. 直接获取指标的计算公式。
+3. 在query的时候，能够推荐适合的表格。甚至能够直接优化整个过程
+4. 能够自动化实现整个ETL的过程。
+
+
+1. 环境权重档位
+
+weight的逻辑
+
+
+新页面 frontend/src/pages/Pipeline.tsx —— 侧边栏「Pipeline 配置」(ApiOutlined 图标,路由 /pipeline),按当前选中项目管理 ingest 的 prompt 和 recipe:
+
+Prompts 标签页
+- 下拉选 prompt:文档分析 / 文档生成 / 表富化 / 跨表知识;
+- 显示来源标签:项目覆盖(蓝)或 代码默认(未覆盖) + 版本号 v1;
+- 大文本框编辑 prompt 正文,提示可用占位变量 {purpose}/{schema}/{source_filename}/{existing_titles};
+- 「保存」= PUT(落新版本并置生效),「重载」= 重新拉取。
+
+Recipes 标签页
+- 下拉选 recipe:document / table-json;
+- JSON 编辑器展示/编辑 spec.steps(有序步骤),提示可用 step 名;
+- 保存前本地校验 JSON 合法 + steps 非空,再 PUT。
+
+接线:api/client.ts 加了 getPrompt/putPrompt/getRecipe/putRecipe;types.ts 加了 PromptResolved/RecipeResolved;App.tsx 加路由;Layout.tsx 加导航项。
+
+怎么用
+
+起前后端后,顶部选好项目 → 左侧「Pipeline 配置」:
+1. Prompts 页:选「文档分析」,改正文,保存 → 标签变「项目覆盖 v1」;
+2. Recipes 页:选 document,把 steps 里的 {"use":"analyze"} 删掉,保存;
+3. 去「来源导入」上传文件点生成 → 新 prompt / 新流程对下次 ingest 生效。
+
+这正好对应之前那 6 步 curl,全图形化了。后端这些接口已有测试覆盖(test_dynamic_pipeline.py 7 passed)。
+
+这次在 Pipeline 配置页的 Recipes 标签加了什么
+
+1. 「开关 classify LLM 兜底」按钮(⚡图标,在重载/保存旁):
+  - 点一下解析当前编辑框的 JSON,找到 classify 步,切换它的 llm_fallback;
+  - 开启时若没设 rule_threshold 就自动补 0.8;
+  - 回写到编辑框并提示「记得点保存」;
+  - JSON 不合法或没有 classify 步时给出明确提示,不会乱改。
+2. 提示文案(Alert 的 description)说明:
+  - 默认关闭(纯规则:表 JSON→table-json,其余→document);
+  - 模糊源想让小模型选路时的配置示例 {"use":"classify","llm_fallback":true,"rule_threshold":0.8};
+  - 规则置信 ≥ 阈值仍走规则不烧 token、LLM 结果按源签名缓存。
+
+用法
+
+Pipeline 配置 → Recipes → 选 document → 点「开关 classify LLM 兜底」→ 编辑框里的 classify 步就变成带 llm_fallback:true → 点「保存」即对下次 ingest 生效。再点一次即关闭。
+
+这次加了什么
+
+Pipeline 配置页新增第 3 个标签「取源连接」(frontend/src/pages/Pipeline.tsx 的 ConnectionsManager):
+
+- 左侧:新建连接
+  - JSON 配置编辑框,带示例占位(engine/host/port/db/user/scope);
+  - 也支持直接填完整 dsn;
+  - 密码环境变量名输入框(secret_ref,如 PG_PWD);不填明文密码;
+  - 「新建连接」按钮(本地校验 JSON 合法)。
+- 右侧:连接列表(表格)
+  - 显示 provider / engine / host / db / secret 变量名;
+  - 每行「introspect」按钮(⚡):点一下触发连库→建 Source→排队 ingest,完成弹「新建/变更 N 张表,已排队 ingest」;
+  - 删除按钮(带二次确认)。
+- 顶部提示:说明 db-introspect 的工作方式(连库→快照→Source→自动 ingest,增量未变跳过)和「不存明文密钥」。
+
+API client(client.ts + types.ts)加了 listConnections / createConnection / deleteConnection / introspect 和对应类型。
+
+完整可走的界面流程
+
+Pipeline 配置 → 取源连接 标签:
+1. 左边填配置(库地址 + scope.schemas)+ 密码变量名 → 新建连接;
+2. 右边列表里点该连接的「introspect」→ 后端连库读元数据、每张表生成快照 Source 并自动 ingest;
+3. 去「知识库」就能看到每张表一页(确定性渲染、全列无损)。
+
+▎ 前提:服务端装了对应同步 DB 驱动(如 psycopg2/pymysql)且密码已配在 secret_ref 指向的环境变量里。连不上时按钮会弹出后端返回的错误(502)。
+
+至此 P1+P2+P3 的后端与前端都齐了:动态 pipeline 框架、prompt/recipe DB 可配 + 配置页、classify 规则+LLM 兜底、db-introspect 取源 + 连接管理页。后端 151 passed(唯一失败是无关的既有 _auto_weight 用例),前端 tsc 全绿。
+
+要我把前端 dev server 跑起来截图确认这三个标签的整体样式吗?或者继续做 §6.1 的血缘驱动 / db-introspect 专属 recipe?
+
+
+"""
+"""
+sudo tcpdump -i en0 -w claude-traffic.pcap host api.anthropic.com
+"""

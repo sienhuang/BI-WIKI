@@ -1,0 +1,1807 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 2,
+  "of": 59,
+  "offset": 20,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1288:增量下载完成率:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1288,
+   "endLine": 1330,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&包体&登录",
+   "title": "增量下载完成率",
+   "key": "download_complete_rate",
+   "chartId": "ov_se_network_downloadcompleterate",
+   "hint": "(T日增量下载完成角色数 + T日增量下载未完成但 [T+1: T+2] 首次登录时增量下载完成的角色数）/ (T日登录总角色数) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['download_complete_cnt'])/cast(sum(indicator_map['download_login_cnt']) as decimal(38,0))",
+     "alias": "增量下载完成率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1331:增量包体大小:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1331,
+   "endLine": 1407,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&包体&登录",
+   "title": "增量包体大小",
+   "key": "packageSize",
+   "chartId": "ov_se_network_packageSize",
+   "hint": "每日玩家的增量包体中位数 单位为G，数据可计算最早时间为 2023-07-01",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300017",
+   "measures": [
+    {
+     "col": "sum(indicator_map['gamepackage_size'])/1024",
+     "alias": "增量包体大小",
+     "function": "trim",
+     "type": "G",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['gamepackage_size_16g'])/1024",
+     "alias": "存储0～16G手机",
+     "function": "trim",
+     "type": "G",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['gamepackage_size_32g'])/1024",
+     "alias": "存储16～32G手机",
+     "function": "trim",
+     "type": "G",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['gamepackage_size_64g'])/1024",
+     "alias": "存储32～64G手机",
+     "function": "trim",
+     "type": "G",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['gamepackage_size_64g_more'])/1024",
+     "alias": "存储大于64G手机",
+     "function": "trim",
+     "type": "G",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1408:登录转化率:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1408,
+   "endLine": 1450,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&包体&登录",
+   "title": "登录转化率",
+   "key": "login",
+   "chartId": "ov_se_network_login",
+   "hint": "（进入主城看到主界面角色数）/（点击MLBB图标角色数）*100%；数据可计算最早时间为 2024-09-19",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['login_sucess_cnt'])/cast(sum(indicator_map['login_auth_cnt']) as decimal(38,0))",
+     "alias": "登录转化率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1457:赛季人均在线时长:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1457,
+   "endLine": 1507,
+   "source": "SecondaryIndicators",
+   "tab": "experience",
+   "tabName": "体验",
+   "title": "赛季人均在线时长",
+   "key": "online_duration_avg",
+   "chartId": "ov_se_experience_onlinedurationavg",
+   "hint": "赛季指标不受日期筛选器控制，且以赛季前80天作为计算窗口期\n(总赛季累计在线时长) / (总赛季活跃玩家) 单位为分钟",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['season_active_cnt'])",
+     "alias": "总赛季活跃玩家",
+     "function": "trim"
+    },
+    {
+     "col": "sum(indicator_map['season_online_dur'])/cast(sum(indicator_map['season_active_cnt']) as decimal(38,0))",
+     "alias": "赛季人均在线时长",
+     "function": "trim",
+     "type": "分钟"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": [
+      [
+       "<expr:...SEASON_MONTHLY_DATE_RANGE>"
+      ]
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "<ref:appName>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "<ref:date_type>"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1508:新增玩家30日段位达成率:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1508,
+   "endLine": 1558,
+   "source": "SecondaryIndicators",
+   "tab": "experience",
+   "tabName": "体验",
+   "title": "新增玩家30日段位达成率",
+   "key": "ranklevel_complete_rate",
+   "chartId": "ov_se_experience_ranklevelcompleterate",
+   "hint": "新增玩家30日[大师/宗师]段位达成率:(纯净新增玩家注册后30日内[大师/宗师]及以上段位达成玩家)/(当日新增注册玩家数)*100%\n数据更新周期为T+29",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['ranklevel_master_cnt'])/cast(sum(indicator_map['pure_register_cnt']) as decimal(38,0))",
+     "alias": "新增玩家30日大师段位达成率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['ranklevel_grandmaster_cnt'])/cast(sum(indicator_map['pure_register_cnt']) as decimal(38,0))",
+     "alias": "新增玩家30日宗师段位达成率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts:1559:平衡局占比:mlbb:period",
+   "file": "src/views/BusinessOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1559,
+   "endLine": 1603,
+   "source": "SecondaryIndicators",
+   "tab": "experience",
+   "tabName": "体验",
+   "title": "平衡局占比",
+   "key": "balance_rate",
+   "chartId": "ov_se_experience_balancerate",
+   "hint": "排位匹配战斗中，在“跌宕、翻盘、碾压、小优、均衡”范围内，标签不为“碾压”的对局场数占比；数据可计算最早时间为 2024-02-14",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300017",
+   "measures": [
+    {
+     "col": "sum(indicator_map['balance_cnt'])/cast(sum(indicator_map['balance_battle_cnt']) as decimal(38,0))",
+     "alias": "平衡局占比",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/BusinessOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 124,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    },
+    "enabledSpel": true,
+    "format": "mlbb_overview_dynamic_data_formatter",
+    "preFormat": "mlbb_overview_dynamic_data_secondary_cube_pre_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:23:日均DAU:mlbb:indicator",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 23,
+   "endLine": 95,
+   "source": "IndicatorCardConfig",
+   "title": "日均DAU",
+   "key": "active_cnt",
+   "chartId": "ov_in_activecnt",
+   "hint": "(所选日期按天活跃玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:23:日均DAU:mlbb:period",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 23,
+   "endLine": 95,
+   "source": "IndicatorCardConfig",
+   "title": "日均DAU",
+   "key": "active_cnt",
+   "chartId": "ov_in_activecnt",
+   "hint": "(所选日期按天活跃玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:96:日均收入金额:mlbb:indicator",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 96,
+   "endLine": 178,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "chartId": "ov_in_payamt",
+   "hint": "所选日期的日均收入金额",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:96:日均收入金额:mlbb:period",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 96,
+   "endLine": 178,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "chartId": "ov_in_payamt",
+   "hint": "所选日期的日均收入金额",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:179:日均新增玩家数:mlbb:indicator",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 179,
+   "endLine": 253,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "chartId": "ov_in_registercnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:179:日均新增玩家数:mlbb:period",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 179,
+   "endLine": 253,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "chartId": "ov_in_registercnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:254:纯净新增留存:mlbb:indicator",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 254,
+   "endLine": 371,
+   "source": "IndicatorCardConfig",
+   "title": "纯净新增留存",
+   "key": "pure_reten_day",
+   "chartId": "ov_in_pureretenday",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pure_reten_day2)/sum(pure_reten_day2_total) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day7)/sum(pure_reten_day7_total) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day30)/sum(pure_reten_day30_total) * 100",
+     "alias": "num_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "retention",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:254:纯净新增留存:mlbb:period",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 254,
+   "endLine": 371,
+   "source": "IndicatorCardConfig",
+   "title": "纯净新增留存",
+   "key": "pure_reten_day",
+   "chartId": "ov_in_pureretenday",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pure_reten_day2)/sum(pure_reten_day2_total)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day7)/sum(pure_reten_day7_total)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day30)/sum(pure_reten_day30_total)",
+     "alias": "value_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "retention",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:372:日均回流玩家数:mlbb:indicator",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 372,
+   "endLine": 448,
+   "source": "IndicatorCardConfig",
+   "title": "日均回流玩家数",
+   "key": "recurring_cnt_30days",
+   "chartId": "ov_in_recurringcnt30days",
+   "hint": "(所选日期按天回流玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessOverview/const.ts:372:日均回流玩家数:mlbb:period",
+   "file": "src/views/BusinessOverview/const.ts",
+   "startLine": 372,
+   "endLine": 448,
+   "source": "IndicatorCardConfig",
+   "title": "日均回流玩家数",
+   "key": "recurring_cnt_30days",
+   "chartId": "ov_in_recurringcnt30days",
+   "hint": "(所选日期按天回流玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessRealTime/Component/SecondaryIndicators/const.ts:17:网络满足率:mlbb:period",
+   "file": "src/views/BusinessRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 17,
+   "endLine": 64,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "网络满足率",
+   "key": "network_fill_rate",
+   "chartId": "rt_se_network_networkfillrate",
+   "hint": "一局比赛中ping值跳跃到100ms以上的次数占总体ping次数的占比小于等于5%的场次的占比",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300366",
+   "measures": [
+    {
+     "col": "IF(sum(network_fm_day_cnt) = 0, 0, sum(network_fz_day_cnt)/sum(network_fm_day_cnt))",
+     "alias": "网络满足率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessRealTime/Component/SecondaryIndicators/const.ts:66:匹配成功率:mlbb:period",
+   "file": "src/views/BusinessRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 66,
+   "endLine": 113,
+   "source": "SecondaryIndicators",
+   "tab": "match",
+   "tabName": "匹配",
+   "title": "匹配成功率",
+   "key": "match_success_rate",
+   "chartId": "rt_se_match_matchsuccessrate",
+   "hint": "匹配成功的战局 / 总匹配战局 * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300366",
+   "measures": [
+    {
+     "col": "IF(sum(match_fm_day_cnt) = 0, 0, sum(match_fz_day_cnt)/sum(match_fm_day_cnt))",
+     "alias": "匹配成功率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/BusinessRealTime/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/BusinessRealTime/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 119,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    },
+    "enabledSpel": true,
+    "format": "mlbb_realtime_dynamic_data_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

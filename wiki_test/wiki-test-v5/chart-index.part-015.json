@@ -1,0 +1,1644 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 15,
+  "of": 59,
+  "offset": 280,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:102:日均新增玩家数:tgame:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 102,
+   "endLine": 144,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "(所选日期按天新增玩家数加和)/(所选日期的总天数)",
+   "scope": "tgame",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:102:日均新增玩家数:aoz:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 102,
+   "endLine": 144,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "(所选日期按天新增玩家数加和)/(所选日期的总天数)",
+   "scope": "aoz",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:102:日均新增玩家数:aoz:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 102,
+   "endLine": 144,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "(所选日期按天新增玩家数加和)/(所选日期的总天数)",
+   "scope": "aoz",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:102:日均新增玩家数:wefly5:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 102,
+   "endLine": 144,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "(所选日期按天新增玩家数加和)/(所选日期的总天数)",
+   "scope": "wefly5",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:102:日均新增玩家数:wefly5:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 102,
+   "endLine": 144,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "(所选日期按天新增玩家数加和)/(所选日期的总天数)",
+   "scope": "wefly5",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:tgame:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "tgame",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:tgame:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "tgame",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:aoz:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "aoz",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:aoz:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "aoz",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:wefly5:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "wefly5",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:145:日均收入金额:wefly5:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 145,
+   "endLine": 189,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "hint": "(所选日期按天收入金额加和)/(所选日期的总天数)",
+   "scope": "wefly5",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:tgame:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "tgame",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:tgame:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "tgame",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:aoz:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "aoz",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:aoz:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "aoz",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:wefly5:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "wefly5",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:190:ARPU:wefly5:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 190,
+   "endLine": 220,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(所选日期按天收入金额加和)/(所选日期按天活跃玩家数加和)",
+   "scope": "wefly5",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:222:新增留存:tgame:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 222,
+   "endLine": 284,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "tgame",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300172",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_2)/sum(register_reten_cnt_2_total) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_7)/sum(register_reten_cnt_7_total) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:222:新增留存:tgame:period",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 222,
+   "endLine": 284,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "tgame",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300172",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_2)/sum(register_reten_cnt_2_total)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_7)/sum(register_reten_cnt_7_total)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaOverview/const.ts:222:新增留存:aoz:indicator",
+   "file": "src/views/CommonOverseaOverview/const.ts",
+   "startLine": 222,
+   "endLine": 284,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "aoz",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300172",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_2)/sum(register_reten_cnt_2_total) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_7)/sum(register_reten_cnt_7_total) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  }
+ ]
+}

@@ -1,0 +1,1847 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 10,
+  "of": 59,
+  "offset": 180,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:77:DAU:lovania_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 77,
+   "endLine": 116,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "lovania_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_active_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:77:DAU:sgame_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 77,
+   "endLine": 116,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "sgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:77:DAU:sgame_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 77,
+   "endLine": 116,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "sgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_active_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:117:新增玩家数:lovania_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 117,
+   "endLine": 158,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "lovania_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:117:新增玩家数:lovania_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 117,
+   "endLine": 158,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "lovania_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_register_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:117:新增玩家数:sgame_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 117,
+   "endLine": 158,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "sgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:117:新增玩家数:sgame_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 117,
+   "endLine": 158,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "sgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_register_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:159:收入金额:lovania_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 159,
+   "endLine": 200,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "lovania_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:159:收入金额:lovania_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 159,
+   "endLine": 200,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "lovania_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_pay_amt/100",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:159:收入金额:sgame_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 159,
+   "endLine": 200,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "sgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:159:收入金额:sgame_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 159,
+   "endLine": 200,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "sgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "point_pay_amt/100",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:201:ARPU:lovania_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 201,
+   "endLine": 239,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "lovania_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:201:ARPU:lovania_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 201,
+   "endLine": 239,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "lovania_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "sum(point_pay_amt)/100/sum(point_active_cnt)",
+     "alias": "bar_value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:201:ARPU:sgame_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 201,
+   "endLine": 239,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "sgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:201:ARPU:sgame_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 201,
+   "endLine": 239,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "sgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "sum(point_pay_amt)/100/sum(point_active_cnt)",
+     "alias": "bar_value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:241:新增留存:lovania_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 241,
+   "endLine": 301,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "lovania_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "sum(register_reten2)/sum(register_cnt_yd) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 4
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten7)/sum(register_cnt_7d) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:241:新增留存:lovania_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 241,
+   "endLine": 301,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "lovania_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "sum(register_reten2)/sum(register_cnt_yd)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten7)/sum(register_cnt_7d)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:241:新增留存:sgame_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 241,
+   "endLine": 301,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "sgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300364",
+   "measures": [
+    {
+     "col": "sum(register_reten2)/sum(register_cnt_yd) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 4
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten7)/sum(register_cnt_7d) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:241:新增留存:sgame_cn:period",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 241,
+   "endLine": 301,
+   "source": "IndicatorCardConfig",
+   "title": "新增留存",
+   "key": "new_retention",
+   "scope": "sgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300365",
+   "measures": [
+    {
+     "col": "sum(register_reten2)/sum(register_cnt_yd)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_reten7)/sum(register_cnt_7d)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonCnRealTime/const.ts:302:在线:lovania_cn:indicator",
+   "file": "src/views/CommonCnRealTime/const.ts",
+   "startLine": 302,
+   "endLine": 371,
+   "source": "IndicatorCardConfig",
+   "title": "在线",
+   "key": "online",
+   "scope": "lovania_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300405",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "pcu",
+     "function": "max",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "acu",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  }
+ ]
+}

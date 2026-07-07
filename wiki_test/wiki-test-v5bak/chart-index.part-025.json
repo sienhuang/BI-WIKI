@@ -1,0 +1,2263 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 25,
+  "of": 59,
+  "offset": 480,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:20:战场满意度:mlbb:period",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 20,
+   "endLine": 91,
+   "source": "IndicatorCardConfig",
+   "title": "战场满意度",
+   "key": "meas_value",
+   "chartId": "ex_in_measvalue",
+   "hint": "每个赛季版本问卷中，对于战场现状表示满意的人群占比；长周期筛选下展示最近一次得分；由于指标计算为黑盒，无法按区域聚合，数据将不受区域筛选器影响，但受国家筛选器影响",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300113",
+   "measures": [
+    {
+     "col": "meas_value",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "enabledSpel": true,
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:92:人均在线时长:mlbb:indicator",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 92,
+   "endLine": 163,
+   "source": "IndicatorCardConfig",
+   "title": "人均在线时长",
+   "key": "online_dur",
+   "chartId": "ex_in_onlinedur",
+   "hint": "玩家人均在线时长，单位为分钟",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300116",
+   "measures": [
+    {
+     "col": "sum(online_dur)/sum(active_cnt)/60",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:92:人均在线时长:mlbb:period",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 92,
+   "endLine": 163,
+   "source": "IndicatorCardConfig",
+   "title": "人均在线时长",
+   "key": "online_dur",
+   "chartId": "ex_in_onlinedur",
+   "hint": "玩家人均在线时长，单位为分钟",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300116",
+   "measures": [
+    {
+     "col": "sum(online_dur)/sum(active_cnt)/60",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:164:开黑率:mlbb:indicator",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 164,
+   "endLine": 245,
+   "source": "IndicatorCardConfig",
+   "title": "开黑率",
+   "key": "day_black_cnt_rate",
+   "chartId": "ex_in_dayblackcntrate",
+   "hint": "处于开黑状态的人员及其相应战斗总场次 / 所有人员的战斗总场次 * 100%",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(day_black_cnt_country_fz)/sum(day_battle_cnt_country_fm) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:164:开黑率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 164,
+   "endLine": 245,
+   "source": "IndicatorCardConfig",
+   "title": "开黑率",
+   "key": "day_black_cnt_rate",
+   "chartId": "ex_in_dayblackcntrate",
+   "hint": "处于开黑状态的人员及其相应战斗总场次 / 所有人员的战斗总场次 * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(day_black_cnt_country_fz)/sum(day_battle_cnt_country_fm)",
+     "alias": "day_black_per_round_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(day_battle_black_num_country_fz)/sum(day_battle_num_country_fm)",
+     "alias": "day_black_per_person_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:246:匹配体验平均分:mlbb:indicator",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 246,
+   "endLine": 320,
+   "source": "IndicatorCardConfig",
+   "title": "匹配体验平均分",
+   "key": "match_exp_matchid_socre",
+   "chartId": "ex_in_matchexpmatchidsocre",
+   "hint": "因AIAD业务迁移，匹配体验平均分指标有效日期从2024-02-29开始",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(match_exp_matchid_socre_array)/sum(match_exp_match_num_array)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:246:匹配体验平均分:mlbb:period",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 246,
+   "endLine": 320,
+   "source": "IndicatorCardConfig",
+   "title": "匹配体验平均分",
+   "key": "match_exp_matchid_socre",
+   "chartId": "ex_in_matchexpmatchidsocre",
+   "hint": "因AIAD业务迁移，匹配体验平均分指标有效日期从2024-02-29开始",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(match_exp_matchid_socre_array)/sum(match_exp_match_num_array)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/CascaderTable/const.ts:22:国家区域:mlbb:table",
+   "file": "src/views/IncomeOverview/Component/CascaderTable/const.ts",
+   "startLine": 22,
+   "endLine": 161,
+   "source": "CascaderTable",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300343",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$/100",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "acc_pay_amt",
+     "function": "sum"
+    },
+    {
+     "col": "pay_cnt",
+     "alias": "pay_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    {
+     "headerName": "收入金额占比",
+     "field": "acc_pay_amt_ratio",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 140,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "累计收入金额",
+     "field": "acc_pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 150,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均收入金额",
+     "field": "pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 140,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额日期对比",
+       "field": "compare_pay_amt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额波动贡献度",
+       "field": "pay_amt_contribute_rate",
+       "minWidth": 180
+      }
+     ]
+    },
+    {
+     "headerName": "日均充值玩家数",
+     "field": "pay_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数日期对比",
+       "field": "compare_pay_cnt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数波动贡献度",
+       "field": "pay_cnt_contribute_rate",
+       "minWidth": 200
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "income_overview_drill_region_country",
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/CascaderTable/const.ts:162:付费等级:mlbb:table",
+   "file": "src/views/IncomeOverview/Component/CascaderTable/const.ts",
+   "startLine": 162,
+   "endLine": 312,
+   "source": "CascaderTable",
+   "tabName": "付费等级",
+   "title": "付费等级",
+   "key": "pay_grade",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300090",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$/100",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "acc_pay_amt",
+     "function": "sum"
+    },
+    {
+     "col": "pay_cnt",
+     "alias": "pay_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "pay_grade",
+     "alias": "pay_grade",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "pay_grade",
+       "minWidth": 160,
+       "alignLeft": true,
+       "cellRendererParams": {
+        "showRadio": false
+       }
+      }
+     ]
+    },
+    {
+     "headerName": "收入金额占比",
+     "field": "pay_amt_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 140,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "累计收入金额",
+     "field": "acc_pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 150,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均收入金额",
+     "field": "pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额日期对比",
+       "field": "compare_pay_amt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额波动贡献度",
+       "field": "pay_amt_contribute_rate",
+       "minWidth": 200
+      }
+     ]
+    },
+    {
+     "headerName": "日均充值玩家数",
+     "field": "pay_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数日期对比",
+       "field": "compare_pay_cnt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数波动贡献度",
+       "field": "pay_cnt_contribute_rate",
+       "minWidth": 200
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "income_overview_drill_pay_grade",
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/CascaderTable/const.ts:313:付费项目:mlbb:table",
+   "file": "src/views/IncomeOverview/Component/CascaderTable/const.ts",
+   "startLine": 313,
+   "endLine": 464,
+   "source": "CascaderTable",
+   "tabName": "付费项目",
+   "title": "付费项目",
+   "key": "pay_iap",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300093",
+   "measures": [
+    {
+     "col": "sum(pay_iap_amt)/sum(cast(pay_amt_total as decimal(38,0)))",
+     "alias": "pay_amt_rate",
+     "function": "parentheses"
+    },
+    {
+     "col": "pay_iap_amt/100",
+     "alias": "acc_pay_iap_amt",
+     "function": "sum"
+    },
+    {
+     "col": "pay_iap_amt/100",
+     "alias": "pay_iap_amt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_iap_cnt",
+     "alias": "pay_iap_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "pay_iap",
+     "alias": "pay_iap",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "pay_iap",
+       "minWidth": 200,
+       "alignLeft": true,
+       "cellRendererParams": {
+        "showRadio": false
+       }
+      }
+     ]
+    },
+    {
+     "headerName": "收入金额占比",
+     "field": "pay_amt_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 140,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "累计收入金额",
+     "field": "acc_pay_iap_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 150,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均收入金额",
+     "field": "pay_iap_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额日期对比",
+       "field": "compare_pay_iap_amt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额波动贡献度",
+       "field": "pay_iap_amt_contribute_rate",
+       "minWidth": 180
+      }
+     ]
+    },
+    {
+     "headerName": "日均充值玩家数",
+     "field": "pay_iap_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数日期对比",
+       "field": "compare_pay_iap_cnt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数波动贡献度",
+       "field": "pay_iap_cnt_contribute_rate",
+       "minWidth": 200
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/CascaderTable/const.ts:488:分国家数据:mlbb:table",
+   "file": "src/views/IncomeOverview/Component/CascaderTable/const.ts",
+   "startLine": 488,
+   "endLine": 642,
+   "source": "CascaderTable",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300344",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$/100",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "acc_pay_amt",
+     "function": "sum"
+    },
+    {
+     "col": "pay_cnt",
+     "alias": "pay_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    {
+     "headerName": "收入金额占比",
+     "field": "acc_pay_amt_ratio",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 140,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "累计收入金额",
+     "field": "acc_pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 150,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均收入金额",
+     "field": "pay_amt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 140,
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额日期对比",
+       "field": "compare_pay_amt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均收入金额波动贡献度",
+       "field": "pay_amt_contribute_rate",
+       "minWidth": 180
+      }
+     ]
+    },
+    {
+     "headerName": "日均充值玩家数",
+     "field": "pay_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 130,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数日期对比",
+       "field": "compare_pay_cnt_rate",
+       "minWidth": 180,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日均充值玩家数波动贡献度",
+       "field": "pay_cnt_contribute_rate",
+       "minWidth": 200
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "income_overview_drill_region_country",
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:22:ARPU:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 22,
+   "endLine": 62,
+   "source": "SecondaryIndicators",
+   "tab": "recharge",
+   "tabName": "充值能力",
+   "title": "ARPU",
+   "key": "arpu",
+   "chartId": "io_se_recharge_arpu",
+   "hint": "(当日充值总美金额)/(当日活跃玩家数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "ARPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:63:ARPPU:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 63,
+   "endLine": 103,
+   "source": "SecondaryIndicators",
+   "tab": "recharge",
+   "tabName": "充值能力",
+   "title": "ARPPU",
+   "key": "arppu",
+   "chartId": "io_se_recharge_arppu",
+   "hint": "(当天总充值美金金额) / (当天充值的玩家数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "ARPPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:104:历史充值DAU:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 104,
+   "endLine": 144,
+   "source": "SecondaryIndicators",
+   "tab": "recharge",
+   "tabName": "充值能力",
+   "title": "历史充值DAU",
+   "key": "his_pay_active_cnt",
+   "chartId": "io_se_recharge_hispayactivecnt",
+   "hint": "当日活跃且历史有过充值的玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(his_pay_active_cnt)",
+     "alias": "历史充值DAU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:151:月度充值渗透率:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 151,
+   "endLine": 198,
+   "source": "SecondaryIndicators",
+   "tab": "recharge_penetration",
+   "tabName": "充值渗透率",
+   "title": "月度充值渗透率",
+   "key": "2usd_pay_cnt",
+   "chartId": "io_se_rechargepenetration_2usdpaycnt",
+   "hint": "月度指标不受日期筛选器控制;\n月度付费玩家数：当前筛选档位对应的自然月去重累计付费人数；\n月度渗透率：自然月粒度下，（月度付费玩家数 / MAU）* 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300254",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "月度付费玩家数",
+     "function": "parentheses"
+    },
+    {
+     "col": "sum(pay_cnt_month)/sum(active_cnt)",
+     "alias": "月度渗透率",
+     "function": "parentheses",
+     "type": "%"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "getCommonMonthlyFixedFilters",
+    "args": []
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:199:充值渗透率:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 199,
+   "endLine": 240,
+   "source": "SecondaryIndicators",
+   "tab": "recharge_penetration",
+   "tabName": "充值渗透率",
+   "title": "充值渗透率",
+   "key": "pay_cnt",
+   "chartId": "io_se_rechargepenetration_paycnt",
+   "hint": "(当天充值的玩家数) / (当天活跃玩家数) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "充值渗透率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:241:新增玩家充值渗透率:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 241,
+   "endLine": 282,
+   "source": "SecondaryIndicators",
+   "tab": "recharge_penetration",
+   "tabName": "充值渗透率",
+   "title": "新增玩家充值渗透率",
+   "key": "active_register_pay_30d_cnt",
+   "chartId": "io_se_rechargepenetration_activeregisterpay30dcnt",
+   "hint": "(当日活跃且新增第30天且30天内充值过的玩家)/(当日活跃且新增第30天的玩家) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(active_register_pay_30d_cnt)/sum(active_register_30d_cnt)",
+     "alias": "新增满30天玩家充值渗透率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:283:近30日充值渗透率:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 283,
+   "endLine": 324,
+   "source": "SecondaryIndicators",
+   "tab": "recharge_penetration",
+   "tabName": "充值渗透率",
+   "title": "近30日充值渗透率",
+   "key": "active_pay_30d_cnt",
+   "chartId": "io_se_rechargepenetration_activepay30dcnt",
+   "hint": "(当日活跃且最近30天内充值过的玩家)/(当日DAU) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(active_pay_30d_cnt)/sum(active_cnt)",
+     "alias": "近30日充值渗透率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:331:钻石产出&消耗:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 331,
+   "endLine": 385,
+   "source": "SecondaryIndicators",
+   "tab": "diamond",
+   "tabName": "钻石产销",
+   "title": "钻石产出&消耗",
+   "key": "add_diamond_amt",
+   "chartId": "io_se_diamond_adddiamondamt",
+   "hint": "钻石产出：当日系统产出的钻石数量，包含用户充值、GM发钻等，与金额类型无关；\n钻石消耗：当日用户消耗的钻石数量，包含皮肤/英雄购买、星光、抽奖等，与金额类型无关；",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(add_diamond_amt)",
+     "alias": "钻石产出",
+     "type": "int",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(sub_diamond_amt)",
+     "alias": "钻石消耗",
+     "type": "int",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(add_diamond_amt-sub_diamond_amt)",
+     "alias": "bar_差值",
+     "type": "int",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:386:邮件发钻:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 386,
+   "endLine": 427,
+   "source": "SecondaryIndicators",
+   "tab": "diamond",
+   "tabName": "钻石产销",
+   "title": "邮件发钻",
+   "key": "add_diamond_email_amt",
+   "chartId": "io_se_diamond_adddiamondemailamt",
+   "hint": "当日邮件发出的钻石数量，包含公司内发钻、用户补偿等，与金额类型无关",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(add_diamond_email_amt)",
+     "alias": "邮件发钻",
+     "type": "int",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

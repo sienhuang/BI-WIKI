@@ -1,0 +1,1870 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 48,
+  "of": 59,
+  "offset": 940,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/WeflyCnRealTime/Component/CascaderTable/const_countries.ts:437:渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 437,
+   "endLine": 437,
+   "source": "CascaderTable",
+   "tab": "arppu",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300284",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "wefly_realtime_overview_sub_channel_top10_by_dau"
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts:110:在线时长:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 110,
+   "endLine": 155,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "在线",
+   "title": "在线时长",
+   "key": "online_dur",
+   "hint": "累计人均在线时长，单位为分钟 (从零点起至该时刻登出玩家的在线时长总和 ÷ 同期活跃玩家数)",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300282",
+   "measures": [
+    {
+     "col": "if(sum(active_cnt) = 0, 0 , sum(online_dur)/sum(active_cnt)/60)",
+     "alias": "在线时长",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts:157:PCU & ACU:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 157,
+   "endLine": 210,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "在线",
+   "title": "PCU & ACU",
+   "key": "online",
+   "hint": "PCU：每5分钟的最大同时在线玩家数；\nACU：每5分钟的平均同时在线玩家数；\n当全局筛选选择渠道或城市或剔除刷号选择「剔除刷号用户」时该看板数据不做展示",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300280",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "PCU",
+     "function": "max",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "ACU",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts:212:新增玩家:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 212,
+   "endLine": 254,
+   "source": "SecondaryIndicators",
+   "tab": "register_reten_cnt",
+   "tabName": "留存",
+   "title": "新增玩家",
+   "key": "register_reten_cnt",
+   "hint": "除最近一天为截止服务器时间的实时留存外，其余日期均为当天完整留存",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300278",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_1)",
+     "alias": "新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/Component/TableCard/const.ts:14:指标汇总:wefly_cn:table",
+   "file": "src/views/WeflyCnRealTime/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 116,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    },
+    {
+     "col": "city",
+     "alias": "city",
+     "function": ""
+    },
+    {
+     "col": "sub_channel",
+     "alias": "sub_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "province_key",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "城市",
+     "field": "city",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    },
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "wefly_cn"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:81:DAU:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 81,
+   "endLine": 138,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:81:DAU:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 81,
+   "endLine": 138,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300273",
+   "measures": [
+    {
+     "col": "point_active_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:139:新增玩家数:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 139,
+   "endLine": 195,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:139:新增玩家数:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 139,
+   "endLine": 195,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300274",
+   "measures": [
+    {
+     "col": "point_register_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:196:收入金额:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 196,
+   "endLine": 252,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:196:收入金额:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 196,
+   "endLine": 252,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "hint": "玩家充值金额，单位为元",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300274",
+   "measures": [
+    {
+     "col": "point_pay_amt/100",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:253:付费玩家数:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 253,
+   "endLine": 309,
+   "source": "IndicatorCardConfig",
+   "title": "付费玩家数",
+   "key": "pay_cnt",
+   "hint": "有付费行为的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "pay_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:253:付费玩家数:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 253,
+   "endLine": 309,
+   "source": "IndicatorCardConfig",
+   "title": "付费玩家数",
+   "key": "pay_cnt",
+   "hint": "有付费行为的去重玩家数",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300288",
+   "measures": [
+    {
+     "col": "point_pay_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:310:付费率:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 310,
+   "endLine": 355,
+   "source": "IndicatorCardConfig",
+   "title": "付费率",
+   "key": "pay_cnt_rate",
+   "hint": "付费玩家数 / 活跃玩家数 * 100%",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:310:付费率:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 310,
+   "endLine": 355,
+   "source": "IndicatorCardConfig",
+   "title": "付费率",
+   "key": "pay_cnt_rate",
+   "hint": "付费玩家数 / 活跃玩家数 * 100%",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300274",
+   "measures": [
+    {
+     "col": "sum(point_pay_cnt)/sum(point_active_cnt)",
+     "alias": "bar_value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:356:ARPU:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 356,
+   "endLine": 398,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "sum(pay_amt)/100/sum(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:356:ARPU:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 356,
+   "endLine": 398,
+   "source": "IndicatorCardConfig",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "充值总金额 / 活跃玩家数",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300274",
+   "measures": [
+    {
+     "col": "sum(point_pay_amt/100)/sum(point_active_cnt)",
+     "alias": "bar_value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:399:ARPPU:wefly_cn:indicator",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 399,
+   "endLine": 441,
+   "source": "IndicatorCardConfig",
+   "title": "ARPPU",
+   "key": "arppu",
+   "hint": "充值总金额 / 付费玩家数",
+   "scope": "wefly_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300272",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnRealTime/const.ts:399:ARPPU:wefly_cn:period",
+   "file": "src/views/WeflyCnRealTime/const.ts",
+   "startLine": 399,
+   "endLine": 441,
+   "source": "IndicatorCardConfig",
+   "title": "ARPPU",
+   "key": "arppu",
+   "hint": "充值总金额 / 付费玩家数",
+   "scope": "wefly_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300274",
+   "measures": [
+    {
+     "col": "sum(point_pay_amt/100)/sum(point_pay_cnt)",
+     "alias": "bar_value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyOverview/Component/CascaderTable/const.ts:438:区域:wegame:table",
+   "file": "src/views/WeflyOverview/Component/CascaderTable/const.ts",
+   "startLine": 438,
+   "endLine": 438,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wegame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300263",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均DAU",
+     "field": "active_cnt",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_active_cnt_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "active_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "col": {
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "active_cnt",
+        "alias": "active_cnt",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

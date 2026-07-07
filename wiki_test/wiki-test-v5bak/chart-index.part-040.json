@@ -1,0 +1,1443 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 40,
+  "of": 59,
+  "offset": 780,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:112:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 112,
+   "endLine": 175,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300409",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "register_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "register_cnt_kpi",
+     "alias": "register_cnt_kpi",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_cnt)/sum(register_cnt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:178:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 178,
+   "endLine": 229,
+   "source": "CascaderTable",
+   "tab": "total_actual_amt_roi",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300412",
+   "measures": [
+    {
+     "col": "sum(total_actual_amt)/sum(consume_amt)",
+     "alias": "roi",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:232:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 232,
+   "endLine": 310,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300409",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "active_cnt_kpi",
+     "alias": "active_cnt_kpi",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "avg(active_cnt)/avg(active_cnt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "active_cnt",
+        "alias": "active_cnt",
+        "function": "sum"
+       },
+       {
+        "col": "active_cnt_kpi",
+        "alias": "active_cnt_kpi",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:313:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 313,
+   "endLine": 376,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300409",
+   "measures": [
+    {
+     "col": "pay_amt * 0.01",
+     "alias": "pay_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "pay_amt_kpi * 0.01",
+     "alias": "pay_amt_kpi",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(pay_amt)/sum(pay_amt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:379:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 379,
+   "endLine": 467,
+   "source": "CascaderTable",
+   "tab": "arpu",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300409",
+   "measures": [
+    {
+     "col": "avg(pay_amt)/100/avg(active_cnt)",
+     "alias": "arpu",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "avg(pay_amt_kpi)/100/avg(active_cnt_kpi)",
+     "alias": "arpu_kpi",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "(avg(pay_amt)*avg(active_cnt_kpi))/(avg(active_cnt)*avg(pay_amt_kpi))*100",
+     "alias": "finish_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "pay_amt",
+        "alias": "pay_amt",
+        "function": "sum"
+       },
+       {
+        "col": "pay_amt_kpi",
+        "alias": "pay_amt_kpi",
+        "function": "sum"
+       },
+       {
+        "col": "active_cnt",
+        "alias": "active_cnt",
+        "function": "sum"
+       },
+       {
+        "col": "active_cnt_kpi",
+        "alias": "active_cnt_kpi",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:486:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 486,
+   "endLine": 573,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300410",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:576:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 576,
+   "endLine": 663,
+   "source": "CascaderTable",
+   "tab": "total_actual_amt_roi",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300412",
+   "measures": [
+    {
+     "col": "sum(total_actual_amt)/sum(consume_amt)",
+     "alias": "roi",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "origin",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:666:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 666,
+   "endLine": 768,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300410",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "active_cnt",
+        "alias": "active_cnt",
+        "function": "sum"
+       },
+       {
+        "col": "active_cnt_kpi",
+        "alias": "active_cnt_kpi",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:771:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 771,
+   "endLine": 858,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300410",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts:861:渠道(大类):mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/CascaderTable/const.ts",
+   "startLine": 861,
+   "endLine": 948,
+   "source": "CascaderTable",
+   "tab": "arpu",
+   "tabName": "渠道(大类)",
+   "title": "渠道(大类)",
+   "key": "channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300410",
+   "measures": [
+    {
+     "col": "avg(pay_amt)/100/avg(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "渠道",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "cellRendererParams": {},
+     "minWidth": 200,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/Component/TableCard/const.ts:13:指标汇总:mlbb:table",
+   "file": "src/views/PublishCnTargetMonitor/Component/TableCard/const.ts",
+   "startLine": 13,
+   "endLine": 93,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:20:累计新增:mlbb:indicator",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 20,
+   "endLine": 116,
+   "source": "IndicatorCardConfig",
+   "title": "累计新增",
+   "key": "register_cnt",
+   "hint": "累计新增用户数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(register_cnt)/sum(register_cnt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:20:累计新增:mlbb:period",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 20,
+   "endLine": 116,
+   "source": "IndicatorCardConfig",
+   "title": "累计新增",
+   "key": "register_cnt",
+   "hint": "累计新增用户数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_cnt)/sum(register_cnt_kpi)",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:117:累计实收ROI:mlbb:indicator",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 117,
+   "endLine": 205,
+   "source": "IndicatorCardConfig",
+   "title": "累计实收ROI",
+   "key": "total_actual_amt_roi",
+   "hint": "累计实收ROI",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300408",
+   "measures": [
+    {
+     "col": "sum(total_actual_amt)/sum(consume_amt) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "null",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:117:累计实收ROI:mlbb:period",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 117,
+   "endLine": 205,
+   "source": "IndicatorCardConfig",
+   "title": "累计实收ROI",
+   "key": "total_actual_amt_roi",
+   "hint": "累计实收ROI",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300408",
+   "measures": [
+    {
+     "col": "sum(total_actual_amt)/sum(consume_amt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:206:日均活跃:mlbb:indicator",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 206,
+   "endLine": 302,
+   "source": "IndicatorCardConfig",
+   "title": "日均活跃",
+   "key": "active_cnt",
+   "hint": "日均活跃用户数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(active_cnt)/avg(active_cnt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:206:日均活跃:mlbb:period",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 206,
+   "endLine": 302,
+   "source": "IndicatorCardConfig",
+   "title": "日均活跃",
+   "key": "active_cnt",
+   "hint": "日均活跃用户数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(active_cnt)/sum(active_cnt_kpi)",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:303:累计收入金额:mlbb:indicator",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 303,
+   "endLine": 399,
+   "source": "IndicatorCardConfig",
+   "title": "累计收入金额",
+   "key": "pay_amt",
+   "hint": "累计收入金额",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pay_amt)/sum(pay_amt_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:303:累计收入金额:mlbb:period",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 303,
+   "endLine": 399,
+   "source": "IndicatorCardConfig",
+   "title": "累计收入金额",
+   "key": "pay_amt",
+   "hint": "累计收入金额",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(pay_amt)/sum(pay_amt_kpi)",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:400:日均ARPU:mlbb:indicator",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 400,
+   "endLine": 496,
+   "source": "IndicatorCardConfig",
+   "title": "日均ARPU",
+   "key": "arpu",
+   "hint": "日均ARPU",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "avg(pay_amt_daily)/100/avg(active_cnt)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(pay_amt_daily)/100/avg(active_cnt)/avg(arpu_kpi)*100",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  }
+ ]
+}

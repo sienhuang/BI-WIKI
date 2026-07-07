@@ -1,0 +1,2519 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 44,
+  "of": 59,
+  "offset": 860,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:408:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 408,
+   "endLine": 408,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_cnt"
+      ]
+     },
+     "alias": "pay_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(pay_cnt) / SUM(avg(pay_cnt)) OVER ()",
+     "alias": "pay_cnt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "os",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均付费玩家数",
+     "field": "pay_cnt",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pay_cnt_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:408:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 408,
+   "endLine": 408,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_cnt"
+      ]
+     },
+     "alias": "pay_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(pay_cnt) / SUM(avg(pay_cnt)) OVER ()",
+     "alias": "pay_cnt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "sub_channel",
+     "alias": "sub_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均付费玩家数",
+     "field": "pay_cnt",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pay_cnt_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "pay_cnt",
+        "alias": "pay_cnt",
+        "function": "sum"
+       }
+      ]
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:409:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 409,
+   "endLine": 409,
+   "source": "CascaderTable",
+   "tab": "pay_cnt_rate",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "pay_cnt_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "province_key",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均付费率",
+     "field": "pay_cnt_rate",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pay_cnt_rate_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_rate_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "province_key"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:409:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 409,
+   "endLine": 409,
+   "source": "CascaderTable",
+   "tab": "pay_cnt_rate",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "pay_cnt_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "os",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均付费率",
+     "field": "pay_cnt_rate",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_cnt_rate_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_rate_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "os"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:409:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 409,
+   "endLine": 409,
+   "source": "CascaderTable",
+   "tab": "pay_cnt_rate",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "pay_cnt_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "sub_channel",
+     "alias": "sub_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均付费率",
+     "field": "pay_cnt_rate",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_cnt_rate_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_rate_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:410:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 410,
+   "endLine": 410,
+   "source": "CascaderTable",
+   "tab": "arpu",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "arpu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "province_key",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPU",
+     "field": "arpu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_arpu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arpu_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "province_key"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:410:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 410,
+   "endLine": 410,
+   "source": "CascaderTable",
+   "tab": "arpu",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "arpu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "os",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPU",
+     "field": "arpu",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_arpu_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arpu_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "os"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:410:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 410,
+   "endLine": 410,
+   "source": "CascaderTable",
+   "tab": "arpu",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "arpu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "sub_channel",
+     "alias": "sub_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPU",
+     "field": "arpu",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_arpu_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arpu_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:411:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 411,
+   "endLine": 411,
+   "source": "CascaderTable",
+   "tab": "arppu",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "arppu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "pay_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "pay_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "province_key",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPPU",
+     "field": "arppu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_arppu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arppu_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "province_key"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:411:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 411,
+   "endLine": 411,
+   "source": "CascaderTable",
+   "tab": "arppu",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "arppu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "pay_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "pay_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "os",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPPU",
+     "field": "arppu",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_arppu_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arppu_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "os"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts:411:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const.ts",
+   "startLine": 411,
+   "endLine": 411,
+   "source": "CascaderTable",
+   "tab": "arppu",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "arppu",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "pay_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "pay_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "sub_channel",
+     "alias": "sub_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "sub_channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日均ARPPU",
+     "field": "arppu",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_arppu_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "__spread__": "<ref:(alias.endsWith('付费率') ? { ...getCellExportParams({ isPercentage: true, percentageBase: 100, percentSign: 'pp' }), cellRendererParams: { percentageBase: 100, percentSign: 'pp' } } : getCellExportParams({ isPercentage: true }))>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "arppu_contribute_rate",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "sub_channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:463:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 463,
+   "endLine": 463,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n          return {\n            getAppName: () => app_name,\n          };\n        }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "日均DAU",
+     "field": "active_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_active_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "active_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "city"
+     ],
+     "col": {
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "active_cnt",
+        "alias": "active_cnt",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:463:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 463,
+   "endLine": 463,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:463:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 463,
+   "endLine": 463,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "wefly_cn_overview_sub_channel_top3_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:464:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 464,
+   "endLine": 464,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "register_cnt"
+      ]
+     },
+     "alias": "register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n          return {\n            getAppName: () => app_name,\n          };\n        }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "日均新增玩家数",
+     "field": "register_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_register_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "register_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "city"
+     ],
+     "col": {
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "register_cnt",
+        "alias": "register_cnt",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:464:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 464,
+   "endLine": 464,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "register_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:464:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 464,
+   "endLine": 464,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "register_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "wefly_cn_overview_sub_channel_top3_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:465:区域:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 465,
+   "endLine": 465,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_amt"
+      ]
+     },
+     "alias": "pay_amt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n          return {\n            getAppName: () => app_name,\n          };\n        }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "日均收入金额",
+     "field": "pay_amt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_amt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_amt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "city"
+     ],
+     "col": {
+      "dimensions": [
+       "logymd"
+      ],
+      "calc": [
+       {
+        "col": "pay_amt",
+        "alias": "pay_amt",
+        "function": "sum"
+       }
+      ]
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:465:操作系统:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 465,
+   "endLine": 465,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "操作系统",
+   "title": "操作系统",
+   "key": "os",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_amt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts:465:登录渠道:wefly_cn:table",
+   "file": "src/views/WeflyCnOverview/Component/CascaderTable/const_countries.ts",
+   "startLine": 465,
+   "endLine": 465,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "登录渠道",
+   "title": "登录渠道",
+   "key": "channel",
+   "scope": "wefly_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300218",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_amt"
+      ]
+     },
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "wefly_cn_overview_sub_channel_top3_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

@@ -1,0 +1,2178 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 57,
+  "of": 59,
+  "offset": 1120,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts:312:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts",
+   "startLine": 312,
+   "endLine": 312,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "active_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "IF(SUM(sum(active_cnt)) OVER () = 0, 0, sum(active_cnt) / SUM(sum(active_cnt)) OVER ())",
+     "alias": "active_cnt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "全部分类"
+      ]
+     },
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "DAU",
+     "field": "active_cnt",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "DAU"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_active_cnt_rate",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "日期对比"
+      ]
+     },
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "active_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "波动贡献度"
+      ]
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ]
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts:313:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts",
+   "startLine": 313,
+   "endLine": 313,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "register_cnt"
+      ]
+     },
+     "alias": "register_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "IF(SUM(sum(register_cnt)) OVER () = 0, 0, sum(register_cnt) / SUM(sum(register_cnt)) OVER ())",
+     "alias": "register_cnt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "全部分类"
+      ]
+     },
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "新增玩家数",
+     "field": "register_cnt",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "新增玩家数"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_register_cnt_rate",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "日期对比"
+      ]
+     },
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "register_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "波动贡献度"
+      ]
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ]
+     }
+    }
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts:314:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts",
+   "startLine": 314,
+   "endLine": 314,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_amt"
+      ]
+     },
+     "alias": "pay_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "IF(SUM(sum(pay_amt)) OVER () = 0, 0, sum(pay_amt) / SUM(sum(pay_amt)) OVER ())",
+     "alias": "pay_amt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "全部分类"
+      ]
+     },
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "收入金额",
+     "field": "pay_amt",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "收入金额"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pay_amt_rate",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "日期对比"
+      ]
+     },
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_amt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "波动贡献度"
+      ]
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ]
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts:315:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts",
+   "startLine": 315,
+   "endLine": 315,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_cnt"
+      ]
+     },
+     "alias": "pay_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "IF(SUM(sum(pay_cnt)) OVER () = 0, 0, sum(pay_cnt) / SUM(sum(pay_cnt)) OVER ())",
+     "alias": "pay_cnt_ratio",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "全部分类"
+      ]
+     },
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "付费玩家数",
+     "field": "pay_cnt",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "付费玩家数"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:valueFormater>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pay_cnt_rate",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "日期对比"
+      ]
+     },
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "波动贡献度"
+      ]
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": [],
+      "dimensions": [
+       "logymd"
+      ]
+     }
+    }
+   },
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts:316:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const.ts",
+   "startLine": 316,
+   "endLine": 316,
+   "source": "CascaderTable",
+   "tab": "pay_cnt_rate",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt) * 100",
+     "alias": "pay_cnt_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "全部分类",
+     "field": "channel",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "全部分类"
+      ]
+     },
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "付费率",
+     "field": "pay_cnt_rate",
+     "__spread__": "<ref:valueFormater>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "付费率"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_cnt_rate_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "percentSign": "pp"
+     },
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true, percentSign: 'pp' })>",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "日期对比"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_cnt_rate_contribute_rate",
+     "minWidth": {
+      "__call__": "calculateColumnWidth",
+      "args": [
+       "波动贡献度"
+      ]
+     },
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "channel"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts:114:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 114,
+   "endLine": 114,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300304",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "active_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "zgame_cn_realtime_overview_channel_top_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts:115:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 115,
+   "endLine": 115,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300304",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "register_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "zgame_cn_realtime_overview_channel_top_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts:116:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 116,
+   "endLine": 116,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300304",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_amt"
+      ]
+     },
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "zgame_cn_realtime_overview_channel_top_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts:117:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 117,
+   "endLine": 117,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300304",
+   "measures": [
+    {
+     "col": {
+      "__call__": "metric_cal",
+      "args": [
+       "pay_cnt"
+      ]
+     },
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "zgame_cn_realtime_overview_channel_top_by_dau"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts:118:创号渠道:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 118,
+   "endLine": 118,
+   "source": "CascaderTable",
+   "tab": "pay_cnt_rate",
+   "tabName": "创号渠道",
+   "title": "创号渠道",
+   "key": "channel",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300304",
+   "measures": [
+    {
+     "col": "if(sum(active_cnt) = 0, 0, sum(pay_cnt)/sum(active_cnt))",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": {
+    "__call__": "rows.map",
+    "args": [
+     "<expr:val => ({ col: val, alias: val, function: '' })>"
+    ]
+   },
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "zgame_cn_realtime_overview_channel_top_by_dau"
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts:20:新增付费率:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 20,
+   "endLine": 66,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "收入相关",
+   "title": "新增付费率",
+   "key": "pay_cnt_rate",
+   "hint": "新增玩家在首日的付费率",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "IF(sum(register_login_cnt) = 0, 0 , sum(register_pay_cnt)/sum(register_login_cnt))",
+     "alias": "新增付费率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts:68:新增玩家ARPU:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 68,
+   "endLine": 113,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "收入相关",
+   "title": "新增玩家ARPU",
+   "key": "new_player_arpu",
+   "hint": "当日新增玩家的付费金额/当日新增玩家数",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "IF(sum(register_login_cnt) = 0, 0 , sum(register_pay_amt)/sum(register_login_cnt)/100)",
+     "alias": "新增玩家ARPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts:115:新增玩家次留:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/Component/SecondaryIndicators/const.ts",
+   "startLine": 115,
+   "endLine": 162,
+   "source": "SecondaryIndicators",
+   "tab": "register_reten_rate",
+   "tabName": "留存率",
+   "title": "新增玩家次留",
+   "key": "register_reten_rate",
+   "hint": "",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "IF(sum(register_cnt_yd) = 0, 0 , sum(register_reten2)/sum(register_cnt_yd))",
+     "alias": "新增玩家次留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/Component/TableCard/const.ts:13:指标汇总:zgame_cn:table",
+   "file": "src/views/ZgameCnRealTime/Component/TableCard/const.ts",
+   "startLine": 13,
+   "endLine": 112,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "zgame_cn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "zone_group",
+     "alias": "zone_group",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "操作系统",
+     "field": "os",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "创号渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区服",
+     "field": "zone_group",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "zgame_cn"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:83:DAU:zgame_cn:indicator",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 83,
+   "endLine": 137,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "zgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:83:DAU:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 83,
+   "endLine": 137,
+   "source": "IndicatorCardConfig",
+   "title": "DAU",
+   "key": "active_cnt",
+   "hint": "有登录行为的去重玩家数",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "point_active_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:138:新增玩家数:zgame_cn:indicator",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 138,
+   "endLine": 194,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "zgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300300",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:138:新增玩家数:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 138,
+   "endLine": 194,
+   "source": "IndicatorCardConfig",
+   "title": "新增玩家数",
+   "key": "register_cnt",
+   "hint": "新注册的去重玩家数",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "point_register_cnt",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:195:在线玩家数:zgame_cn:indicator",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 195,
+   "endLine": 248,
+   "source": "IndicatorCardConfig",
+   "title": "在线玩家数",
+   "key": "online_num",
+   "hint": "实时在线玩家数（不支持创号渠道筛选）",
+   "scope": "zgame_cn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300301",
+   "measures": [
+    {
+     "col": "online_num",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ZgameCnRealTime/const.ts:195:在线玩家数:zgame_cn:period",
+   "file": "src/views/ZgameCnRealTime/const.ts",
+   "startLine": 195,
+   "endLine": 248,
+   "source": "IndicatorCardConfig",
+   "title": "在线玩家数",
+   "key": "online_num",
+   "hint": "实时在线玩家数（不支持创号渠道筛选）",
+   "scope": "zgame_cn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300302",
+   "measures": [
+    {
+     "col": "online_num",
+     "alias": "bar_value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "point",
+     "alias": "point",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

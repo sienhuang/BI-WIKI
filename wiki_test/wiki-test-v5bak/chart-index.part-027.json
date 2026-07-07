@@ -1,0 +1,2379 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 27,
+  "of": 59,
+  "offset": 520,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:578:机型:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 578,
+   "endLine": 641,
+   "source": "CascaderTable",
+   "tab": "carden_caton_rate",
+   "tabName": "机型",
+   "title": "机型",
+   "key": "model_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300107",
+   "measures": [
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt)",
+     "alias": "value",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:644:分国家数据:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 644,
+   "endLine": 727,
+   "source": "CascaderTable",
+   "tab": "network_fill_rate",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(network_stdping_cnt)/sum(network_battle_cnt) * 100",
+     "alias": "network_fill_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "network_battle_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(network_battle_cnt)",
+     "alias": "network_battle_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:730:分国家数据:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 730,
+   "endLine": 813,
+   "source": "CascaderTable",
+   "tab": "login_convert_rate",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(login_sucess_cnt)/sum(login_auth_cnt) * 100",
+     "alias": "login_convert_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "login_auth_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(login_auth_cnt)",
+     "alias": "login_auth_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:816:分国家数据:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 816,
+   "endLine": 899,
+   "source": "CascaderTable",
+   "tab": "user_storage_download_complet_rate",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(user_storage_download_complete_cnt)/sum(user_download_login_cnt) * 100",
+     "alias": "user_storage_download_complet_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "user_download_login_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(user_download_login_cnt)",
+     "alias": "user_download_login_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:900:新老用户:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 900,
+   "endLine": 962,
+   "source": "CascaderTable",
+   "tab": "user_storage_download_complet_rate",
+   "tabName": "新老用户",
+   "title": "新老用户",
+   "key": "user_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300104",
+   "measures": [
+    {
+     "col": "sum(user_storage_download_complete_cnt)/sum(user_download_login_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:51:内存:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 51,
+   "endLine": 94,
+   "source": "SecondaryIndicators",
+   "tab": "performance",
+   "tabName": "性能",
+   "title": "内存",
+   "key": "memory_pss",
+   "chartId": "is_se_performance_memorypss",
+   "hint": "角色当日各对局内存求和 / 角色战斗总场次  单位为M",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300101",
+   "measures": [
+    {
+     "col": "sum(memory_pss_total[2])/cast(sum(memory_battle_cnt[2]) as decimal(38,0))",
+     "alias": "2g（64位）",
+     "function": "parentheses",
+     "type": "M",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:95:功耗:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 95,
+   "endLine": 138,
+   "source": "SecondaryIndicators",
+   "tab": "performance",
+   "tabName": "性能",
+   "title": "功耗",
+   "key": "elec_ma",
+   "chartId": "is_se_performance_elecma",
+   "hint": "(角色各对局电流均值的和) / (角色战斗总场次) 单位为mA",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300101",
+   "measures": [
+    {
+     "col": "sum(elec_ma[1])/sum(elec_battle_cnt[1])",
+     "alias": "低端机",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:145:平均ping值:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 145,
+   "endLine": 186,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "平均ping值",
+   "key": "ping_avg",
+   "chartId": "is_se_network_pingavg",
+   "hint": "玩家单局战斗的ping的均值",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(ping_total)/sum(network_battle_cnt)",
+     "alias": "平均ping值",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:187:小重连次数:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 187,
+   "endLine": 236,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "小重连次数",
+   "key": "reconnect_cnt",
+   "chartId": "is_se_network_reconnectcnt",
+   "hint": "小重连次数：玩家战斗内产生网络重连的次数，以平均的方式聚合;\n场均小重连率：至少有一次发生重连的战斗数/总战斗数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(reconnect_cnt)/sum(network_battle_cnt)",
+     "alias": "小重连次数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(reconnect_battle_cnt)/sum(network_battle_cnt)",
+     "alias": "场均小重连率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:237:匹配成局率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 237,
+   "endLine": 279,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "匹配成局率",
+   "key": "battle_succ_rate",
+   "chartId": "is_se_network_battlesuccrate",
+   "hint": "玩家从匹配服务器匹配成功后，成功的连上了战斗服务器的比例",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(battle_begin_cnt)/sum(match_suc_cnt)",
+     "alias": "匹配成局率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:280:匹配转化率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 280,
+   "endLine": 322,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "匹配转化率",
+   "key": "match_convert_rate",
+   "chartId": "is_se_network_matchconvertrate",
+   "hint": "分母：在match服务器上匹配成功的所有玩家人次\n分子：匹配成功后客户端成功弹出提示框的玩家人次",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(match_trace_cnt)/sum(match_suc_cnt)",
+     "alias": "匹配转化率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:323:30天长周期网络满足率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 323,
+   "endLine": 365,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络",
+   "title": "30天长周期网络满足率",
+   "key": "30day_network_stdping_rate",
+   "chartId": "is_se_network_30daynetworkstdpingrate",
+   "hint": "玩家过往30天的网络体验稳定率",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(score_net)/sum(network_stdping_cnt_30d)",
+     "alias": "30天长周期网络满足率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:372:登录耗时:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 372,
+   "endLine": 413,
+   "source": "SecondaryIndicators",
+   "tab": "logintime_cnt",
+   "tabName": "登录",
+   "title": "登录耗时",
+   "key": "logintime_cnt",
+   "chartId": "is_se_logintimecnt_logintimecnt",
+   "hint": "低端机玩家的登录耗时",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(logintime_cnt)/sum(logintime_total_cnt)",
+     "alias": "登录耗时",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:420:包体大小:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 420,
+   "endLine": 474,
+   "source": "SecondaryIndicators",
+   "tab": "space",
+   "tabName": "包体",
+   "title": "包体大小",
+   "key": "avg_space",
+   "chartId": "is_se_space_avgspace",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300102",
+   "measures": [
+    {
+     "col": "sum(mid_space)/1024",
+     "alias": "包体中位数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(75mid_space)/1024",
+     "alias": "包体75中位数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(avg_space)/1024",
+     "alias": "包体平均数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:475:更新损耗:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 475,
+   "endLine": 517,
+   "source": "SecondaryIndicators",
+   "tab": "space",
+   "tabName": "包体",
+   "title": "更新损耗",
+   "key": "replacement_loss",
+   "chartId": "is_se_space_replacementloss",
+   "hint": "计算第40步到第44步间的损耗；\nstep 40 对应业务场景是 获取4号公告，下一步是开始强更\\热更；\nstep 44 对应业务场景是 Patch文件保护（如果有更新，这个步骤是重启之后走到该步骤触发打点）",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "1-sum(step44_cnt)/sum(step40_cnt)",
+     "alias": "更新损耗",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:518:检测时长:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 518,
+   "endLine": 571,
+   "source": "SecondaryIndicators",
+   "tab": "space",
+   "tabName": "包体",
+   "title": "检测时长",
+   "key": "check_duration_mid",
+   "chartId": "is_se_space_checkdurationmid",
+   "hint": "增量检测耗时",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(checking_step_1/1000)",
+     "alias": "step1",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(checking_step_2/1000)",
+     "alias": "step2",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(checking_step_3/1000)",
+     "alias": "step3",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:572:白模率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 572,
+   "endLine": 614,
+   "source": "SecondaryIndicators",
+   "tab": "space",
+   "tabName": "包体",
+   "title": "白模率",
+   "key": "noreslv_rate",
+   "chartId": "is_se_space_noreslvrate",
+   "hint": "统计每天战斗遭遇白模的玩家人数/当天战斗的玩家人数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(noreslv_cnt)/sum(noreslv_total_cnt)",
+     "alias": "白模率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts:621:卡loading率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 621,
+   "endLine": 663,
+   "source": "SecondaryIndicators",
+   "tab": "loading",
+   "tabName": "卡loading率",
+   "title": "卡loading率",
+   "key": "loading_rate",
+   "chartId": "is_se_loading_loadingrate",
+   "hint": "battleloading阶段卡死没有正常结束loading进入到战斗中的比例",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(loading_cnt)/sum(loading_total_cnt)",
+     "alias": "卡loading率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/const.ts:21:卡顿满足率:mlbb:indicator",
+   "file": "src/views/InfrastructureOverview/const.ts",
+   "startLine": 21,
+   "endLine": 94,
+   "source": "IndicatorCardConfig",
+   "title": "卡顿满足率",
+   "key": "carden_caton_rate",
+   "chartId": "is_in_cardencatonrate",
+   "hint": "(平均每10分钟大卡次数<=2的角色战斗总场次) / (角色战斗总场次) * 100%",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300098",
+   "measures": [
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt)*100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/const.ts:21:卡顿满足率:mlbb:period",
+   "file": "src/views/InfrastructureOverview/const.ts",
+   "startLine": 21,
+   "endLine": 94,
+   "source": "IndicatorCardConfig",
+   "title": "卡顿满足率",
+   "key": "carden_caton_rate",
+   "chartId": "is_in_cardencatonrate",
+   "hint": "(平均每10分钟大卡次数<=2的角色战斗总场次) / (角色战斗总场次) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300098",
+   "measures": [
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

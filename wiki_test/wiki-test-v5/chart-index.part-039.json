@@ -1,0 +1,2302 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 39,
+  "of": 59,
+  "offset": 760,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts:2021:账单国家(币种):mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts",
+   "startLine": 2021,
+   "endLine": 2088,
+   "source": "CascaderTable",
+   "tab": "product_money",
+   "tabName": "账单国家(币种)",
+   "title": "账单国家(币种)",
+   "key": "bill_country",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300314",
+   "measures": [
+    {
+     "col": "product_money / 100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(product_money) / SUM(sum(product_money)) OVER (partition by logymd)",
+     "alias": "value_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "bill_country",
+     "alias": "bill_country",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "payment_center_bill_country_top10_by_money",
+    "tableTotal": {
+     "isEnable": "false"
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts:2171:三方&端内:mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts",
+   "startLine": 2171,
+   "endLine": 2237,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "三方&端内",
+   "title": "三方&端内",
+   "key": "pay_channel_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300314",
+   "measures": [
+    {
+     "col": "count(distinct roleid)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "count(distinct roleid) / SUM(count(distinct roleid)) OVER (partition by logymd)",
+     "alias": "value_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "pay_channel_type",
+     "alias": "pay_channel_type",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "false"
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts:2238:一级渠道:mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts",
+   "startLine": 2238,
+   "endLine": 2305,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "一级渠道",
+   "title": "一级渠道",
+   "key": "pay_channel",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300314",
+   "measures": [
+    {
+     "col": "count(distinct roleid)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "count(distinct roleid) / SUM(count(distinct roleid)) OVER (partition by logymd)",
+     "alias": "value_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "pay_channel",
+     "alias": "pay_channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "payment_center_pay_channel_top10_by_pay_cnt",
+    "tableTotal": {
+     "isEnable": "false"
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts:2306:创角国家:mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts",
+   "startLine": 2306,
+   "endLine": 2373,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "创角国家",
+   "title": "创角国家",
+   "key": "country",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300314",
+   "measures": [
+    {
+     "col": "count(distinct roleid)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "count(distinct roleid) / SUM(count(distinct roleid)) OVER (partition by logymd)",
+     "alias": "value_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "payment_center_country_top10_by_pay_cnt",
+    "tableTotal": {
+     "isEnable": "false"
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts:2374:账单国家(币种):mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/CascaderTable/const.ts",
+   "startLine": 2374,
+   "endLine": 2441,
+   "source": "CascaderTable",
+   "tab": "pay_cnt",
+   "tabName": "账单国家(币种)",
+   "title": "账单国家(币种)",
+   "key": "bill_country",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300314",
+   "measures": [
+    {
+     "col": "count(distinct roleid)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "count(distinct roleid) / SUM(count(distinct roleid)) OVER (partition by logymd)",
+     "alias": "value_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent"
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "bill_country",
+     "alias": "bill_country",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "payment_center_bill_country_top10_by_pay_cnt",
+    "tableTotal": {
+     "isEnable": "false"
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts:26:用户来源分析:mlbb:period",
+   "file": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 26,
+   "endLine": 79,
+   "source": "SecondaryIndicators",
+   "tab": "user_source",
+   "tabName": "用户来源",
+   "title": "用户来源分析",
+   "key": "user_source_analysis",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.sankey>",
+   "dataSetId": "300360",
+   "measures": [
+    {
+     "col": "source_node",
+     "alias": "source",
+     "function": "parentheses"
+    },
+    {
+     "col": "target_node",
+     "alias": "target",
+     "function": "parentheses"
+    },
+    {
+     "col": "node_lelvel",
+     "alias": "level",
+     "function": "parentheses"
+    },
+    {
+     "col": "edge_value",
+     "alias": "value",
+     "function": "parentheses"
+    },
+    {
+     "col": "ratio",
+     "alias": "ratio",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts:80:下单用户数:mlbb:period",
+   "file": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 80,
+   "endLine": 150,
+   "source": "SecondaryIndicators",
+   "tab": "user_source",
+   "tabName": "用户来源",
+   "title": "下单用户数",
+   "key": "pay_user_cnt",
+   "hint": "统计周期内下单用户数，按照用户类型分组",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300328",
+   "measures": [
+    {
+     "col": "if(pay_user_type = 0, pay_user_cnt, null)",
+     "alias": "破冰新客",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(pay_user_type = 0, pay_user_cnt, null)) / if(max(sum_pay_user_cnt) = 0, 1, max(sum_pay_user_cnt))",
+     "alias": "破冰新客_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(pay_user_type = 1, pay_user_cnt, null)",
+     "alias": "渠道新客",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(pay_user_type = 1, pay_user_cnt, null)) / if(max(sum_pay_user_cnt) = 0, 1, max(sum_pay_user_cnt))",
+     "alias": "渠道新客_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(pay_user_type = 2, pay_user_cnt, null)",
+     "alias": "老客",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(pay_user_type = 2, pay_user_cnt, null)) / if(max(sum_pay_user_cnt) = 0, 1, max(sum_pay_user_cnt))",
+     "alias": "老客_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts:151:来源渠道:mlbb:period",
+   "file": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 151,
+   "endLine": 279,
+   "source": "SecondaryIndicators",
+   "tab": "user_source",
+   "tabName": "用户来源",
+   "title": "来源渠道",
+   "key": "channel_pay_user_cnt",
+   "hint": "统计周期内下单用户上一单的下单渠道",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300330",
+   "measures": [
+    {
+     "col": "if(last_pay_channel_yd_config = 'mp', pay_user_cnt, null)",
+     "alias": "mobapay",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'mp', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "mobapay_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'coda', pay_user_cnt, null)",
+     "alias": "coda",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'coda', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "coda_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'unipin', pay_user_cnt, null)",
+     "alias": "unipin",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'unipin', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "unipin_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'web_pag', pay_user_cnt, null)",
+     "alias": "web_pag",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'web_pag', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "web_pag_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'ios', pay_user_cnt, null)",
+     "alias": "ios",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'ios', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "ios_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'gp', pay_user_cnt, null)",
+     "alias": "gp",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'gp', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "gp_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "if(last_pay_channel_yd_config = 'other', pay_user_cnt, null)",
+     "alias": "其他",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(if(last_pay_channel_yd_config = 'other', pay_user_cnt, null)) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "其他_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    "<expr:...tabFiltersOfSecondaryIndicators.daily>"
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts:280:14天复购率:mlbb:period",
+   "file": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 280,
+   "endLine": 419,
+   "source": "SecondaryIndicators",
+   "tab": "user_source",
+   "tabName": "用户来源",
+   "title": "14天复购率",
+   "key": "14_day_rebuy_rate",
+   "hint": "统计周期内下单用户数14天内复购情况",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300331",
+   "measures": [
+    {
+     "col": "repurchase_rate",
+     "alias": "line_复购率",
+     "type": "%",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "mp",
+     "alias": "mobapay渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(mp) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "mobapay渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "coda",
+     "alias": "coda渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(coda) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "coda渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "unipin",
+     "alias": "unipin渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(unipin) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "unipin渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "web_pag",
+     "alias": "web_pag渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(web_pag) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "web_pag渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "ios",
+     "alias": "ios渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(ios) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "ios渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "gp",
+     "alias": "gp渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(gp) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "gp渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "other",
+     "alias": "其他渠道复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(other) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "其他渠道复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "unknown",
+     "alias": "未复购用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(unknown) / if(max(sum_pay_user_cnt) > 0, max(sum_pay_user_cnt), 1)",
+     "alias": "未复购用户数_extra",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts:427:MP渠道转化分析:mlbb:period",
+   "file": "src/views/PayPlatformOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 427,
+   "endLine": 497,
+   "source": "SecondaryIndicators",
+   "tab": "mp_conversion",
+   "tabName": "MP页面转化",
+   "title": "MP渠道转化分析",
+   "key": "mp_conversion_analysis",
+   "hint": "MP渠道转化分析",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300329",
+   "measures": [
+    {
+     "col": "a1",
+     "alias": "访问次数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a2",
+     "alias": "点击商品",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a3",
+     "alias": "点击渠道",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a4",
+     "alias": "支付确认",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a2 / a1",
+     "alias": "conver_rate1",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a3 / a2",
+     "alias": "conver_rate2",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "a4 / a3",
+     "alias": "conver_rate3",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/PayPlatformOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 150,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    },
+    {
+     "col": "bill_country",
+     "alias": "bill_country",
+     "function": ""
+    },
+    {
+     "col": "pay_channel_type",
+     "alias": "pay_channel_type",
+     "function": ""
+    },
+    {
+     "col": "pay_channel",
+     "alias": "pay_channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "创角国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    },
+    {
+     "headerName": "账单国家",
+     "field": "bill_country",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "三方&端内",
+     "field": "pay_channel_type",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "一级渠道",
+     "field": "pay_channel",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    },
+    "preFormat": "payment_center_actural_rate_attribution_analysis"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:22:流水金额:mlbb:indicator",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 22,
+   "endLine": 93,
+   "source": "IndicatorCardConfig",
+   "title": "流水金额",
+   "key": "product_money",
+   "hint": "游戏整体美金定价流水数据",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "product_money/100",
+     "alias": "num",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:22:流水金额:mlbb:period",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 22,
+   "endLine": 93,
+   "source": "IndicatorCardConfig",
+   "title": "流水金额",
+   "key": "product_money",
+   "hint": "游戏整体美金定价流水数据",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "product_money/100",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:94:实收率:mlbb:indicator",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 94,
+   "endLine": 168,
+   "source": "IndicatorCardConfig",
+   "title": "实收率",
+   "key": "actual_usd_amt_rate",
+   "hint": "游戏美金实际收入 / 游戏总流水 * 100%",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "sum(actual_usd_amt) / sum(product_money) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:94:实收率:mlbb:period",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 94,
+   "endLine": 168,
+   "source": "IndicatorCardConfig",
+   "title": "实收率",
+   "key": "actual_usd_amt_rate",
+   "hint": "游戏美金实际收入 / 游戏总流水 * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "sum(actual_usd_amt) / sum(product_money)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:169:下单用户数:mlbb:indicator",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 169,
+   "endLine": 242,
+   "source": "IndicatorCardConfig",
+   "title": "下单用户数",
+   "key": "pay_cnt",
+   "hint": "下单用户数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300312",
+   "measures": [
+    {
+     "col": "pay_cnt",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:169:下单用户数:mlbb:period",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 169,
+   "endLine": 242,
+   "source": "IndicatorCardConfig",
+   "title": "下单用户数",
+   "key": "pay_cnt",
+   "hint": "下单用户数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300313",
+   "measures": [
+    {
+     "col": "pay_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:243:渠道份额:mlbb:indicator",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 243,
+   "endLine": 333,
+   "source": "IndicatorCardConfig",
+   "title": "渠道份额",
+   "key": "channel_share",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "sum(third_product_money)/sum(product_money)* 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(mp_product_money)/sum(product_money) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/PayPlatformOverview/const.ts:243:渠道份额:mlbb:period",
+   "file": "src/views/PayPlatformOverview/const.ts",
+   "startLine": 243,
+   "endLine": 333,
+   "source": "IndicatorCardConfig",
+   "title": "渠道份额",
+   "key": "channel_share",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300311",
+   "measures": [
+    {
+     "col": "sum(third_product_money)/sum(product_money)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(mp_product_money)/sum(product_money)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/ProjectOverview/Component/TableCard/const.ts:15:指标汇总:mlbb:table",
+   "file": "src/views/ProjectOverview/Component/TableCard/const.ts",
+   "startLine": 15,
+   "endLine": 103,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [],
+   "columns": [
+    {
+     "pinned": "left",
+     "lockPinned": true,
+     "headerName": "指标",
+     "field": "metricName",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true,
+     "minWidth": 200,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    }
+   ],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'appname'>"
+    ]
+   },
+   "senior": {
+    "enabledSpel": false,
+    "enabledCompareCalc": true,
+    "enabledContributeCalc": false,
+    "tableTotal": {
+     "isEnable": "false",
+     "rollUpDimensions": [],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

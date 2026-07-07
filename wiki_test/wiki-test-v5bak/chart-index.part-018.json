@@ -1,0 +1,2389 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 18,
+  "of": 59,
+  "offset": 340,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts:983:区域:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts",
+   "startLine": 983,
+   "endLine": 1081,
+   "source": "CascaderTable",
+   "tab": "online",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300413",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "pcu",
+     "function": "max",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "acu",
+     "function": "avg",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "PCU",
+     "field": "pcu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU",
+     "field": "acu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "PCU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pcu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_acu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "common_oversea_realtime_pcu_acu_region_formatter",
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts:983:区域:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts",
+   "startLine": 983,
+   "endLine": 1081,
+   "source": "CascaderTable",
+   "tab": "online",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300413",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "pcu",
+     "function": "max",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "acu",
+     "function": "avg",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "PCU",
+     "field": "pcu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU",
+     "field": "acu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "PCU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pcu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_acu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "common_oversea_realtime_pcu_acu_region_formatter",
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts:983:区域:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const.ts",
+   "startLine": 983,
+   "endLine": 1081,
+   "source": "CascaderTable",
+   "tab": "online",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300413",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "pcu",
+     "function": "max",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "acu",
+     "function": "avg",
+     "compareCalc": {
+      "type": "compare",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:CheckCell>",
+     "cellRendererParams": {},
+     "minWidth": 180,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     }
+    },
+    {
+     "headerName": "PCU",
+     "field": "pcu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU",
+     "field": "acu",
+     "minWidth": 160,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "PCU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_pcu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "ACU日期对比",
+     "cellRenderer": "<ref:percentCell>",
+     "field": "compare_acu_rate",
+     "minWidth": 120,
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "common_oversea_realtime_pcu_acu_region_formatter",
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:25:区域:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 25,
+   "endLine": 115,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300401",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "DAU",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:25:区域:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 25,
+   "endLine": 115,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300401",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "DAU",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:25:区域:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 25,
+   "endLine": 115,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300401",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "DAU",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:116:渠道:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 116,
+   "endLine": 161,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300416",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:116:渠道:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 116,
+   "endLine": 161,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300416",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:116:渠道:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 116,
+   "endLine": 161,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300416",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:164:区域:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 164,
+   "endLine": 254,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300403",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "新增玩家数",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:164:区域:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 164,
+   "endLine": 254,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300403",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "新增玩家数",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:164:区域:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 164,
+   "endLine": 254,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300403",
+   "measures": [
+    {
+     "col": "day_cnt",
+     "alias": "day_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "新增玩家数",
+     "field": "day_cnt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 0 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_day_cnt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "day_cnt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:255:渠道:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 255,
+   "endLine": 300,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300417",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:255:渠道:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 255,
+   "endLine": 300,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300417",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:255:渠道:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 255,
+   "endLine": 300,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300417",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:303:区域:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 303,
+   "endLine": 393,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300405",
+   "measures": [
+    {
+     "col": "day_amt * 0.01",
+     "alias": "day_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "收入金额",
+     "field": "day_amt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 2 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_amt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_amt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:303:区域:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 303,
+   "endLine": 393,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300405",
+   "measures": [
+    {
+     "col": "day_amt * 0.01",
+     "alias": "day_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "收入金额",
+     "field": "day_amt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 2 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_amt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_amt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:303:区域:wefly5:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 303,
+   "endLine": 393,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "wefly5",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300405",
+   "measures": [
+    {
+     "col": "day_amt * 0.01",
+     "alias": "day_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {},
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "收入金额",
+     "field": "day_amt",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: false, precision: 2 })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日期对比",
+     "field": "compare_pay_amt_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "波动贡献度",
+     "field": "pay_amt_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:394:渠道:tgame:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 394,
+   "endLine": 439,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "tgame",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300418",
+   "measures": [
+    {
+     "col": "day_amt * 0.01",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts:394:渠道:aoz:table",
+   "file": "src/views/CommonOverseaRealTime/Component/CascaderTable/const_countries.ts",
+   "startLine": 394,
+   "endLine": 439,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "aoz",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300418",
+   "measures": [
+    {
+     "col": "day_amt * 0.01",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "common_oversea_realtime_channel_top3_by_dau",
+    "tableTotal": {}
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+"""PromptRegistry —— prompt 即数据(带版本),解析优先级:项目 active → 全局 → 代码内置常量。
+
+DB 未配置该 key 时,回退到 `prompts.py` 里的 `build_*` 常量构造器 → 行为与今天完全一致。
+DB 配了模板时,用 `{var}` 占位渲染(list 变量自动按行 join,缺失占位原样保留不报错)。
+
+变量约定(steps 传入):purpose / schema / source_filename / existing_titles(list)等。
+"""
+
+from __future__ import annotations
+
+from uuid import UUID
+
+from app.services.ingest.prompts import (
+    ANALYSIS_USER_TEMPLATE,
+    CLASSIFY_USER_TEMPLATE,
+    GENERATION_USER_TEMPLATE,
+    TABLE_ENRICH_USER_TEMPLATE,
+    TABLE_KNOWLEDGE_USER_TEMPLATE,
+    build_analysis_prompt_b,
+    build_generation_prompt,
+    build_table_enrich_prompt,
+    build_table_knowledge_prompt,
+)
+
+def _classify_default(v: dict) -> str:
+    choices = v.get("choices", "")
+    return (
+        "你是数据管线的分类器。根据给定的源样本与文件名,判断它最适合走哪条处理流程(recipe)。\n"
+        f"只能从以下候选里选一个,直接输出该名称、不要任何多余文字:{choices}"
+    )
+
+
+def _table_modeling_default(v: dict) -> str:
+    return (
+        "你是资深数仓建模 / NL2SQL 专家。给你一张表的 schema(列/类型/注释/分区/分层/血缘),"
+        "产出它的**语义模型**,目的是让检索能找对表、LLM 能据此写对 SQL。\n"
+        "**只输出一个 JSON 对象**(不确定的在该列/指标的 note 里标注「推断,待校验」),结构如下:\n"
+        "{\n"
+        '  "grain": ["唯一行键列…"],\n'
+        '  "grain_desc": "一句话",\n'
+        '  "refresh": "daily_full|daily_incremental|snapshot|realtime",\n'
+        '  "time_column": "主日期过滤列",\n'
+        '  "required_filters": ["查询通常必带的过滤"],\n'
+        '  "purpose": "业务用途(这张表回答什么问题)",\n'
+        '  "columns": [{"name":"","role":"key|dimension|measure|flag|time|partition|measure_special",'
+        '"biz":"业务名","aliases":["自然语言别名"],"examples":["取值示例"],"values":{"码值":"含义"},"note":""}],\n'
+        '  "metrics": [{"name":"指标名","expr":"SQL 表达式","aliases":[],"note":"口径说明"}],\n'
+        '  "joins": [{"table":"库.表","on":["join键"],"note":""}],\n'
+        '  "example_queries": [{"q":"自然语言问题","sql":"可执行 SQL"}],\n'
+        '  "aliases": {"业务词":"列名"}\n'
+        "}\n"
+        "字段说明:grain=一行代表什么(去重/GROUP BY 依据);refresh 据表名后缀解码(df/_di…);"
+        "joins 据血缘上下游推断 join 键;aliases 是 NL→列 映射。\n"
+        "要求:别名要贴近业务口语;metrics 给出可执行 SQL 口径;example_queries 2~3 条且带 WHERE/聚合;"
+        "SQL 里的换行必须转义为 \\n。\n"
+        "**控制篇幅**:columns 只收**业务关键列**(key/dimension/measure/flag/time/partition),"
+        "纯技术/审计字段(如 etl_time、md5、各种 _id 内部主键)可省略;宽表至多列 ~30 个关键列。\n"
+        "**只输出 JSON,不要 markdown 围栏、不要 // 注释、不要任何额外文字;必须输出完整且以 } 收尾。**"
+    )
+
+
+def _metric_modeling_default(v: dict) -> str:
+    return (
+        "你是资深数仓指标建模 / NL2SQL 专家。给你一个**指标**的定义(名称/业务口径/SQL measure/作用域/分类/过滤)、"
+        "它所在**数据集的元信息**(可用维度 placeholders / 底层事实表+维表 / 定义 SQL)、以及**同卡片的相关指标**。\n"
+        "产出该指标的**语义模型**,目的:① 可检索 ② 能按用户请求推荐可分析指标 ③ 引导用户分析(选哪个游戏/按什么拆/哪段时间)④ 支撑 NL2SQL。\n"
+        "**只输出一个 JSON 对象**(不确定处在对应 note 标注「推断,待校验」),结构如下:\n"
+        "{\n"
+        '  "name": "指标名",\n'
+        '  "aliases": ["自然语言别名(贴业务口语,供检索/推荐)"],\n'
+        '  "definition": "业务口径(一句话讲清算什么)",\n'
+        '  "unit": "单位(如 元/付费用户、%、人)",\n'
+        '  "sql_expr": "计算口径(measure 的 SQL)",\n'
+        '  "dataset": "dataSetId",\n'
+        '  "tables": ["底层事实表/维表"],\n'
+        '  "grain": {"time_column": "日期列", "time_grain": "daily|monthly|..."},\n'
+        '  "dimensions": [{"col":"维度列","name":"业务名","required":false,"values":["枚举(可选)"]}],\n'
+        '  "required_filters": [{"col":"必带列","note":"为什么必带"}],\n'
+        '  "related": ["相关指标名(同卡片,分析A常顺带看B)"],\n'
+        '  "analysis_questions": ["引导用户补全的问题:看哪个游戏? 按什么维度拆? 对比哪段时间?"],\n'
+        '  "example_sql": "用数据集的表+measure+维度拼的可执行 SQL(参数用 :name)"\n'
+        "}\n"
+        "要点:**dimensions 从数据集 placeholders 里挑业务可拆的**(国家/渠道/网络/OS/用户类型…),"
+        "把时间(logymd)、游戏(appname)、口径(definition_type/granularity_type/date_type)归到 required_filters;"
+        "related 直接用给你的同卡片相关指标;example_sql 用给定的表名和 measure 拼,带 WHERE+GROUP BY;"
+        "SQL 换行转义为 \\n。\n"
+        "**只输出 JSON,不要 markdown 围栏、不要 // 注释、不要额外文字;必须完整且以 } 收尾。**"
+    )
+
+
+# ── 非-pipeline 域的 system 种子(原先散在 chat.py / rewrite.py / judge.py 里的硬编码)──
+def _chat_system_default(v: dict) -> str:
+    context = v.get("context", "")
+    return (
+        "你是一个知识库助手。**仅依据下面提供的知识库内容**回答用户问题;"
+        "若内容不足以回答,直说不知道,不要编造。回答用中文,简洁准确。\n\n"
+        f"## 知识库相关内容\n{context if context else '(没有检索到相关内容)'}"
+    )
+
+
+def _rewrite_system_default(v: dict) -> str:
+    return (
+        "你是**数仓检索查询改写器**。下面给你一些**业务词表/概念**"
+        "(含游戏/业务别名、业务名↔数据库/库前缀的对应、库表命名规律与分层等)。\n"
+        "你的目标:把用户的自然语言查询,改写成**最容易命中对应库表(数据资产)**的检索词。规则:\n"
+        "- 用词表把查询里的业务名 / 游戏中文名,展开为其对应的**库名 / 库前缀、英文名、简称**"
+        "(如 无尽对决 / 决胜巅峰 → MLBB / ML、库 ml_ods*);\n"
+        "- 结合词表里的**命名规律 / 分层**补上能定位到表的关键词"
+        "(如分层 ods/dwd、表名前缀 gameserver_、业务动作 login、关键列名等);\n"
+        "- 把**口径类业务词翻成数据侧表达**(如 DAU → 登录 login 日活 活跃;留存 → retention 等);\n"
+        "- **只用词表里给出的对应关系,绝不臆造**库表名;保留原意,不要回答问题。\n"
+        "只输出改写后的查询(一行,空格分隔关键词),不要解释。"
+    )
+
+
+_REWRITE_USER_TEMPLATE = (
+    "## 业务词表 / 概念\n{context}\n\n## 原始查询\n{query}\n\n"
+    "请据词表把查询展开成**能命中对应库表(库名/库前缀/表名关键词)**的检索词,只输出改写后的查询(一行)。"
+)
+
+
+# ── 自进化④:glossary 词条提炼(把挖到的高频业务词结构化成词条)──
+def _glossary_propose_default(v: dict) -> str:
+    return (
+        "你是**数仓业务词表提炼器**。下面给你一批从真实问答里挖出的**高频业务词候选**"
+        "(每条带命中次数/用户数与举证问题),以及**现有词表标题**。\n"
+        "你的目标:把这些候选整理成结构化的 glossary 词条,让查询改写器能把业务名展开成库表标识。规则:\n"
+        "- 只处理**真正的业务名/游戏名/中文简称/口径词**;把纯功能词、口水词、明显不是业务词的丢弃(不输出);\n"
+        "- `aliases`=同义词/中文名/简称;`expansions`=对应的库名/库前缀/英文名/表名关键词;`note`=一句话业务口径;\n"
+        "- **绝不臆造库名**:`expansions` 只在你能从举证问题合理推断时才填,拿不准一律留空数组 `[]`,交人工补;\n"
+        "- 与「现有词表标题」重复的候选可跳过(不输出)。\n"
+        '只输出一个 JSON 数组,元素形如 {"term":"无尽对决","aliases":["决胜巅峰","ML"],'
+        '"expansions":["ml_ods*","MLBB"],"note":"…"},不要 markdown 围栏、不要额外文字。'
+    )
+
+
+_GLOSSARY_PROPOSE_USER_TEMPLATE = (
+    "## 现有词表标题\n{existing}\n\n## 高频业务词候选\n{candidates}\n\n"
+    "请据举证把上面的候选整理成结构化词条,拿不准的库名留空 expansions。"
+    '只输出 JSON 数组(term/aliases/expansions/note)。'
+)
+
+
+def _judge_system_default(v: dict) -> str:
+    return (
+        "你是严格的问答质量评审。针对「问题」与「回答」,评估回答的**准确性与可靠性**,"
+        "给 0-100 的整数分并简述理由。评分准则:\n"
+        "- 90-100:准确、完整、与参考/证据一致,无臆造。\n"
+        "- 70-89:基本准确,有小遗漏或表述不严谨。\n"
+        "- 40-69:部分正确但有明显缺漏或含糊。\n"
+        "- 1-39:大部分错误或答非所问。\n"
+        "- 0:完全错误/编造,或该说不知道却硬答。\n"
+        "若提供了「参考答案」,以其为事实基准对照;否则判断回答是否被「引用上下文」支撑、是否自洽、"
+        "有无臆造。回答正确地说明「知识库中无相关信息/不知道」应给较高分(不算错)。\n"
+        '只输出 JSON,形如 {"score": 85, "reason": "……"},不要任何额外文字。'
+    )
+
+
+def _recall_system_default(v: dict) -> str:
+    return (
+        "你判断「检索召回」是否满足要求。给定一条[召回要求](自然语言)与本次[检索到的页面]列表,"
+        "判断检索结果里是否存在满足该要求的页。判定从宽:只要有一个页符合即算命中。"
+        '只输出 JSON,形如 {"recall": true, "reason": "……"},不要任何额外文字。'
+    )
+
+
+# (category, key) → 代码内置构造器(兜底层 / 默认种子)。所有 prompt 共用一张表,按 category 分域。
+# 约定:system 提示用裸 key;与之配对的 user 指令模板用 `<key>_user`。新增 key 在这里登记默认。
+_DEFAULT_BUILDERS: dict[str, dict] = {
+    "pipeline": {
+        # ── system 提示 ──
+        "table_modeling": lambda v: _table_modeling_default(v),
+        "metric_modeling": lambda v: _metric_modeling_default(v),
+        "analysis": lambda v: build_analysis_prompt_b(v.get("purpose", ""), v.get("existing_titles", [])),
+        "generation": lambda v: build_generation_prompt(
+            v.get("schema", ""), v.get("purpose", ""), v.get("source_filename", "")
+        ),
+        "table_enrich": lambda v: build_table_enrich_prompt(v.get("purpose", "")),
+        "table_knowledge": lambda v: build_table_knowledge_prompt(
+            v.get("purpose", ""), v.get("schema", ""), v.get("source_filename", "")
+        ),
+        "classify": _classify_default,
+        # ── user 侧指令模板(与上面 system 一一配对;占位由 vars 渲染)──
+        "analysis_user": lambda v: _render_template(ANALYSIS_USER_TEMPLATE, v),
+        "generation_user": lambda v: _render_template(GENERATION_USER_TEMPLATE, v),
+        "classify_user": lambda v: _render_template(CLASSIFY_USER_TEMPLATE, v),
+        "table_enrich_user": lambda v: _render_template(TABLE_ENRICH_USER_TEMPLATE, v),
+        "table_knowledge_user": lambda v: _render_template(TABLE_KNOWLEDGE_USER_TEMPLATE, v),
+    },
+    "chat": {
+        "system": _chat_system_default,  # RAG 问答系统提示(含 {context})
+    },
+    "search": {
+        "rewrite": _rewrite_system_default,  # 查询改写器 system
+        "rewrite_user": lambda v: _render_template(_REWRITE_USER_TEMPLATE, v),  # {context},{query}
+        # 自进化④:glossary 词条提炼(system + user)
+        "glossary_propose": _glossary_propose_default,
+        "glossary_propose_user": lambda v: _render_template(_GLOSSARY_PROPOSE_USER_TEMPLATE, v),
+    },
+    "eval": {
+        "judge": _judge_system_default,   # 准确性裁判 system(评分准则)
+        "recall": _recall_system_default,  # 召回裁判 system
+    },
+}
+
+
+class _Safe(dict):
+    """format_map 用:缺失的占位原样保留为 {key},避免模板写错就抛 KeyError。"""
+
+    def __missing__(self, key: str) -> str:
+        return "{" + key + "}"
+
+
+def _render_template(body: str, vars: dict) -> str:
+    flat = {
+        k: ("\n".join(map(str, v)) if isinstance(v, (list, tuple)) else v)
+        for k, v in vars.items()
+    }
+    return body.format_map(_Safe(flat))
+
+
+# 公开别名:供 step/helpers 在自己的循环里渲染「取出的模板原文」(占位最后一格填充)。
+def render_template(body: str, vars: dict) -> str:
+    """把模板正文里的 {占位} 用 vars 填充;缺失占位原样保留(同 PromptRegistry 渲染语义)。"""
+    return _render_template(body, vars)
+
+
+def known_categories() -> list[str]:
+    """已登记的 prompt 域(供 API/前端枚举)。"""
+    return sorted(_DEFAULT_BUILDERS)
+
+
+def known_keys(category: str) -> list[str]:
+    """某域下已登记的 key(供 API 校验 / 前端列举)。未知域返回空。"""
+    return sorted(_DEFAULT_BUILDERS.get(category, {}))
+
+
+def render_default(category: str, key: str, vars: dict) -> str:
+    """只走代码内置构造器(不查 DB),供无 repo 场景兜底。"""
+    builder = _DEFAULT_BUILDERS.get(category, {}).get(key)
+    if builder is None:
+        raise KeyError(
+            f"未知 prompt: category={category!r} key={key!r}"
+            f"(已登记 {category}:{known_keys(category)})"
+        )
+    return builder(vars)
+
+
+class PromptRegistry:
+    """从 repo 解析 active prompt;无则回退代码内置常量。repo=None 时永远走兜底。"""
+
+    def __init__(self, repo=None) -> None:
+        self.repo = repo
+
+    async def render(
+        self, project_id: UUID, key: str, vars: dict, category: str = "pipeline"
+    ) -> str:
+        if self.repo is not None:
+            tmpl = await self.repo.get_active_prompt(project_id, key, category)
+            if tmpl is not None and (tmpl.body or "").strip():
+                return _render_template(tmpl.body, vars)
+        return render_default(category, key, vars)

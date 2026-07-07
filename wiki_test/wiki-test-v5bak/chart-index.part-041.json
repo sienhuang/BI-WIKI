@@ -1,0 +1,1996 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 41,
+  "of": 59,
+  "offset": 800,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/PublishCnTargetMonitor/const.ts:400:日均ARPU:mlbb:period",
+   "file": "src/views/PublishCnTargetMonitor/const.ts",
+   "startLine": 400,
+   "endLine": 496,
+   "source": "IndicatorCardConfig",
+   "title": "日均ARPU",
+   "key": "arpu",
+   "hint": "日均ARPU",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300406",
+   "measures": [
+    {
+     "col": "sum(pay_amt_daily)/100/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(pay_amt_daily)/100/sum(active_cnt)/sum(arpu_kpi)",
+     "alias": "completion_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "commonFilter.filter",
+    "args": [
+     "<expr:item => item.col !== 'definition_type'>"
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:26:国家区域:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 26,
+   "endLine": 95,
+   "source": "CascaderTable",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300015",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    {
+     "headerName": "动态表头",
+     "field": "$DYNAMIC_FIELD$",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 140,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日期对比",
+       "field": "compare_$DYNAMIC_FIELD$_rate",
+       "minWidth": 120,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "波动贡献度",
+       "field": "$DYNAMIC_FIELD$_contribute_rate",
+       "minWidth": 120
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:96:活跃标签:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 96,
+   "endLine": 200,
+   "source": "CascaderTable",
+   "tabName": "活跃标签",
+   "title": "活跃标签",
+   "key": "active_lable",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300083",
+   "measures": [
+    {
+     "col": "active_cnt_rate",
+     "alias": "active_cnt_percentage",
+     "function": "sum"
+    },
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt_all",
+     "alias": "active_cnt_all",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "active_lable",
+     "alias": "active_lable",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "active_lable",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    {
+     "headerName": "占比",
+     "field": "active_cnt_percentage",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "占比日期对比",
+       "field": "compare_logymd_percentage_rate",
+       "minWidth": 120,
+       "usePercentCell": true,
+       "percentSign": "pp",
+       "percentageBase": 100
+      }
+     ]
+    },
+    {
+     "headerName": "玩家数",
+     "field": "active_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "玩家数日期对比",
+       "field": "compare_logymd_rate",
+       "minWidth": 140,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "波动贡献度",
+       "field": "active_cnt_contribute_rate",
+       "minWidth": 120
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:201:社会属性标签:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 201,
+   "endLine": 305,
+   "source": "CascaderTable",
+   "tabName": "社会属性标签",
+   "title": "社会属性标签",
+   "key": "age_group",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300081",
+   "measures": [
+    {
+     "col": "active_cnt_rate",
+     "alias": "active_cnt_percentage",
+     "function": "sum"
+    },
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "active_cnt_all",
+     "alias": "active_cnt_all",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "age_group",
+     "alias": "age_group",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "age_group",
+       "minWidth": 160,
+       "alignLeft": true
+      }
+     ]
+    },
+    {
+     "headerName": "占比",
+     "field": "active_cnt_percentage",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 120,
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "占比日期对比",
+       "field": "compare_logymd_percentage_rate",
+       "minWidth": 120,
+       "usePercentCell": true,
+       "percentSign": "pp",
+       "percentageBase": 100
+      }
+     ]
+    },
+    {
+     "headerName": "打标玩家数",
+     "field": "active_cnt",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "打标玩家数日期对比",
+       "field": "compare_logymd_rate",
+       "minWidth": 160,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "波动贡献度",
+       "field": "active_cnt_contribute_rate",
+       "minWidth": 120
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:329:分国家数据:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 329,
+   "endLine": 417,
+   "source": "CascaderTable",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300009",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    {
+     "headerName": "动态表头",
+     "field": "$DYNAMIC_FIELD$",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "comparator": "<ref:numComparator>",
+     "minWidth": 140,
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "日期对比",
+       "field": "compare_$DYNAMIC_FIELD$_rate",
+       "minWidth": 120,
+       "usePercentCell": true
+      }
+     ]
+    },
+    {
+     "__call__": "createPercentMetricColumn",
+     "args": [
+      {
+       "headerName": "波动贡献度",
+       "field": "$DYNAMIC_FIELD$_contribute_rate",
+       "minWidth": 120
+      }
+     ]
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:418:活跃标签:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 418,
+   "endLine": 485,
+   "source": "CascaderTable",
+   "tabName": "活跃标签",
+   "title": "活跃标签",
+   "key": "active_lable",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300084",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "active_lable",
+     "alias": "active_lable",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/CascaderTable/const.ts:486:社会属性标签:mlbb:table",
+   "file": "src/views/UserOverview/Component/CascaderTable/const.ts",
+   "startLine": 486,
+   "endLine": 552,
+   "source": "CascaderTable",
+   "tabName": "社会属性标签",
+   "title": "社会属性标签",
+   "key": "age_group",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300082",
+   "measures": [
+    {
+     "col": "$DYNAMIC_FIELD$",
+     "alias": "$DYNAMIC_FIELD$",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "age_group",
+     "alias": "age_group",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:17:活跃用户:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 17,
+   "endLine": 70,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "活跃",
+   "title": "活跃用户",
+   "key": "recurring_cnt_30days",
+   "chartId": "uo_se_active_recurringcnt30days",
+   "hint": "30日回流活跃玩家数：当日登录过，且流失天数>=30的去重玩家数；\n新用户活跃玩家数：新增<=30天，且在当天有登录日志的去重玩家数；\n非回流老用户活跃玩家数：非30日回流玩家，且新增>30天，且在当天有登录日志的去重玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "30日回流用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "new_active_cnt",
+     "alias": "新用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "active_cnt-new_active_cnt-recurring_cnt_30days",
+     "alias": "非回流老用户数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:71:人均在线时长:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 71,
+   "endLine": 111,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "活跃",
+   "title": "人均在线时长",
+   "key": "online_avg",
+   "chartId": "uo_se_active_onlineavg",
+   "hint": "玩家当天人均在线时长，单位为分钟",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(online_dur)/sum(active_cnt)/60",
+     "alias": "人均在线时长",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:112:日活跃度:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 112,
+   "endLine": 153,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "活跃",
+   "title": "日活跃度",
+   "key": "activation",
+   "chartId": "uo_se_active_activation",
+   "hint": "(日活跃) / (近30日去重活跃玩家数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(active_cnt)/sum(active_cnt_30days)",
+     "alias": "日活跃度",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:154:MAU:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 154,
+   "endLine": 194,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "活跃",
+   "title": "MAU",
+   "key": "active_cnt_period",
+   "chartId": "uo_se_active_activecntperiod",
+   "hint": "统计自然月内的去重活跃玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300088",
+   "measures": [
+    {
+     "col": "sum(active_cnt_period)",
+     "alias": "MAU",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "getCommonMonthlyFixedFilters",
+    "args": []
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:195:近30日活跃玩家数:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 195,
+   "endLine": 235,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "活跃",
+   "title": "近30日活跃玩家数",
+   "key": "active_cnt_30days",
+   "chartId": "uo_se_active_activecnt30days",
+   "hint": "含统计日当天，最近30天的去重活跃玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(active_cnt_30days)",
+     "alias": "近30日活跃玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:242:新增类型:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 242,
+   "endLine": 289,
+   "source": "SecondaryIndicators",
+   "tab": "new",
+   "tabName": "新增",
+   "title": "新增类型",
+   "key": "pure_register_cnt",
+   "chartId": "uo_se_new_pureregistercnt",
+   "hint": "纯净新增玩家数：注册日期为当天的纯净新增的玩家数量；\n非纯净新增玩家数：注册日期排除纯净新增玩家后剩余的所有新增玩家数;",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(pure_register_cnt)",
+     "alias": "纯净新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_cnt)-sum(pure_register_cnt)",
+     "alias": "非纯净新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:290:渠道类型:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 290,
+   "endLine": 337,
+   "source": "SecondaryIndicators",
+   "tab": "new",
+   "tabName": "新增",
+   "title": "渠道类型",
+   "key": "natural_register_cnt",
+   "chartId": "uo_se_new_naturalregistercnt",
+   "hint": "自然新增玩家数：当天注册的自然新增玩家数量；\n广告新增玩家数：当天注册的非自然新增(视为广告新增)玩家数量;",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(natural_register_cnt)",
+     "alias": "自然新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(non_natural_register_cnt)",
+     "alias": "广告新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:338:新增LTV:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 338,
+   "endLine": 397,
+   "source": "SecondaryIndicators",
+   "tab": "new",
+   "tabName": "新增",
+   "title": "新增LTV",
+   "key": "ltv",
+   "chartId": "uo_se_new_ltv",
+   "hint": "LTV=新增玩家累计到第N天的付费金额/新增玩家数，单位为美元",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300085",
+   "measures": [
+    {
+     "col": "sum(register_charge_day30)/sum(register_reten_cnt)/100",
+     "alias": "新增LTV_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_charge_day60)/sum(register_reten_cnt)/100",
+     "alias": "新增LTV_60",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_charge_day90)/sum(register_reten_cnt)/100",
+     "alias": "新增LTV_90",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(register_charge_day180)/sum(register_reten_cnt)/100",
+     "alias": "新增LTV_180",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "register",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:405:纯净新增:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 405,
+   "endLine": 460,
+   "source": "SecondaryIndicators",
+   "tab": "retention",
+   "tabName": "留存",
+   "title": "纯净新增",
+   "key": "pure_reten_rate",
+   "chartId": "uo_se_retention_pureretenrate",
+   "hint": "计算T日纯净新增的玩家在T+1，T+6，T+29的活跃率",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300085",
+   "measures": [
+    {
+     "col": "sum(pure_reten_day2)/sum(pure_reten_day1)",
+     "alias": "次留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(pure_reten_day7)/sum(pure_reten_day1)",
+     "alias": "7留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(pure_reten_day30)/sum(pure_reten_day1)",
+     "alias": "30留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:461:老用户:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 461,
+   "endLine": 516,
+   "source": "SecondaryIndicators",
+   "tab": "retention",
+   "tabName": "留存",
+   "title": "老用户",
+   "key": "old_reten_rate",
+   "chartId": "uo_se_retention_oldretenrate",
+   "hint": "计算T日活跃老玩家 在T+1，T+6，T+29的活跃率",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300085",
+   "measures": [
+    {
+     "col": "sum(old_reten_day2)/sum(old_reten_day1)",
+     "alias": "次留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(old_reten_day7)/sum(old_reten_day1)",
+     "alias": "7留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(old_reten_day30)/sum(old_reten_day1)",
+     "alias": "30留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:517:活跃用户:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 517,
+   "endLine": 572,
+   "source": "SecondaryIndicators",
+   "tab": "retention",
+   "tabName": "留存",
+   "title": "活跃用户",
+   "key": "active_reten_rate",
+   "chartId": "uo_se_retention_activeretenrate",
+   "hint": "计算T日活跃玩家在T+1，T+6，T+29的活跃率",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300085",
+   "measures": [
+    {
+     "col": "sum(active_reten_day2)/sum(active_reten_day1)",
+     "alias": "次留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(active_reten_day7)/sum(active_reten_day1)",
+     "alias": "7留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(active_reten_day30)/sum(active_reten_day1)",
+     "alias": "30留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:573:回流用户:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 573,
+   "endLine": 628,
+   "source": "SecondaryIndicators",
+   "tab": "retention",
+   "tabName": "留存",
+   "title": "回流用户",
+   "key": "recurring_reten_rate",
+   "chartId": "uo_se_retention_recurringretenrate",
+   "hint": "计算T日30日回流玩家在T+1，T+6，T+29的活跃率",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300085",
+   "measures": [
+    {
+     "col": "sum(recurring_reten_day2)/sum(recurring_reten_day1)",
+     "alias": "次留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(recurring_reten_day7)/sum(recurring_reten_day1)",
+     "alias": "7留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(recurring_reten_day30)/sum(recurring_reten_day1)",
+     "alias": "30留",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/UserOverview/Component/SecondaryIndicators/const.ts:636:7日玩家流失:mlbb:period",
+   "file": "src/views/UserOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 636,
+   "endLine": 684,
+   "source": "SecondaryIndicators",
+   "tab": "loss",
+   "tabName": "流失",
+   "title": "7日玩家流失",
+   "key": "lose_cnt_rate_7",
+   "chartId": "uo_se_loss_losecntrate7",
+   "hint": "7日玩家流失率：7日流失人数/7日前DAU；\n7日流失玩家数：T-7当天有登录、且T-6~T期间未登录玩家/T-7当天登录玩家；",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300086",
+   "measures": [
+    {
+     "col": "sum(lose_cnt_7ds)/sum(active_cnt_7ds) ",
+     "alias": "7日流失率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(lose_cnt_7ds)",
+     "alias": "7日流失玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "aimana-cli",
+  "version": "0.1.0",
+  "description": "调用 AIMana 后端 API 的命令行工具（零依赖，Node 18+ 自带 fetch）",
+  "type": "module",
+  "bin": {
+    "aimana": "./aimana.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

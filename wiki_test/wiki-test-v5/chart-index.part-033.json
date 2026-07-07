@@ -1,0 +1,1593 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 33,
+  "of": 59,
+  "offset": 640,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/MlbbDashboard/const.ts:95:日均收入金额:mlbb:indicator",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 95,
+   "endLine": 170,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "chartId": "db_in_payamt",
+   "hint": "所选日期的日均收入金额",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:95:日均收入金额:mlbb:period",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 95,
+   "endLine": 170,
+   "source": "IndicatorCardConfig",
+   "title": "日均收入金额",
+   "key": "pay_amt",
+   "chartId": "db_in_payamt",
+   "hint": "所选日期的日均收入金额",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:171:日均新增玩家数:mlbb:indicator",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 171,
+   "endLine": 244,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "chartId": "db_in_registercnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:171:日均新增玩家数:mlbb:period",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 171,
+   "endLine": 244,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "chartId": "db_in_registercnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300368",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:245:纯净新增留存:mlbb:indicator",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 245,
+   "endLine": 361,
+   "source": "IndicatorCardConfig",
+   "title": "纯净新增留存",
+   "key": "pure_reten_day",
+   "chartId": "db_in_pureretenday",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pure_reten_day2)/sum(pure_reten_day2_total) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day7)/sum(pure_reten_day7_total) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day30)/sum(pure_reten_day30_total) * 100",
+     "alias": "num_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "retention",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:245:纯净新增留存:mlbb:period",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 245,
+   "endLine": 361,
+   "source": "IndicatorCardConfig",
+   "title": "纯净新增留存",
+   "key": "pure_reten_day",
+   "chartId": "db_in_pureretenday",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300196",
+   "measures": [
+    {
+     "col": "sum(pure_reten_day2)/sum(pure_reten_day2_total)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day7)/sum(pure_reten_day7_total)",
+     "alias": "value_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(pure_reten_day30)/sum(pure_reten_day30_total)",
+     "alias": "value_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "retention",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:362:日均回流玩家数:mlbb:indicator",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 362,
+   "endLine": 437,
+   "source": "IndicatorCardConfig",
+   "title": "日均回流玩家数",
+   "key": "recurring_cnt_30days",
+   "chartId": "db_in_recurringcnt30days",
+   "hint": "(所选日期按天回流玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlbbDashboard/const.ts:362:日均回流玩家数:mlbb:period",
+   "file": "src/views/MlbbDashboard/const.ts",
+   "startLine": 362,
+   "endLine": 437,
+   "source": "IndicatorCardConfig",
+   "title": "日均回流玩家数",
+   "key": "recurring_cnt_30days",
+   "chartId": "db_in_recurringcnt30days",
+   "hint": "(所选日期按天回流玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ],
+    "preFormat": "mlbb_overview_datasetid_replace_formatter"
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:82:区域:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 82,
+   "endLine": 137,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200009",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "province_key",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:138:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 138,
+   "endLine": 193,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "channel",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:196:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 196,
+   "endLine": 251,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "pay_amt / 100",
+     "alias": "pay_amt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "channel",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:254:区域:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 254,
+   "endLine": 309,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200009",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "province_key",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:310:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 310,
+   "endLine": 365,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "channel",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:368:区域:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 368,
+   "endLine": 423,
+   "source": "CascaderTable",
+   "tab": "pure_register_cnt",
+   "tabName": "区域",
+   "title": "区域",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200009",
+   "measures": [
+    {
+     "col": "pure_register_cnt",
+     "alias": "pure_register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "province_key",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:424:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 424,
+   "endLine": 479,
+   "source": "CascaderTable",
+   "tab": "pure_register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "pure_register_cnt",
+     "alias": "pure_register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "channel",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:497:分城市数据:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 497,
+   "endLine": 566,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "分城市数据",
+   "title": "分城市数据",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200010",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "active_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "city",
+     "alias": "city",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n        return {\n          getAppName: () => 'mlcn',\n        };\n      }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:567:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 567,
+   "endLine": 634,
+   "source": "CascaderTable",
+   "tab": "active_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "field": "logymd",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "enabledSpel": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:637:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 637,
+   "endLine": 704,
+   "source": "CascaderTable",
+   "tab": "pay_amt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "pay_amt / 100",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "enabledSpel": true
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:707:分城市数据:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 707,
+   "endLine": 776,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "分城市数据",
+   "title": "分城市数据",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200010",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "city",
+     "alias": "city",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n        return {\n          getAppName: () => 'mlcn',\n        };\n      }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:777:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 777,
+   "endLine": 844,
+   "source": "CascaderTable",
+   "tab": "register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "field": "logymd",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  }
+ ]
+}

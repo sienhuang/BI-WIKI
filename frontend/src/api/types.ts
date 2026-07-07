@@ -1,0 +1,321 @@
+export interface Project {
+  id: string
+  name: string
+  schema_md: string
+  purpose_md: string
+  owner_uid?: string | null
+  auto_ingest?: boolean | null
+  scan_prefix?: string | null
+  scan_interval_min?: number
+  created_at: string
+}
+
+export interface Page {
+  id: string
+  project_id: string
+  slug: string
+  type: string
+  title: string
+  body: string
+  frontmatter: Record<string, any>
+  content_hash: string
+  version: number
+  created_at: string
+  updated_at: string
+}
+
+export interface Usage {
+  projects: number
+  pages: number
+  storage_bytes: number
+  llm_chars: number
+  limits: {
+    max_projects: number
+    max_pages: number
+    max_storage_bytes: number
+    max_llm_chars: number
+  }
+}
+
+export interface PageRevision {
+  id: string
+  page_id: string
+  version: number
+  title: string
+  body: string
+  frontmatter: Record<string, any>
+  editor: string | null
+  reason: string
+  created_at: string
+}
+
+export interface Source {
+  id: string
+  project_id: string
+  filename: string
+  object_key: string
+  hash: string
+  ingested_at: string | null
+}
+
+export interface WrittenPage {
+  slug: string
+  type: string
+  title: string
+}
+
+export interface IngestResult {
+  source_id: string
+  source_filename: string
+  written_slugs: string[]
+  written_pages: WrittenPage[]
+  page_count: number
+  review_count: number
+  merged_count: number   // 自动去重合并掉的页数(M10-2)
+  analysis_chars: number
+}
+
+export interface Job {
+  id: string
+  project_id: string
+  type: string
+  status: "pending" | "running" | "done" | "error"
+  payload: Record<string, any>
+  detail: string
+  result: IngestResult | null
+  error: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface ReviewItem {
+  id: string
+  project_id: string
+  type: string
+  title: string
+  description: string
+  options: string[]
+  search_queries: string[]
+  pages: string[]
+  source_id: string | null
+  status: "open" | "resolved"
+  resolved_action: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface SearchHit {
+  slug: string
+  title: string
+  type: string
+  score: number
+}
+
+export interface GraphNode {
+  slug: string
+  title: string
+  type: string
+  link_count: number
+}
+export interface GraphEdge {
+  source: string
+  target: string
+}
+export interface GraphData {
+  nodes: GraphNode[]
+  edges: GraphEdge[]
+}
+export interface RelatedPage {
+  slug: string
+  title: string
+  type: string
+  score: number
+  signals: Record<string, number>
+}
+
+export interface LineageEdge {
+  name: string
+  field_edges: number
+}
+export interface TableLineageResult {
+  table: string
+  enabled: boolean
+  upstream: LineageEdge[]
+  downstream: LineageEdge[]
+}
+export interface FieldLineageResult {
+  enabled: boolean
+  target: Record<string, unknown> | null
+  sql: string | null
+  lineage: Record<string, unknown>[]
+  error?: string | null
+}
+export interface RecursiveLineageRow {
+  depth: number
+  target_field_name: string
+  target_dataset_name: string
+  source_field_name: string
+  source_dataset_name: string
+  lineage_type: string
+  [k: string]: unknown
+}
+
+export interface Conversation {
+  id: string
+  project_id: string
+  owner_uid?: string | null
+  title: string
+  created_at: string
+  updated_at: string
+}
+export interface Message {
+  id: string
+  conversation_id: string
+  role: string
+  content: string
+  references: { slug: string; title: string; type: string; score: number }[]
+  created_at: string
+}
+
+export type ChatEvent =
+  | { type: "references"; items: Message["references"] }
+  | { type: "token"; text: string }
+  | { type: "done"; message_id: string }
+  | { type: "error"; message: string }
+
+export interface EvalFolder {
+  id: string
+  project_id: string
+  name: string
+  created_at: string
+  item_count: number
+}
+
+export interface EvalItem {
+  id: string
+  project_id: string
+  folder_id: string | null
+  folder_name: string
+  question: string
+  reference_answer: string | null
+  expected_slugs: string[]
+  recall_goal: string | null
+  tags: string[]
+  enabled: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface FolderScore {
+  avg: number
+  count: number
+  recall?: number
+  recall_count?: number
+}
+
+export interface EvalRun {
+  id: string
+  project_id: string
+  folder_id: string | null
+  status: "pending" | "running" | "done" | "error"
+  trigger: "manual" | "scheduled"
+  model: string | null
+  note: string
+  item_count: number
+  avg_score: number | null
+  recall_rate: number | null
+  folder_scores: Record<string, FolderScore>
+  error: string | null
+  created_at: string
+  finished_at: string | null
+}
+
+export interface EvalResult {
+  id: string
+  run_id: string
+  item_id: string | null
+  question: string
+  folder: string
+  reference_answer: string | null
+  answer: string
+  score: number | null
+  recall_hit: boolean | null
+  reason: string
+  refs: { slug: string; title: string; type: string; score: number }[]
+  created_at: string
+}
+
+export interface EvalRunDetail {
+  run: EvalRun
+  results: EvalResult[]
+}
+
+// ── 动态 pipeline 配置 ──
+export interface PromptResolved {
+  key: string
+  body: string
+  version: number
+  active: boolean
+  source: "project" | "code-default"
+}
+
+export interface RecipeStep {
+  use: string
+  [k: string]: unknown
+}
+
+export interface RecipeResolved {
+  name: string
+  spec: { steps: RecipeStep[] }
+  version: number
+  source: "project" | "code-default"
+}
+
+export interface SourceConnection {
+  id: string
+  project_id: string
+  provider: string
+  config: Record<string, unknown>
+  secret_ref: string | null
+  scan_interval_min: number
+  created_at: string
+}
+
+export interface IntrospectResult {
+  created: string[]
+  count: number
+}
+
+export interface StepsInfo {
+  registered: string[]
+  reloadable_modules: string[]
+  module_steps: Record<string, string[]>
+  hot_reload_enabled: boolean
+  watch_enabled: boolean
+}
+
+export interface ReloadResult {
+  module?: string
+  added?: string[]
+  changed?: string[]
+  now_registered?: string[]
+  created_file?: boolean
+  reloaded?: ReloadResult[]
+}
+
+// glossary 词条补库映射(enrich)
+export interface GlossaryEnrichProposal {
+  slug: string
+  title: string
+  aliases: string[]
+  exact: string[]      // 精确匹配的代号(高置信)
+  prefix: string[]     // 前缀匹配的代号(低置信,需确认)
+  expansions: string[] // 拟写入/已写入的库前缀
+  applied: boolean
+}
+
+export interface GlossaryEnrichResult {
+  applied: boolean
+  code_inventory: Record<string, number>
+  proposals: GlossaryEnrichProposal[]
+}

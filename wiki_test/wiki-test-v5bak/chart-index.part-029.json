@@ -1,0 +1,1377 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 29,
+  "of": 59,
+  "offset": 560,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/MCGGOverview/Component/CascaderTable/const.ts:1321:分国家数据:mcgg:table",
+   "file": "src/views/MCGGOverview/Component/CascaderTable/const.ts",
+   "startLine": 1321,
+   "endLine": 1545,
+   "source": "CascaderTable",
+   "tab": "new_retention",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mcgg",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300172",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_2)/sum(register_reten_cnt_2_total) * 100",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "register_reten_cnt_2_total",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_7)/sum(register_reten_cnt_7_total) * 100",
+     "alias": "num_7",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "register_reten_cnt_7_total",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_30)/sum(register_reten_cnt_30_total) * 100",
+     "alias": "num_30",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "register_reten_cnt_30_total",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 5,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(register_reten_cnt_2_total)",
+     "alias": "register_reten_cnt_2_total",
+     "function": "parentheses"
+    },
+    {
+     "col": "sum(register_reten_cnt_7_total)",
+     "alias": "register_reten_cnt_7_total",
+     "function": "parentheses"
+    },
+    {
+     "col": "sum(register_reten_cnt_30_total)",
+     "alias": "register_reten_cnt_30_total",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n                return {\n                  getAppName: () => 'mcgg',\n                };\n              }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "日均新增次留",
+     "field": "num",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 160,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增7留",
+     "field": "num_7",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增30留",
+     "field": "num_30",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 120,
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增次留日期对比",
+     "field": "num_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "percentSign": "pp"
+     },
+     "minWidth": 200,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true, percentSign: 'pp' })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增7留日期对比",
+     "field": "num_7_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "percentSign": "pp"
+     },
+     "minWidth": 200,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true, percentSign: 'pp' })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增30留日期对比",
+     "field": "num_30_rate",
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "percentSign": "pp"
+     },
+     "minWidth": 200,
+     "comparator": "<ref:numComparator>",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true, percentSign: 'pp' })>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增次留波动贡献度",
+     "field": "num_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 200,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增7留波动贡献度",
+     "field": "num_7_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 200,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "日均新增30留波动贡献度",
+     "field": "num_30_contribute_rate",
+     "__spread__": "<ref:getCellExportParams({ isPercentage: true })>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": 200,
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/CascaderTable/const.ts:1548:分国家数据:mcgg:table",
+   "file": "src/views/MCGGOverview/Component/CascaderTable/const.ts",
+   "startLine": 1548,
+   "endLine": 1622,
+   "source": "CascaderTable",
+   "tab": "recurring_cnt_30days",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mcgg",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300009",
+   "measures": [
+    {
+     "col": "recurring_cnt_30days",
+     "alias": "recurring_cnt_30days",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n              return {\n                getAppName: () => 'mcgg',\n              };\n            }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    "<expr:...metrics.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:71:月均活跃度:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 71,
+   "endLine": 120,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "活跃",
+   "title": "月均活跃度",
+   "key": "mau",
+   "hint": "月度指标不受日期筛选器控制;\n自然月粒度下，月均DAU / MAU=(sum(月每日活跃玩家数) / 月总天数) / (月去重活跃玩家数)",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300198",
+   "measures": [
+    {
+     "col": "sum(mau)",
+     "alias": "MAU",
+     "function": "trim"
+    },
+    {
+     "col": "sum(monthly_activity_ratio)",
+     "alias": "月均活跃度",
+     "function": "trim",
+     "type": "%"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "getCommonMonthlyFixedFilters",
+    "args": [
+     {
+      "date_type": "mtd",
+      "appName": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:121:在线时长:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 121,
+   "endLine": 161,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "活跃",
+   "title": "在线时长",
+   "key": "online_dur",
+   "hint": "玩家当天人均在线时长，单位为分钟",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": "sum(online_dur)/sum(active_cnt)/60",
+     "alias": "在线时长",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:162:PCU & ACU:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 162,
+   "endLine": 210,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "活跃",
+   "title": "PCU & ACU",
+   "key": "online",
+   "hint": "PCU: 最大同时在线玩家数\nACU: 平均同时在线玩家数",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300200",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "PCU",
+     "function": "max",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "ACU",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {
+    "enabledSpel": "true"
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:217:新增类型:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 217,
+   "endLine": 275,
+   "source": "SecondaryIndicators",
+   "tab": "add",
+   "tabName": "新增",
+   "title": "新增类型",
+   "key": "simulator_register_cnt",
+   "hint": "纯净新增：当日新注册且排除回流切号、模拟器和灰产后的去重玩家数\n切号新增：当日新注册且存在切换新老账号的去重玩家数\n模拟器新增：当日新注册且判定为模拟器设备的去重玩家数\n灰产新增：当日新注册且判定为灰产的去重玩家数",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.bar>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": "sum(pure_register_cnt)",
+     "alias": "纯净新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(switch_register_cnt)",
+     "alias": "切号新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(simulator_register_cnt)",
+     "alias": "模拟器新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(gray_register_cnt)",
+     "alias": "灰产新增玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:282:新增玩家:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 282,
+   "endLine": 316,
+   "source": "SecondaryIndicators",
+   "tab": "register_reten_cnt",
+   "tabName": "留存",
+   "title": "新增玩家",
+   "key": "register_reten_cnt",
+   "hint": "由于举报系统迭代，仅展示2024-08-01至今的数据。",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300222",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt_1)",
+     "alias": "新增玩家数",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:323:纯净新增玩家:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 323,
+   "endLine": 357,
+   "source": "SecondaryIndicators",
+   "tab": "pure_reten_cnt",
+   "tabName": "留存",
+   "title": "纯净新增玩家",
+   "key": "pure_reten_cnt",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300222",
+   "measures": [
+    {
+     "col": "sum(pure_reten_cnt_1)",
+     "alias": "纯净新增玩家数",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:364:付费玩家数:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 364,
+   "endLine": 404,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "付费玩家数",
+   "key": "pay_cnt",
+   "hint": "当日去重付费玩家数",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "付费玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:405:ARPU:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 405,
+   "endLine": 445,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(当日充值总美金额)/(当日活跃玩家数) * 100%",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "ARPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:446:充值渗透率:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 446,
+   "endLine": 487,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "充值渗透率",
+   "key": "pay_cnt_per_person",
+   "hint": "(当日付费玩家数)/(当日活跃玩家数) * 100%",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300197",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "充值渗透率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:488:月度实收率:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 488,
+   "endLine": 537,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "月度实收率",
+   "key": "actual_pay_amt",
+   "hint": "月度指标不受日期筛选器控制;\n(月度实收美金金额) / (月度商品定价总金额) * 100%",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['actual_pay_amt'])/100",
+     "alias": "月度实收金额",
+     "function": "trim"
+    },
+    {
+     "col": "sum(indicator_map['actual_pay_amt'])/cast(sum(indicator_map['pay_amt']) as decimal(38,0))",
+     "alias": "月度实收率",
+     "function": "trim",
+     "type": "%"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "getCommonMonthlyFixedFilters",
+    "args": [
+     {
+      "date_type": "monthly",
+      "appName": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:544:卡顿满足率:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 544,
+   "endLine": 613,
+   "source": "SecondaryIndicators",
+   "tab": "performance",
+   "tabName": "性能",
+   "title": "卡顿满足率",
+   "key": "pure_reten_cnt_2_7_30",
+   "hint": "平均每10分钟大卡次数<=2的角色战斗总场次/角色战斗总场次*100%；\n卡顿满足率已于2025.04.22从[client_battleend_performance] 改为 [client_battleend_performance_mc]",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['carden_caton_cnt'])/cast(sum(indicator_map['carden_battle_cnt']) as decimal(38, 0))",
+     "alias": "卡顿满足率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['carden_caton_cnt_low'])/cast(sum(indicator_map['carden_battle_cnt_low']) as decimal(38,0))",
+     "alias": "低端机",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['carden_caton_cnt_mid'])/cast (sum(indicator_map['carden_battle_cnt_mid']) as decimal(38,0))",
+     "alias": "中端机",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['carden_caton_cnt_high'])/cast(sum(indicator_map['carden_battle_cnt_high']) as decimal(38,0))",
+     "alias": "高端机",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(indicator_map['carden_caton_cnt_hightall'])/cast(sum(indicator_map['carden_battle_cnt_hightall']) as decimal(38,0))",
+     "alias": "极高端机",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:620:网络满足率:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 620,
+   "endLine": 661,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&登录",
+   "title": "网络满足率",
+   "key": "network_satisfy_rate",
+   "hint": "一局比赛中ping值跳跃到100ms以上的次数占总体ping次数的占比小于等于5%的场次的占比",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "sum(indicator_map['network_stdping_cnt'])/cast(sum(indicator_map['network_battle_cnt']) as decimal(38,0))",
+     "alias": "网络满足率",
+     "function": "trim",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:662:ping均值:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 662,
+   "endLine": 702,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&登录",
+   "title": "ping均值",
+   "key": "ping_avg",
+   "hint": "玩家单局战斗的ping的均值",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "SUM(indicator_map['network_timedelay_cnt']) / cast(SUM(indicator_map['network_battle_cnt']) as decimal(38,0))",
+     "alias": "ping均值",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:703:小重连次数均值:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 703,
+   "endLine": 743,
+   "source": "SecondaryIndicators",
+   "tab": "network",
+   "tabName": "网络&登录",
+   "title": "小重连次数均值",
+   "key": "smallreconnect_per10min_cnt",
+   "hint": "角色各对局(smallreconnect_num/battletime*600)的和 / 角色战斗总场次,相当于平均10分钟小重连次数",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": " SUM(indicator_map['smallreconnect_per10min_cnt']) / cast(SUM(indicator_map['smallreconnect_per10min_battle_cnt']) as decimal(38,0))",
+     "alias": "小重连次数均值",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:750:匹配成功率:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 750,
+   "endLine": 809,
+   "source": "SecondaryIndicators",
+   "tab": "experience",
+   "tabName": "体验",
+   "title": "匹配成功率",
+   "key": "match_success_rate",
+   "hint": "今日匹配成功的战局 / 总匹配战局 * 100%，爽局模式2025-04-22开启",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "SUM(indicator_map['match_success_cnt_39'] + indicator_map['match_success_cnt_201'] + indicator_map['match_success_cnt_301'] + indicator_map['match_success_cnt_170'] ) / cast(SUM(indicator_map['match_battle_cnt_39'] + indicator_map['match_battle_cnt_201'] + indicator_map['match_battle_cnt_301'] + indicator_map['match_battle_cnt_170']) as decimal(38,0))",
+     "alias": "匹配成功率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts:810:匹配成功耗时:mcgg:period",
+   "file": "src/views/MCGGOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 810,
+   "endLine": 868,
+   "source": "SecondaryIndicators",
+   "tab": "experience",
+   "tabName": "体验",
+   "title": "匹配成功耗时",
+   "key": "match_time",
+   "hint": "sum(每场战斗匹配时长) / 总匹配战局数，爽局模式2025-04-22开启",
+   "scope": "mcgg",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300016",
+   "measures": [
+    {
+     "col": "SUM(indicator_map['match_success_time_39'] + indicator_map['match_success_time_201'] + indicator_map['match_success_time_301'] + indicator_map['match_success_time_170']) / cast(SUM(indicator_map['match_success_cnt_39'] + indicator_map['match_success_cnt_201'] + indicator_map['match_success_cnt_301'] + indicator_map['match_success_cnt_170']) as decimal(38,0))",
+     "alias": "匹配成功耗时",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mcgg"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/MCGGOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 138,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    },
+    {
+     "col": "network_group",
+     "alias": "network_group",
+     "function": ""
+    },
+    {
+     "col": "install_label",
+     "alias": "install_label",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    },
+    {
+     "headerName": "广告渠道",
+     "field": "network_group",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "玩家类型",
+     "field": "install_label",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MCGGOverview/const.ts:22:日均DAU:mlbb:indicator",
+   "file": "src/views/MCGGOverview/const.ts",
+   "startLine": 22,
+   "endLine": 91,
+   "source": "IndicatorCardConfig",
+   "title": "日均DAU",
+   "key": "active_cnt",
+   "hint": "(所选日期按天活跃玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300005",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  }
+ ]
+}

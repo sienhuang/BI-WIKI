@@ -1,0 +1,2428 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 24,
+  "of": 59,
+  "offset": 460,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:544:玩家段位分布:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 544,
+   "endLine": 598,
+   "source": "SecondaryIndicators",
+   "tab": "day_last_bigranklvl",
+   "tabName": "段位",
+   "title": "玩家段位分布",
+   "key": "rate_of_bigrank",
+   "chartId": "ex_se_daylastbigranklvl_rateofbigrank",
+   "hint": "每日各段位玩家数/每日总玩家数 * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.bar>",
+   "dataSetId": "300124",
+   "measures": [
+    {
+     "col": "sum(rank_distribute_role_array)/sum(active_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(rank_distribute_role_array)",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "day_last_bigranklvl",
+     "alias": "day_last_bigranklvl",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:605:人均场次:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 605,
+   "endLine": 646,
+   "source": "SecondaryIndicators",
+   "tab": "battle_cnt_per_person",
+   "tabName": "活跃",
+   "title": "人均场次",
+   "key": "battle_cnt_per_person",
+   "chartId": "ex_se_battlecntperperson_battlecntperperson",
+   "hint": "玩家人均对局场次",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300116",
+   "measures": [
+    {
+     "col": "sum(battle_cnt)/sum(active_cnt)",
+     "alias": "人均场次",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:654:转化漏斗:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 654,
+   "endLine": 715,
+   "source": "SecondaryIndicators",
+   "tab": "new_user_battle_funnel",
+   "tabName": "转化漏斗",
+   "title": "转化漏斗",
+   "key": "new_user_battle_funnel",
+   "chartId": "ex_se_newuserbattlefunnel_newuserbattlefunnel",
+   "hint": "新增玩家引导 & 场次漏斗：新增首日达成各场次分层的玩家人数；\n数据起始日期为2022-05-29；\n由于埋点缺失，新增玩家引导转化漏斗在2024.1.31 ~ 2024.3.13  及  2024.6.25 ~ 2024.8.18 期间数据为空。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.funnel>",
+   "dataSetId": "300126",
+   "measures": [
+    {
+     "col": "sum(new_user_battle_cnt)/sum(new_user_battle_cnt_pre)*100",
+     "alias": "percent",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(new_user_battle_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "new_user_battle_funnel",
+     "alias": "new_user_battle_funnel",
+     "function": ""
+    },
+    {
+     "col": "config_order",
+     "alias": "config_order",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:716:转化趋势:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 716,
+   "endLine": 777,
+   "source": "SecondaryIndicators",
+   "tab": "new_user_battle_funnel",
+   "tabName": "转化漏斗",
+   "title": "转化趋势",
+   "key": "new_user_battle_trend",
+   "chartId": "ex_se_newuserbattlefunnel_newuserbattletrend",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300126",
+   "measures": [
+    {
+     "col": "sum(new_user_battle_cnt)/sum(new_user_battle_cnt_pre)",
+     "alias": "转化率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(new_user_battle_cnt)",
+     "alias": "玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:785:转化漏斗:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 785,
+   "endLine": 846,
+   "source": "SecondaryIndicators",
+   "tab": "recall_user_battle_funnel",
+   "tabName": "转化漏斗",
+   "title": "转化漏斗",
+   "key": "recall_user_battle_funnel",
+   "chartId": "ex_se_recalluserbattlefunnel_recalluserbattlefunnel",
+   "hint": "回流玩家场次漏斗：30日回流后首日达成各场次分层的玩家人数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.funnel>",
+   "dataSetId": "300128",
+   "measures": [
+    {
+     "col": "sum(recall_user_battle_cnt)/sum(recall_user_battle_cnt_pre)*100",
+     "alias": "percent",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(recall_user_battle_cnt)",
+     "alias": "value",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "recall_user_battle_funnel",
+     "alias": "recall_user_battle_funnel",
+     "function": ""
+    },
+    {
+     "col": "config_order",
+     "alias": "config_order",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:847:转化趋势:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 847,
+   "endLine": 908,
+   "source": "SecondaryIndicators",
+   "tab": "recall_user_battle_funnel",
+   "tabName": "转化漏斗",
+   "title": "转化趋势",
+   "key": "recall_user_battle_trend",
+   "chartId": "ex_se_recalluserbattlefunnel_recalluserbattletrend",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300128",
+   "measures": [
+    {
+     "col": "sum(recall_user_battle_cnt)/sum(recall_user_battle_cnt_pre)",
+     "alias": "转化率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "sum(recall_user_battle_cnt)",
+     "alias": "玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:915:匹配成功率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 915,
+   "endLine": 961,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "匹配成功率",
+   "key": "match_success_rate",
+   "chartId": "ex_se_matchexperience_matchsuccessrate",
+   "hint": "今日匹配成功的战局 / 总匹配战局 * 100%；\n数据起始日期为2023-12-20。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(successcnt_match_time_fm)/sum(battlecnt_match_time_fm)",
+     "alias": "匹配成功率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:962:匹配时长:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 962,
+   "endLine": 1006,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "匹配时长",
+   "key": "match_time",
+   "chartId": "ex_se_matchexperience_matchtime",
+   "hint": "sum(每场战斗匹配时长) / 总匹配战局数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(totalmatchtime_match_time_fm)/sum(battlecnt_match_time_fm)",
+     "alias": "匹配时长",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1007:神话率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1007,
+   "endLine": 1050,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "神话率",
+   "key": "myth_user_achieve_rate",
+   "chartId": "ex_se_matchexperience_mythuserachieverate",
+   "hint": "当日达成神话及以上段位的玩家数 / 活跃玩家数  * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(myth_user_cnt_fz)/sum(myth_user_cnt_total_fm)",
+     "alias": "神话率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1051:分路好局率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1051,
+   "endLine": 1095,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "分路好局率",
+   "key": "good_road_rate",
+   "chartId": "ex_se_matchexperience_goodroadrate",
+   "hint": "好局场次 / 所有对局场次 * 100%;\n好局：一场对局内, 没有任何分路交换, 没有实际分路冲突, 没有英雄和分路不匹配, 没有分路客诉；\n数据起始日期为2025-04-07；\n当仅选择部分国家时该看板数据不做展示。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(road_good_fz)/sum(road_good_fm)",
+     "alias": "分路好局率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1096:胜负达成率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1096,
+   "endLine": 1141,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "胜负达成率",
+   "key": "win_loss_achieve_rate",
+   "chartId": "ex_se_matchexperience_winlossachieverate",
+   "hint": "胜负干预局中，实际获胜的玩家 / 预期胜方玩家 * 100%；\n数据起始日期为2025-04-01。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(win_achieve_fz)/sum(win_achieve_fm)",
+     "alias": "胜负达成率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1142:平衡局占比:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1142,
+   "endLine": 1185,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "平衡局占比",
+   "key": "balance_battle_rate",
+   "chartId": "ex_se_matchexperience_balancebattlerate",
+   "hint": "排位匹配战斗中，在“跌宕、翻盘、碾压、小优、均衡”范围内，标签不为“碾压”的对局场数占比；\n因AIAD业务迁移，平衡局占比指标数据有效日期从2024-02-13开始。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(not_dominating_cnt_fz)/sum(leading_game_cnt_fm)",
+     "alias": "平衡局占比",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1186:开局成功率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1186,
+   "endLine": 1229,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "开局成功率",
+   "key": "battle_success_rate",
+   "chartId": "ex_se_matchexperience_battlesuccessrate",
+   "hint": "玩家匹配成功且进入战斗的对局数 / 所有匹配成功的对局数 * 100%；\n数据起始日期为2023-08-08。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(battle_success_fz)/sum(match_success_fm)",
+     "alias": "开局成功率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1230:温暖关投放率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1230,
+   "endLine": 1273,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "温暖关投放率",
+   "key": "battle_warmcnt_rate",
+   "chartId": "ex_se_matchexperience_battlewarmcntrate",
+   "hint": "今日是温暖关的对局数 / 总对局数 * 100%；\n数据起始日期为2023-09-19。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(battle_warmcnt_fz)/sum(total_battle_cnt_warm_fm)",
+     "alias": "温暖关投放率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1274:深度AI回退率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1274,
+   "endLine": 1318,
+   "source": "SecondaryIndicators",
+   "tab": "match_experience",
+   "tabName": "匹配体验",
+   "title": "深度AI回退率",
+   "key": "deep_ai_rollback_rate",
+   "chartId": "ex_se_matchexperience_deepairollbackrate",
+   "hint": "(每个battletime - aihooktime > 10的AI人次) / 需要深度AI接管的人次（排除58中的主动拉起和主动回退） * 100%；\n数据起始日期为2024-04-25。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(deep_ai_rollback_fz)/sum(deep_ai_rollback_fm)",
+     "alias": "深度AI回退率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1325:辱骂:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1325,
+   "endLine": 1375,
+   "source": "SecondaryIndicators",
+   "tab": "environment_abuse",
+   "tabName": "战场环境",
+   "title": "辱骂",
+   "key": "abuse",
+   "chartId": "ex_se_environmentabuse_abuse",
+   "hint": "由于举报系统迭代，仅展示2024-08-01至今的数据。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(battle_report_abuse_cnt)/sum(day_battle_cnt_surr_fm)",
+     "alias": "举报率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(battle_judge_abuse_succ_cnt)/sum(battle_report_abuse_cnt)",
+     "alias": "判罚率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1376:违规行为:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1376,
+   "endLine": 1433,
+   "source": "SecondaryIndicators",
+   "tab": "environment_abuse",
+   "tabName": "战场环境",
+   "title": "违规行为",
+   "key": "violation",
+   "chartId": "ex_se_environmentviolation_violation",
+   "hint": "由于举报系统迭代，仅展示2024-08-01至今的数据。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(battle_report_violation_cnt)/sum(day_battle_cnt_surr_fm)",
+     "alias": "举报率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(battle_judge_violation_succ_cnt)/sum(battle_report_violation_cnt)",
+     "alias": "判罚率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(battle_complaint_violation_cnt)/sum(battle_report_violation_cnt)",
+     "alias": "申诉率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts:1434:禁赛率:mlbb:period",
+   "file": "src/views/GameExperienceOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1434,
+   "endLine": 1479,
+   "source": "SecondaryIndicators",
+   "tab": "environment_abuse",
+   "tabName": "战场环境",
+   "title": "禁赛率",
+   "key": "suspension_rate",
+   "chartId": "ex_se_environmentabuse_suspensionrate",
+   "hint": "最低信誉分达90以下的玩家 / 每日参与匹配的玩家 * 100%；\n数据起始日期为2024-12-18。",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300342",
+   "measures": [
+    {
+     "col": "sum(forbidden_fz)/sum(forbidden_fm)",
+     "alias": "禁赛率",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:item.redYellowLineKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "1"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "all"
+      ]
+     },
+     {
+      "col": "config_id",
+      "operator": "=",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 119,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/const.ts:20:战场满意度:mlbb:indicator",
+   "file": "src/views/GameExperienceOverview/const.ts",
+   "startLine": 20,
+   "endLine": 91,
+   "source": "IndicatorCardConfig",
+   "title": "战场满意度",
+   "key": "meas_value",
+   "chartId": "ex_in_measvalue",
+   "hint": "每个赛季版本问卷中，对于战场现状表示满意的人群占比；长周期筛选下展示最近一次得分；由于指标计算为黑盒，无法按区域聚合，数据将不受区域筛选器影响，但受国家筛选器影响",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300112",
+   "measures": [
+    {
+     "col": "meas_value",
+     "alias": "num",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

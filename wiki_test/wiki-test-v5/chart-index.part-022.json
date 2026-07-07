@@ -1,0 +1,2212 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 22,
+  "of": 59,
+  "offset": 420,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/Competitor/CompetitorAnalysis/Component/SecondaryIndicators/const.ts:274:竞品重合30留:mlbb:period",
+   "file": "src/views/Competitor/CompetitorAnalysis/Component/SecondaryIndicators/const.ts",
+   "startLine": 274,
+   "endLine": 338,
+   "source": "SecondaryIndicators",
+   "tab": "active",
+   "tabName": "趋势分析",
+   "title": "竞品重合30留",
+   "key": "compet_reten_cnt_30days_rate",
+   "chartId": "an_se_active_competretencnt30daysrate",
+   "hint": "(T+29日登录的重合玩家去重) / (T日重合玩家去重) * 100%",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300061",
+   "measures": [
+    {
+     "col": "sum(compet_reten_cnt_30days)/sum(compet_act_cnt)",
+     "alias": "compet_value",
+     "function": "trim",
+     "type": "%"
+    },
+    {
+     "col": "sum(mlbb_reten_cnt_30days)/sum(mlbb_act_cnt)",
+     "alias": "mlbb_value",
+     "function": "trim",
+     "type": "%"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    },
+    {
+     "col": "compet_appname",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.BETWEEN>",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "0"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/CompetitorAnalysis/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/Competitor/CompetitorAnalysis/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 130,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "compet_appname",
+     "alias": "compet_appname",
+     "function": ""
+    },
+    {
+     "col": "app_order",
+     "alias": "app_order",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "游戏名称",
+     "field": "compet_appname"
+    },
+    {
+     "headerName": "日期",
+     "field": "logymd"
+    },
+    {
+     "headerName": "区域",
+     "field": "region"
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name || params.value || '-';\n        }>"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/Component/TableCard/const.ts:43:市场Top100游戏:mlbb:table",
+   "file": "src/views/Competitor/MarketAnalysis/Component/TableCard/const.ts",
+   "startLine": 43,
+   "endLine": 224,
+   "source": "TableCard",
+   "tabName": "市场Top100游戏",
+   "title": "市场Top100游戏",
+   "key": "Top100Data",
+   "chartId": "ma_ta_Top100Data",
+   "hint": "「下载量top100」、「MAU top100」、「收入金额top100」游戏并集，总数可能超过100",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300068",
+   "measures": [
+    {
+     "col": "st_downloads",
+     "alias": "st_downloads",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "st_mau",
+     "alias": "st_mau",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "st_income",
+     "alias": "st_income",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "app_name",
+     "alias": "app_name",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<expr:IndexColumnHeaderName[headerNameIndex]>",
+     "valueGetter": "<expr:(params: { data: { app_name: string }; node: { rowIndex: number } }) => {\n      return ['总计'].includes(params.data.app_name) ? '-' : params.node.rowIndex + 1;\n    }>",
+     "minWidth": 66,
+     "maxWidth": 66,
+     "width": 66,
+     "pinned": "left",
+     "sortable": false,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     },
+     "formatter": "<expr:(value: any) => value>"
+    },
+    {
+     "headerName": "竞品名称",
+     "field": "app_name",
+     "cellRenderer": "<expr:(params: { value: any }) => {\n            const value = params.value;\n            const styles = ['mlbb', 'MLBB'].includes(value) ? 'color: #7D17FFCC;' : '';\n            return styles ? `<span style=\">"
+    },
+    {
+     "headerName": "月均下载量(ST)",
+     "field": "st_downloads",
+     "customProps": {
+      "type": "int"
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isInt: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均下载量日期对比(ST)",
+     "field": "st_downloads_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "dynamicPrecision": true
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均MAU(ST)",
+     "field": "st_mau",
+     "customProps": {
+      "type": "int"
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isInt: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均MAU日期对比(ST)",
+     "field": "st_mau_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "dynamicPrecision": true
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均收入金额(ST)",
+     "field": "st_income",
+     "customProps": {
+      "type": "float"
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "twoDecimalFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均收入金额日期对比(ST)",
+     "field": "st_income_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "dynamicPrecision": true
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "false",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/Component/TableCard/const.ts:225:MLBB重合度Top100游戏:mlbb:table",
+   "file": "src/views/Competitor/MarketAnalysis/Component/TableCard/const.ts",
+   "startLine": 225,
+   "endLine": 366,
+   "source": "TableCard",
+   "tabName": "MLBB重合度Top100游戏",
+   "title": "MLBB重合度Top100游戏",
+   "key": "Top100CoincidentData",
+   "chartId": "ma_ta_Top100CoincidentData",
+   "hint": "",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300069",
+   "measures": [
+    {
+     "col": "compet_act_cnt",
+     "alias": "compet_act_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "compet_day_login_duration_avg",
+     "alias": "compet_day_login_duration_avg",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "app_name",
+     "alias": "app_name",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<expr:IndexColumnHeaderName[headerNameIndex]>",
+     "valueGetter": "<expr:(params: { data: { app_name: string }; node: { rowIndex: number } }) => {\n      return ['总计'].includes(params.data.app_name) ? '-' : params.node.rowIndex + 1;\n    }>",
+     "minWidth": 66,
+     "maxWidth": 66,
+     "width": 66,
+     "pinned": "left",
+     "sortable": false,
+     "suppressMovable": true,
+     "cellStyle": {
+      "textAlign": "left"
+     },
+     "formatter": "<expr:(value: any) => value>"
+    },
+    {
+     "headerName": "竞品名称",
+     "field": "app_name"
+    },
+    {
+     "headerName": "月均重合玩家数",
+     "field": "compet_act_cnt",
+     "customProps": {
+      "type": "int"
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isInt: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "integerFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均重合玩家数日期对比",
+     "field": "compet_act_cnt_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "dynamicPrecision": true
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均重合度",
+     "field": "compet_day_login_duration_avg",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "月均重合度日期对比",
+     "field": "compet_day_login_duration_avg_rate",
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "cellRenderer": "<ref:percentCell>",
+     "cellRendererParams": {
+      "dynamicPrecision": true,
+      "percentSign": "pp"
+     },
+     "valueFormatter": "<expr:(params: { value: any }) => tableCellFormatter({\n            params,\n            isPercentage: true,\n            dynamicPrecision: true,\n            percentSign: 'pp',\n          })>",
+     "comparator": "<ref:numComparator>",
+     "cellClass": "percentageFormat",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "false",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:61:MLBB月均下载量(ST):mlbb:indicator",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 61,
+   "endLine": 240,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均下载量(ST)",
+   "key": "register_cnt",
+   "chartId": "ma_in_registercnt",
+   "hint": "ST上获取到的MLBB的下载量",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_downloads",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:61:MLBB月均下载量(ST):mlbb:period",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 61,
+   "endLine": 240,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均下载量(ST)",
+   "key": "register_cnt",
+   "chartId": "ma_in_registercnt",
+   "hint": "ST上获取到的MLBB的下载量",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_downloads",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    },
+    {
+     "col": "app_name",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "in",
+     "values": [
+      "mlbb",
+      "st_gamemarket"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:241:MLBB月均MAU(ST):mlbb:indicator",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 241,
+   "endLine": 399,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均MAU(ST)",
+   "key": "active_cnt",
+   "chartId": "ma_in_activecnt",
+   "hint": "ST上获取到的MLBB的MAU",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_mau",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:241:MLBB月均MAU(ST):mlbb:period",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 241,
+   "endLine": 399,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均MAU(ST)",
+   "key": "active_cnt",
+   "chartId": "ma_in_activecnt",
+   "hint": "ST上获取到的MLBB的MAU",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_mau",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    },
+    {
+     "col": "app_name",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "in",
+     "values": [
+      "mlbb",
+      "st_gamemarket"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:400:MLBB月均收入(ST):mlbb:indicator",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 400,
+   "endLine": 560,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均收入(ST)",
+   "key": "pay_amt",
+   "chartId": "ma_in_payamt",
+   "hint": "ST上获取到的MLBB的流水",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_income",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/MarketAnalysis/const.ts:400:MLBB月均收入(ST):mlbb:period",
+   "file": "src/views/Competitor/MarketAnalysis/const.ts",
+   "startLine": 400,
+   "endLine": 560,
+   "source": "IndicatorCardConfig",
+   "title": "MLBB月均收入(ST)",
+   "key": "pay_amt",
+   "chartId": "ma_in_payamt",
+   "hint": "ST上获取到的MLBB的流水",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300064",
+   "measures": [
+    {
+     "col": "st_income",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    },
+    {
+     "col": "app_name",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "compare",
+     "comOperator": "between",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "app_name",
+     "operator": "in",
+     "values": [
+      "mlbb",
+      "st_gamemarket"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/Competitor/PublicOpinion/Component/TableCard/const.ts:15:指标汇总:mlbb:table",
+   "file": "src/views/Competitor/PublicOpinion/Component/TableCard/const.ts",
+   "startLine": 15,
+   "endLine": 113,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [
+    "review_cnt",
+    "review_cnt_rate"
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "category1",
+     "alias": "category1",
+     "function": ""
+    },
+    {
+     "col": "category2",
+     "alias": "category2",
+     "function": ""
+    },
+    {
+     "col": "keyword_en",
+     "alias": "keyword_en",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "一级分类",
+     "field": "category1",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "二级分类",
+     "field": "category2",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>"
+    },
+    {
+     "headerName": "关键词",
+     "field": "keyword_en",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    "<expr:...commonFilterConfig>"
+   ],
+   "senior": {
+    "enabledSpel": "true",
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    },
+    "skipRowlevelPermission": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/CountryOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/CountryOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 90,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "指标",
+     "field": "metricName",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:CustomGroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": "<ref:commonFilter>",
+   "senior": {
+    "enabledSpel": true,
+    "enabledCompareCalc": true,
+    "enabledContributeCalc": true,
+    "format": "country_overview",
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:460:分国家数据:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 460,
+   "endLine": 510,
+   "source": "CascaderTable",
+   "tab": "meas_value",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300114",
+   "measures": [
+    {
+     "col": "meas_value",
+     "alias": "meas_value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "国家",
+     "field": "country",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n      return {\n        getAppName: () => 'mlbb',\n      };\n    }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:511:模块:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 511,
+   "endLine": 561,
+   "source": "CascaderTable",
+   "tab": "meas_value",
+   "tabName": "模块",
+   "title": "模块",
+   "key": "meas_value",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300115",
+   "measures": [
+    {
+     "col": "meas_value",
+     "alias": "meas_value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "meas_name",
+     "alias": "meas_name",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:564:国家区域:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 564,
+   "endLine": 632,
+   "source": "CascaderTable",
+   "tab": "online_dur",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300117",
+   "measures": [
+    {
+     "col": "sum(online_dur)/sum(active_cnt)/60",
+     "alias": "online_dur_per_person",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "active_cnt",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(active_cnt)",
+     "alias": "active_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:633:用户类型:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 633,
+   "endLine": 708,
+   "source": "CascaderTable",
+   "tab": "online_dur",
+   "tabName": "用户类型",
+   "title": "用户类型",
+   "key": "ol_dur_user_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300118",
+   "measures": [
+    {
+     "col": "sum(ol_dur_user_type_role_cnt_arr)/sum(ol_dur_user_type_role_cnt_arr_total) * 100",
+     "alias": "user_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(ol_dur_user_type_arr)/sum(ol_dur_user_type_role_cnt_arr)/60",
+     "alias": "online_dur_per_person",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "ol_dur_user_type_role_cnt_arr",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(ol_dur_user_type_role_cnt_arr)",
+     "alias": "ol_dur_user_type_role_cnt_arr",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "ol_dur_user_type",
+     "alias": "ol_dur_user_type",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "format": "experience_overview_drill_usertype",
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:709:社会属性标签:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 709,
+   "endLine": 783,
+   "source": "CascaderTable",
+   "tab": "online_dur",
+   "tabName": "社会属性标签",
+   "title": "社会属性标签",
+   "key": "age_group",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300120",
+   "measures": [
+    {
+     "col": "sum(ol_dur_age_group_role_cnt_arr)/sum(ol_dur_age_group_role_cnt_arr_total)*100",
+     "alias": "user_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(ol_dur_age_group_arr)/sum(ol_dur_age_group_role_cnt_arr)/60",
+     "alias": "online_dur_per_person",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "ol_dur_age_group_role_cnt_arr",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(ol_dur_age_group_role_cnt_arr)",
+     "alias": "ol_dur_age_group_role_cnt_arr",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "age_group",
+     "alias": "age_group",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:784:社会属性标签:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 784,
+   "endLine": 858,
+   "source": "CascaderTable",
+   "tab": "online_dur",
+   "tabName": "社会属性标签",
+   "title": "社会属性标签",
+   "key": "sex",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300122",
+   "measures": [
+    {
+     "col": "sum(ol_dur_sex_role_cnt_arr)/sum(ol_dur_sex_role_cnt_arr_total)*100",
+     "alias": "user_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(ol_dur_sex_arr)/sum(ol_dur_sex_role_cnt_arr)/60",
+     "alias": "online_dur_per_person",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "ol_dur_sex_role_cnt_arr",
+      "resultData": "percent",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(ol_dur_sex_role_cnt_arr)",
+     "alias": "ol_dur_sex_role_cnt_arr",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "sex",
+     "alias": "sex",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:861:国家区域:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 861,
+   "endLine": 929,
+   "source": "CascaderTable",
+   "tab": "day_black_cnt_rate",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300130",
+   "measures": [
+    {
+     "col": "sum(day_black_cnt_country_fz)/sum(day_battle_cnt_country_fm)*100",
+     "alias": "day_black_per_round_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "day_battle_cnt_country_fm",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(day_battle_cnt_country_fm)",
+     "alias": "day_battle_cnt_country_fm",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts:930:开黑类型:mlbb:table",
+   "file": "src/views/GameExperienceOverview/Component/CascaderTable/const.ts",
+   "startLine": 930,
+   "endLine": 998,
+   "source": "CascaderTable",
+   "tab": "day_black_cnt_rate",
+   "tabName": "开黑类型",
+   "title": "开黑类型",
+   "key": "black_battle_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300131",
+   "measures": [
+    {
+     "col": "sum(day_black_type_cnt)/sum(day_black_type_cnt_total) * 100",
+     "alias": "cnt_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(day_black_type_cnt)/sum(day_battle_cnt_total) * 100",
+     "alias": "day_black_per_round_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "day_battle_cnt_total",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(day_battle_cnt_total)",
+     "alias": "day_battle_cnt_total",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "black_battle_type",
+     "alias": "black_battle_type",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "minWidth": "<ref:minWidth>",
+     "suppressMovable": true
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    },
+    {
+     "headerName": "<ref:headerName>",
+     "field": "<ref:field>",
+     "__spread__": "<ref:getCellExportParams(exportParams)>",
+     "comparator": "<ref:numComparator>",
+     "minWidth": "<ref:minWidth>",
+     "cellClass": "<ref:cellClass>",
+     "type": "rightAligned"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}

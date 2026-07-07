@@ -1,0 +1,1152 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 34,
+  "of": 59,
+  "offset": 660,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:847:分城市数据:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 847,
+   "endLine": 916,
+   "source": "CascaderTable",
+   "tab": "pure_register_cnt",
+   "tabName": "分城市数据",
+   "title": "分城市数据",
+   "key": "active",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200010",
+   "measures": [
+    {
+     "col": "pure_register_cnt",
+     "alias": "pure_register_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "city",
+     "alias": "city",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "城市",
+     "field": "city",
+     "suppressMovable": true,
+     "cellRenderer": "<ref:CountryFlag>",
+     "cellRendererParams": {
+      "getParams": "<expr:() => {\n        return {\n          getAppName: () => 'mlcn',\n        };\n      }>"
+     },
+     "customProps": {
+      "exportWithFormatter": true
+     },
+     "minWidth": 160
+    },
+    "<expr:...metricColumns.map(createMetricColumn)>"
+   ],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/CascaderTable/const.ts:917:渠道:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/CascaderTable/const.ts",
+   "startLine": 917,
+   "endLine": 984,
+   "source": "CascaderTable",
+   "tab": "pure_register_cnt",
+   "tabName": "渠道",
+   "title": "渠道",
+   "key": "channel",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200003",
+   "measures": [
+    {
+     "col": "pure_register_cnt",
+     "alias": "value",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "field": "logymd",
+        "formatter": 3,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "enabledSpel": true
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:71:近30日活跃玩家数:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 71,
+   "endLine": 111,
+   "source": "SecondaryIndicators",
+   "tab": "active_cnt",
+   "tabName": "活跃",
+   "title": "近30日活跃玩家数",
+   "key": "active_cnt_30days",
+   "hint": "含统计日当天，最近30天的去重活跃玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "active_cnt_30days",
+     "alias": "近30日活跃玩家数",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:112:PCU&ACU:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 112,
+   "endLine": 158,
+   "source": "SecondaryIndicators",
+   "tab": "active_cnt",
+   "tabName": "活跃",
+   "title": "PCU&ACU",
+   "key": "pcu_acu",
+   "hint": "PCU：最大同时在线玩家数\nACU：平均同时在线玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200011",
+   "measures": [
+    {
+     "col": "pcu",
+     "alias": "PCU",
+     "function": "max",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "acu",
+     "alias": "ACU",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:159:活跃度:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 159,
+   "endLine": 201,
+   "source": "SecondaryIndicators",
+   "tab": "active_cnt",
+   "tabName": "活跃",
+   "title": "活跃度",
+   "key": "active_cnt_rate",
+   "hint": "(日活跃) / (近30日去重活跃玩家数) * 100%",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(active_cnt)/sum(active_cnt_30days)",
+     "alias": "活跃度",
+     "function": "parentheses",
+     "type": "%",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:208:新增玩家:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 208,
+   "endLine": 242,
+   "source": "SecondaryIndicators",
+   "tab": "register_cnt",
+   "tabName": "留存",
+   "title": "新增玩家",
+   "key": "register_cnt",
+   "hint": "由于举报系统迭代，仅展示2024-08-01至今的数据。",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200004",
+   "measures": [
+    {
+     "col": "sum(register_reten_cnt[1])",
+     "alias": "新增玩家数",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:249:纯净新增玩家:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 249,
+   "endLine": 283,
+   "source": "SecondaryIndicators",
+   "tab": "pure_register_cnt",
+   "tabName": "留存",
+   "title": "纯净新增玩家",
+   "key": "pure_register_cnt",
+   "hint": "由于举报系统迭代，仅展示2024-08-01至今的数据。",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200004",
+   "measures": [
+    {
+     "col": "sum(pure_reten_cnt[1])",
+     "alias": "纯净新增玩家数",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:290:ARPU:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 290,
+   "endLine": 331,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "ARPU",
+   "key": "arpu",
+   "hint": "(当日充值总金额)/(当日活跃玩家数)",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(active_cnt)",
+     "alias": "ARPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:332:ARPPU:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 332,
+   "endLine": 373,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "ARPPU",
+   "key": "arppu",
+   "hint": "(当天总充值金额) / (当天充值的玩家数)",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(pay_amt/100)/sum(pay_cnt)",
+     "alias": "ARPPU",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:374:付费率:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 374,
+   "endLine": 416,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "付费率",
+   "key": "pay_rate",
+   "hint": "付费玩家数/活跃玩家数 * 100%",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)/sum(active_cnt)",
+     "alias": "付费率",
+     "type": "%",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:417:付费玩家数:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 417,
+   "endLine": 458,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "付费玩家数",
+   "key": "pay_cnt",
+   "hint": "当日去重付费玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(pay_cnt)",
+     "alias": "付费玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:459:新增付费玩家数:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 459,
+   "endLine": 500,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "新增付费玩家数",
+   "key": "new_pay_cnt",
+   "hint": "当日新增的玩家中出现付费行为的玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(create_pay_cnt)",
+     "alias": "新增付费玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:501:破冰付费玩家数:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 501,
+   "endLine": 542,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "破冰付费玩家数",
+   "key": "his_first_pay_cnt",
+   "hint": "当日首次出现付费行为的玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "sum(his_first_pay_cnt)",
+     "alias": "破冰付费玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts:543:月度累计收入金额:mlcn:period",
+   "file": "src/views/MlcnOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 543,
+   "endLine": 583,
+   "source": "SecondaryIndicators",
+   "tab": "income",
+   "tabName": "收入",
+   "title": "月度累计收入金额",
+   "key": "pay_amt_monthly",
+   "hint": "月度指标不受日期筛选器控制;\n月度累计收入金额，单位人民币",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300417",
+   "measures": [
+    {
+     "col": "pay_amt / 100",
+     "alias": "月度累计收入金额",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 4
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/MlcnOverview/Component/TableCard/const.ts:14:指标汇总:mlcn:table",
+   "file": "src/views/MlcnOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 133,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlcn",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "os",
+     "alias": "os",
+     "function": ""
+    },
+    {
+     "col": "channel",
+     "alias": "channel",
+     "function": ""
+    },
+    {
+     "col": "province_key",
+     "alias": "province_key",
+     "function": ""
+    },
+    {
+     "col": "city",
+     "alias": "city",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "province_key",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "城市",
+     "field": "city",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    },
+    {
+     "headerName": "操作系统",
+     "field": "os",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "渠道",
+     "field": "channel",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlcn"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    },
+    "enabledSpel": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/const.ts:16:日均DAU:mlcn:indicator",
+   "file": "src/views/MlcnOverview/const.ts",
+   "startLine": 16,
+   "endLine": 85,
+   "source": "IndicatorCardConfig",
+   "title": "日均DAU",
+   "key": "active_cnt",
+   "hint": "(所选日期按天活跃玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlcn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/const.ts:16:日均DAU:mlcn:period",
+   "file": "src/views/MlcnOverview/const.ts",
+   "startLine": 16,
+   "endLine": 85,
+   "source": "IndicatorCardConfig",
+   "title": "日均DAU",
+   "key": "active_cnt",
+   "hint": "(所选日期按天活跃玩家数进行累计)/(所选日期的总天数)",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "active_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/const.ts:86:日均新增玩家数:mlcn:indicator",
+   "file": "src/views/MlcnOverview/const.ts",
+   "startLine": 86,
+   "endLine": 157,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlcn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/const.ts:86:日均新增玩家数:mlcn:period",
+   "file": "src/views/MlcnOverview/const.ts",
+   "startLine": 86,
+   "endLine": 157,
+   "source": "IndicatorCardConfig",
+   "title": "日均新增玩家数",
+   "key": "register_cnt",
+   "hint": "所选日期的日均新增玩家数",
+   "scope": "mlcn",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "register_cnt",
+     "alias": "value",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn"
+     }
+    ]
+   },
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "register",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/MlcnOverview/const.ts:158:日均纯净新增玩家数:mlcn:indicator",
+   "file": "src/views/MlcnOverview/const.ts",
+   "startLine": 158,
+   "endLine": 231,
+   "source": "IndicatorCardConfig",
+   "title": "日均纯净新增玩家数",
+   "key": "pure_register_cnt",
+   "hint": "注册日期为当天的纯净新增的玩家数量",
+   "scope": "mlcn",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "200008",
+   "measures": [
+    {
+     "col": "pure_register_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2,
+        "other": {
+         "formulaFormat": "(r0.0 - r0.0) / r0.0 * 100"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": {
+    "__call__": "createCommonFilter",
+    "args": [
+     {
+      "appname": "mlcn",
+      "excludeFields": [
+       "granularity_type"
+      ]
+     }
+    ]
+   },
+   "senior": {},
+   "category": "register",
+   "moneyDivide": false
+  }
+ ]
+}

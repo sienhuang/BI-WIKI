@@ -1,0 +1,2395 @@
+{
+ "version": "1",
+ "generatedAt": "2026-06-05T02:49:03.589Z",
+ "rootDir": "src/views",
+ "chunk": {
+  "index": 26,
+  "of": 59,
+  "offset": 500,
+  "count": 20,
+  "totalEntries": 1163
+ },
+ "entries": [
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:434:首次充值玩家数:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 434,
+   "endLine": 474,
+   "source": "SecondaryIndicators",
+   "tab": "break_ice",
+   "tabName": "破冰",
+   "title": "首次充值玩家数",
+   "key": "first_pay_cnt",
+   "chartId": "io_se_breakice_firstpaycnt",
+   "hint": "当日首次出现充值行为的玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(first_pay_cnt)",
+     "alias": "首次充值玩家数",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:481:月度实收率:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 481,
+   "endLine": 527,
+   "source": "SecondaryIndicators",
+   "tab": "real_income",
+   "tabName": "实收",
+   "title": "月度实收率",
+   "key": "actual_pay_rate",
+   "chartId": "io_se_realincome_actualpayrate",
+   "hint": "月度指标不受日期筛选器控制;\n月度实收金额：实收金额，与金额类型无关；\n月度实收率：自然月粒度下，(月度实收美金额)/(月度商品定价总金额)*100%，与金额类型无关；",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.line>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "sum(actual_pay_amt)/100",
+     "alias": "月度实收金额",
+     "function": "parentheses"
+    },
+    {
+     "col": "sum(actual_pay_amt)/sum(cast(pay_amt as decimal(38, 0)))",
+     "alias": "月度实收率",
+     "function": "parentheses",
+     "type": "%"
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": {
+    "__call__": "getCommonMonthlyFixedFilters",
+    "args": []
+   },
+   "senior": {},
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:534:消耗来源:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 534,
+   "endLine": 730,
+   "source": "SecondaryIndicators",
+   "tab": "sub_diamond_operate",
+   "tabName": "消耗来源",
+   "title": "消耗来源",
+   "key": "sub_diamond_operate",
+   "chartId": "io_se_subdiamondoperate_subdiamondoperate",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300091",
+   "measures": [
+    {
+     "col": "sum(sub_diamond_operate_amt)/sum(cast(pay_amt_total as decimal(38,0)))",
+     "alias": "pay_amt_rate",
+     "function": "parentheses"
+    },
+    {
+     "col": "sub_diamond_operate_amt/58",
+     "alias": "acc_sub_diamond_operat_amt",
+     "function": "sum"
+    },
+    {
+     "col": "sub_diamond_operate_amt/58",
+     "alias": "sub_diamond_operat_amt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sub_diamond_operate_cnt",
+     "alias": "sub_diamond_operate_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "sub_diamond_operate",
+     "alias": "sub_diamond_operate",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:737:充值渠道:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 737,
+   "endLine": 926,
+   "source": "SecondaryIndicators",
+   "tab": "pay_channel",
+   "tabName": "充值渠道",
+   "title": "充值渠道",
+   "key": "pay_channel",
+   "chartId": "io_se_paychannel_paychannel",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300092",
+   "measures": [
+    {
+     "col": "sum(pay_channel_amt)/sum(cast(pay_amt_total as decimal(38,0)))",
+     "alias": "pay_amt_rate",
+     "function": "parentheses"
+    },
+    {
+     "col": "pay_channel_amt/100",
+     "alias": "acc_pay_channel_amt",
+     "function": "sum"
+    },
+    {
+     "col": "pay_channel_amt/100",
+     "alias": "pay_channel_amt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "pay_channel_cnt",
+     "alias": "pay_channel_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "pay_channel",
+     "alias": "pay_channel",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    }
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:933:上新资源解锁情况:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 933,
+   "endLine": 1115,
+   "source": "SecondaryIndicators",
+   "tab": "personalized_asset_analysis",
+   "tabName": "个性化资源分析",
+   "title": "上新资源解锁情况",
+   "key": "new_resource_unlock",
+   "chartId": "io_se_personalizedassetanalysis_newresourceunlock",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300425",
+   "measures": [
+    {
+     "col": "unlock_item_cnt",
+     "alias": "unlock_item_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "item_name",
+     "alias": "item_name",
+     "function": "max"
+    },
+    {
+     "col": "distribution_type",
+     "alias": "distribution_type",
+     "function": "max"
+    }
+   ],
+   "rows": [
+    {
+     "col": "item_id",
+     "alias": "item_id",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "filterEmptyBaseData": true,
+    "format": "item_release_formatter",
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "item_id"
+     ],
+     "row": {},
+     "col": {}
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:1116:全部资源转化情况:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1116,
+   "endLine": 1552,
+   "source": "SecondaryIndicators",
+   "tab": "personalized_asset_analysis",
+   "tabName": "个性化资源分析",
+   "title": "全部资源转化情况",
+   "key": "all_resource_conversion",
+   "chartId": "io_se_personalizedassetanalysis_allresourceconversion",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300428",
+   "measures": [
+    {
+     "col": "item_type_name",
+     "alias": "item_type_name",
+     "function": "max"
+    },
+    {
+     "col": "distribution_channel",
+     "alias": "distribution_channel",
+     "function": "max"
+    },
+    {
+     "col": "item_quality",
+     "alias": "item_quality",
+     "function": "max"
+    },
+    {
+     "col": "funnel_type",
+     "alias": "funnel_type",
+     "function": "max"
+    },
+    {
+     "col": "unlock_user_cnt",
+     "alias": "unlock_user_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "unlock_user_cnt/active_cnt*100",
+     "alias": "unlock_rate",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "equip_user_cnt",
+     "alias": "equip_user_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "equip_user_cnt/unlock_user_cnt*100",
+     "alias": "equip_rate",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "equip_start_battle_cnt",
+     "alias": "equip_start_battle_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(equip_start_battle_cnt)/avg(equip_user_cnt)",
+     "alias": "per_equip_start_battle_cnt",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(equip_hero_cnt)/avg(equip_user_cnt)",
+     "alias": "per_equip_hero_cnt",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "use_user_cnt",
+     "alias": "use_user_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "use_item_cnt",
+     "alias": "use_item_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "use_user_cnt/unlock_user_cnt*100",
+     "alias": "use_rate",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "item_id",
+     "alias": "item_id",
+     "function": ""
+    },
+    {
+     "col": "item_name",
+     "alias": "item_name",
+     "function": ""
+    },
+    {
+     "col": "item_type",
+     "alias": "item_type",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "filterEmptyBaseData": true
+   },
+   "category": "core-dau",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:1553:互动特效使用详情:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1553,
+   "endLine": 1743,
+   "source": "SecondaryIndicators",
+   "tab": "personalized_asset_analysis",
+   "tabName": "个性化资源分析",
+   "title": "互动特效使用详情",
+   "key": "interactive_effect",
+   "chartId": "io_se_personalizedassetanalysis_interactiveeffect",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300430",
+   "measures": [
+    {
+     "col": "item_name",
+     "alias": "item_name",
+     "function": "max"
+    },
+    {
+     "col": "use_user_cnt",
+     "alias": "use_user_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "use_item_cnt",
+     "alias": "use_item_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "item_id",
+     "alias": "item_id",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "filterEmptyBaseData": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts:1744:礼物使用详情:mlbb:period",
+   "file": "src/views/IncomeOverview/Component/SecondaryIndicators/const.ts",
+   "startLine": 1744,
+   "endLine": 1920,
+   "source": "SecondaryIndicators",
+   "tab": "personalized_asset_analysis",
+   "tabName": "个性化资源分析",
+   "title": "礼物使用详情",
+   "key": "gift_detail",
+   "chartId": "io_se_personalizedassetanalysis_giftdetail",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300432",
+   "measures": [
+    {
+     "col": "item_name",
+     "alias": "item_name",
+     "function": "max"
+    },
+    {
+     "col": "send_gift_user_cnt",
+     "alias": "send_gift_user_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "send_gift_cnt",
+     "alias": "send_gift_cnt",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "avg(send_gift_cnt)/avg(send_gift_user_cnt)",
+     "alias": "per_send_gift_cnt",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    },
+    {
+     "col": "gift_hot_val",
+     "alias": "gift_hot_val",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "item_id",
+     "alias": "item_id",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "filterEmptyBaseData": true
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/Component/TableCard/const.ts:14:指标汇总:mlbb:table",
+   "file": "src/views/IncomeOverview/Component/TableCard/const.ts",
+   "startLine": 14,
+   "endLine": 150,
+   "source": "TableCard",
+   "tab": "drill",
+   "tabName": "指标汇总",
+   "title": "指标汇总",
+   "key": "table_drill",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "logymd",
+     "function": ""
+    },
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    },
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    },
+    {
+     "col": "network_group",
+     "alias": "network_group",
+     "function": ""
+    },
+    {
+     "col": "pay_grade",
+     "alias": "pay_grade",
+     "function": ""
+    },
+    {
+     "col": "register_dur",
+     "alias": "register_dur",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "headerName": "日期",
+     "field": "logymd",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "区域",
+     "field": "region",
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "rowGroup": true,
+     "hide": true
+    },
+    {
+     "headerName": "国家",
+     "field": "country",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>",
+     "valueFormatter": "<expr:(params: { value: any }) => {\n          return getCountryInfoByCountryCode(params.value)?.country_name;\n        }>"
+    },
+    {
+     "headerName": "广告渠道",
+     "field": "network_group",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>"
+    },
+    {
+     "headerName": "付费等级",
+     "field": "pay_grade",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>"
+    },
+    {
+     "headerName": "注册时长",
+     "field": "register_dur",
+     "rowGroup": true,
+     "hide": true,
+     "cellRenderer": "<ref:GroupCellRenderer>"
+    }
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "between",
+     "values": "$dateRangeBefore$"
+    },
+    {
+     "col": "appname",
+     "operator": "=",
+     "values": [
+      "mlbb"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "=",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "=",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "=",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "drill": {
+     "isEnable": "true",
+     "drillLevel": 1
+    }
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/const.ts:17:收入金额:mlbb:indicator",
+   "file": "src/views/IncomeOverview/const.ts",
+   "startLine": 17,
+   "endLine": 100,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "chartId": "io_in_payamt",
+   "hint": "日均收入金额(定价) 或 日均税前流水金额，单位美元",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300094",
+   "measures": [
+    {
+     "col": "pay_amt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "money",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/const.ts:17:收入金额:mlbb:period",
+   "file": "src/views/IncomeOverview/const.ts",
+   "startLine": 17,
+   "endLine": 100,
+   "source": "IndicatorCardConfig",
+   "title": "收入金额",
+   "key": "pay_amt",
+   "chartId": "io_in_payamt",
+   "hint": "日均收入金额(定价) 或 日均税前流水金额，单位美元",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300089",
+   "measures": [
+    {
+     "col": "pay_amt/100",
+     "alias": "pay_amt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": []
+     }
+    },
+    {
+     "col": "pay_cnt",
+     "alias": "pay_cnt",
+     "function": "sum",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "pay_amt",
+      "alias": "",
+      "function": "avg"
+     },
+     {
+      "col": "pay_cnt",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "money",
+   "moneyDivide": true
+  },
+  {
+   "id": "src/views/IncomeOverview/const.ts:101:充值玩家数:mlbb:indicator",
+   "file": "src/views/IncomeOverview/const.ts",
+   "startLine": 101,
+   "endLine": 166,
+   "source": "IndicatorCardConfig",
+   "title": "充值玩家数",
+   "key": "pay_cnt",
+   "chartId": "io_in_paycnt",
+   "hint": "日均充值玩家数",
+   "scope": "mlbb",
+   "view": "indicator",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300094",
+   "measures": [
+    {
+     "col": "pay_cnt",
+     "alias": "num",
+     "function": "avg",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "percent",
+        "formatter": 2
+       }
+      ]
+     }
+    }
+   ],
+   "rows": [],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {},
+   "category": "pay-cnt",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/IncomeOverview/const.ts:101:充值玩家数:mlbb:period",
+   "file": "src/views/IncomeOverview/const.ts",
+   "startLine": 101,
+   "endLine": 166,
+   "source": "IndicatorCardConfig",
+   "title": "充值玩家数",
+   "key": "pay_cnt",
+   "chartId": "io_in_paycnt",
+   "hint": "日均充值玩家数",
+   "scope": "mlbb",
+   "view": "period",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300089",
+   "measures": [],
+   "rows": [
+    {
+     "col": "logymd",
+     "alias": "",
+     "function": ""
+    }
+   ],
+   "columns": [],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "assistLine": [
+     {
+      "col": "value",
+      "alias": "",
+      "function": "avg"
+     }
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:35:国家区域:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 35,
+   "endLine": 104,
+   "source": "CascaderTable",
+   "tab": "carden_caton_rate",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt) * 100",
+     "alias": "carden_caton_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "carden_battle_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(carden_battle_cnt)",
+     "alias": "carden_battle_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:105:机型:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 105,
+   "endLine": 182,
+   "source": "CascaderTable",
+   "tab": "carden_caton_rate",
+   "tabName": "机型",
+   "title": "机型",
+   "key": "model_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300107",
+   "measures": [
+    {
+     "col": "sum(carden_battle_cnt)/sum(carden_battle_cnt_total) * 100",
+     "alias": "battle_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt) * 100",
+     "alias": "carden_caton_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "carden_battle_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(carden_battle_cnt)",
+     "alias": "carden_battle_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "model_type",
+     "alias": "model_type",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "model_type",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:185:国家区域:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 185,
+   "endLine": 254,
+   "source": "CascaderTable",
+   "tab": "network_fill_rate",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(network_stdping_cnt)/sum(network_battle_cnt) * 100",
+     "alias": "network_fill_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "network_battle_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(network_battle_cnt)",
+     "alias": "network_battle_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:257:国家区域:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 257,
+   "endLine": 326,
+   "source": "CascaderTable",
+   "tab": "login_convert_rate",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(login_sucess_cnt)/sum(login_auth_cnt) * 100",
+     "alias": "login_convert_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "login_auth_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(login_auth_cnt)",
+     "alias": "login_auth_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:329:国家区域:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 329,
+   "endLine": 398,
+   "source": "CascaderTable",
+   "tab": "user_storage_download_complet_rate",
+   "tabName": "国家区域",
+   "title": "国家区域",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(user_storage_download_complete_cnt)/sum(user_download_login_cnt) * 100",
+     "alias": "user_storage_download_complet_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "user_download_login_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(user_download_login_cnt)",
+     "alias": "user_download_login_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "region",
+     "alias": "region",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "区域",
+       "field": "region",
+       "minWidth": 160
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "region"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:399:新老用户:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 399,
+   "endLine": 476,
+   "source": "CascaderTable",
+   "tab": "user_storage_download_complet_rate",
+   "tabName": "新老用户",
+   "title": "新老用户",
+   "key": "user_type",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.table>",
+   "dataSetId": "300104",
+   "measures": [
+    {
+     "col": "sum(user_download_login_cnt)/sum(user_download_login_cnt_total) * 100",
+     "alias": "user_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "__call__": "generateCompareCalc",
+      "args": [
+       {
+        "type": "compare_contribute",
+        "resultData": "subtract",
+        "formatter": 3
+       }
+      ]
+     }
+    },
+    {
+     "col": "sum(user_storage_download_complete_cnt)/sum(user_download_login_cnt) * 100",
+     "alias": "user_storage_download_complet_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "user_download_login_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(user_download_login_cnt)",
+     "alias": "user_download_login_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "user_type",
+     "alias": "user_type",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCheckDimensionColumn",
+     "args": [
+      {
+       "headerName": "全部分类",
+       "field": "user_type",
+       "minWidth": 200,
+       "alignLeft": true
+      }
+     ]
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "enabledTotalFromData": true,
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  },
+  {
+   "id": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts:494:分国家数据:mlbb:table",
+   "file": "src/views/InfrastructureOverview/Component/CascaderTable/const.ts",
+   "startLine": 494,
+   "endLine": 577,
+   "source": "CascaderTable",
+   "tab": "carden_caton_rate",
+   "tabName": "分国家数据",
+   "title": "分国家数据",
+   "key": "active",
+   "scope": "mlbb",
+   "view": "table",
+   "chartType": "<ref:ChartType.indicator>",
+   "dataSetId": "300099",
+   "measures": [
+    {
+     "col": "sum(carden_caton_cnt)/sum(carden_battle_cnt)*100",
+     "alias": "carden_caton_rate",
+     "function": "parentheses",
+     "compareCalc": {
+      "type": "compare_contribute",
+      "contributePolicyCode": "radioPolicy",
+      "contributeDependField": "carden_battle_cnt",
+      "resultData": "subtract",
+      "field": "logymd",
+      "formatter": 3,
+      "custom": null
+     }
+    },
+    {
+     "col": "sum(carden_battle_cnt)",
+     "alias": "carden_battle_cnt",
+     "function": "parentheses"
+    }
+   ],
+   "rows": [
+    {
+     "col": "country",
+     "alias": "country",
+     "function": ""
+    }
+   ],
+   "columns": [
+    {
+     "__call__": "createCountryDimensionColumn",
+     "args": []
+    },
+    "<expr:...metricColumns.map(createPercentMetricColumn)>"
+   ],
+   "filters": [
+    {
+     "col": "logymd",
+     "operator": "<ref:Operator.COMPARE>",
+     "comOperator": "<ref:Operator.BETWEEN>",
+     "values": [
+      "$dateRangeBefore$",
+      "$dateRangeAfter$"
+     ]
+    },
+    {
+     "col": "appname",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "<ref:appname>"
+     ]
+    },
+    {
+     "col": "granularity_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "account"
+     ]
+    },
+    {
+     "col": "date_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "daily"
+     ]
+    },
+    {
+     "col": "definition_type",
+     "operator": "<ref:Operator.EQUAL>",
+     "values": [
+      "$DEFINITION_TYPE$"
+     ]
+    }
+   ],
+   "senior": {
+    "tableTotal": {
+     "isEnable": "true",
+     "rollUpDimensions": [
+      "country"
+     ],
+     "row": {},
+     "col": {
+      "dimension": []
+     }
+    },
+    "redYellowLine": [
+     {
+      "col": "logymd",
+      "operator": "between",
+      "values": "<ref:this.filter.filterValues.dateRangeBefore>"
+     },
+     {
+      "col": "metric",
+      "operator": "=",
+      "values": [
+       "<ref:this.indicatorCard.selectedKey>"
+      ]
+     },
+     {
+      "col": "zone",
+      "operator": "in",
+      "values": [
+       "all",
+       "<ref:this.filter.filterValues.zone>"
+      ]
+     },
+     {
+      "col": "config_type",
+      "operator": "=",
+      "values": [
+       "model_type"
+      ]
+     },
+     "<expr:...this.indicatorCard.selectedKey === 'user_storage_download_complet_rate'\n              ? []\n              : [{\n                  // 可选\n                  col: 'config_id',\n                  operator:>"
+    ]
+   },
+   "category": "other",
+   "moneyDivide": false
+  }
+ ]
+}
