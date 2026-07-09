@@ -130,6 +130,26 @@ async def lifespan(app: FastAPI):
         await evaluator.start()
         logger.info("scheduled-eval 已启动 (每 %d 分钟一轮)", settings.eval_interval_min)
 
+    # 自进化① 阶段 C:定时消费 eval 结果 → 自动产靶向 review(缺页/弱答/弱类;默认关)
+    from app.services.eval.feedback_scheduler import ScheduledEvalFeedback
+
+    eval_feedback = ScheduledEvalFeedback(
+        repo=app.state.repo,
+        store=app.state.eval_store,
+        interval_min=settings.eval_feedback_interval_min,
+        weak_score=settings.eval_feedback_weak_score,
+        weak_folder_score=settings.eval_feedback_weak_folder_score,
+        min_runs=settings.eval_feedback_min_runs,
+        max_reviews=settings.eval_feedback_max_reviews,
+        check_interval_s=settings.eval_feedback_check_interval_s,
+    )
+    app.state.eval_feedback = eval_feedback
+    if settings.eval_feedback_enabled and settings.eval_feedback_interval_min > 0:
+        await eval_feedback.start()
+        logger.info(
+            "scheduled-eval-feedback 已启动 (每 %d 分钟一轮)", settings.eval_feedback_interval_min
+        )
+
     # 定时二次提炼(治理扫描;默认关,手动/API 触发为主)
     from app.services.refine.scheduler import ScheduledRefiner
 
@@ -143,6 +163,50 @@ async def lifespan(app: FastAPI):
     if settings.refine_schedule_enabled and settings.refine_interval_min > 0:
         await refiner.start()
         logger.info("scheduled-refine 已启动 (每 %d 分钟一轮)", settings.refine_interval_min)
+
+    # 自进化④ 阶段 B:定时 glossary 挖掘(从真实问答挖高频未覆盖业务词 → 建词条候选 review;默认关)
+    from app.services.glossary.scheduler import ScheduledGlossaryMiner
+    from app.services.ingest.prompt_registry import PromptRegistry
+    from app.services.llm.client import complete as _llm_complete
+    from app.services.llm.client import config_from_settings
+
+    glossary_miner = ScheduledGlossaryMiner(
+        repo=app.state.repo,
+        llm_complete=_llm_complete,
+        llm_config=config_from_settings(),
+        prompts=PromptRegistry(app.state.repo),
+        interval_min=settings.glossary_mining_interval_min,
+        lookback_days=settings.glossary_mining_lookback_days,
+        min_freq=settings.glossary_mining_min_freq,
+        min_users=settings.glossary_mining_min_users,
+        max_candidates=settings.glossary_mining_max_candidates,
+        weak_score=settings.glossary_mining_weak_score,
+        check_interval_s=settings.glossary_mining_check_interval_s,
+    )
+    app.state.glossary_miner = glossary_miner
+    if settings.glossary_mining_enabled and settings.glossary_mining_interval_min > 0:
+        await glossary_miner.start()
+        logger.info("scheduled-glossary 已启动 (每 %d 分钟一轮)", settings.glossary_mining_interval_min)
+
+    # 自进化③ 阶段 C:定时用户画像提炼(对各项目活跃用户周期性提炼画像;默认关)
+    from app.services.profile.scheduler import ScheduledProfiler
+
+    profiler = ScheduledProfiler(
+        repo=app.state.repo,
+        llm_complete=_llm_complete,
+        llm_config=config_from_settings(),
+        prompts=PromptRegistry(app.state.repo),
+        interval_min=settings.profile_interval_min,
+        lookback_days=settings.profile_lookback_days,
+        min_turns=settings.profile_min_turns,
+        min_support=settings.profile_min_support,
+        max_terms=settings.profile_max_terms,
+        check_interval_s=settings.profile_check_interval_s,
+    )
+    app.state.profiler = profiler
+    if settings.profile_enabled and settings.profile_interval_min > 0:
+        await profiler.start()
+        logger.info("scheduled-profile 已启动 (每 %d 分钟一轮)", settings.profile_interval_min)
 
     # step 文件自动重载(零依赖轮询;生产默认关,开了就改 step 代码免重启即生效)
     app.state.step_watcher = None
@@ -159,7 +223,10 @@ async def lifespan(app: FastAPI):
         await app.state.step_watcher.stop()
     await importer.stop()
     await evaluator.stop()
+    await eval_feedback.stop()
     await refiner.stop()
+    await glossary_miner.stop()
+    await profiler.stop()
     await engine.dispose()
     logger.info("bye")
 
@@ -207,6 +274,7 @@ def create_app() -> FastAPI:
         me,
         pages,
         pipeline_config,
+        profile,
         projects,
         refine,
         retrieve,
@@ -231,6 +299,7 @@ def create_app() -> FastAPI:
     app.include_router(pipeline_config.router, prefix="/api/v1")
     app.include_router(refine.router, prefix="/api/v1")
     app.include_router(glossary.router, prefix="/api/v1")
+    app.include_router(profile.router, prefix="/api/v1")
     app.include_router(retrieve.router, prefix="/api/v1")
     app.include_router(lineage.router, prefix="/api/v1")
 

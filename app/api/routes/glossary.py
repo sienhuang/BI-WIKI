@@ -12,10 +12,17 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from app.api.deps import get_llm_complete, get_repo, verify_project_access
+from app.api.deps import (
+    get_embedder,
+    get_llm_complete,
+    get_repo,
+    get_vectors,
+    verify_project_access,
+)
 from app.config import get_settings
 from app.domain.repository import WikiRepository
 from app.services.glossary.enrich import GlossaryEnrichResult, enrich_glossary_expansions
+from app.services.glossary.measure import GlossaryImpactResult, measure_glossary_impact
 from app.services.glossary.miner import propose_and_review
 from app.services.ingest.prompt_registry import PromptRegistry
 from app.services.llm.client import config_from_settings
@@ -29,6 +36,16 @@ router = APIRouter(
 
 class MineResult(BaseModel):
     created: int   # 新建的词条候选 review 数
+
+
+class EnrichRequest(BaseModel):
+    slugs: list[str] | None = None   # apply 时只写这些词条 slug;None=写全部匹配到的
+
+
+class MeasureRequest(BaseModel):
+    questions: list[str]                    # 举证问题(建词条前后各跑一次检索)
+    slug: str | None = None                 # 被度量的 glossary 页;读其 expansions 派生 recall glob
+    expansions: list[str] | None = None     # 显式给 expansions(优先于从 slug 解析)
 
 
 @router.post("/glossary/mine", response_model=MineResult, status_code=202)
@@ -63,14 +80,40 @@ async def enrich_glossary(
     project_id: UUID,
     apply: bool = False,
     min_evidence: int = 1,
+    body: EnrichRequest | None = None,
     repo: WikiRepository = Depends(get_repo),
 ) -> GlossaryEnrichResult:
     """从已入库 metric/entity 页,给 glossary 词条补「对应库/前缀」。
 
     apply=false(默认):只返回候选映射(预览);apply=true:把库前缀写进词条页。
+    body.slugs 非空时(apply 模式):只写这些勾选的词条;缺省=写全部匹配到的。
     """
     if await repo.get_project(project_id) is None:
         raise HTTPException(status_code=404, detail="project not found")
     return await enrich_glossary_expansions(
-        repo=repo, project_id=project_id, apply=apply, min_evidence=min_evidence
+        repo=repo, project_id=project_id, apply=apply, min_evidence=min_evidence,
+        only_slugs=(body.slugs if body else None),
+    )
+
+
+@router.post("/glossary/measure", response_model=GlossaryImpactResult)
+async def measure_glossary(
+    project_id: UUID,
+    body: MeasureRequest,
+    repo: WikiRepository = Depends(get_repo),
+    vectors=Depends(get_vectors),
+    embedder=Depends(get_embedder),
+    llm_complete=Depends(get_llm_complete),
+) -> GlossaryImpactResult:
+    """阶段 C:对举证问题跑 before(原查询)/after(强制改写)两次检索,量化词条对检索的贡献。
+
+    数值(before/after 的 avg top-score 与 recall)可直接抄进设计文档进度日志。
+    """
+    if await repo.get_project(project_id) is None:
+        raise HTTPException(status_code=404, detail="project not found")
+    return await measure_glossary_impact(
+        repo=repo, vectors=vectors, embedder=embedder,
+        llm_complete=llm_complete, llm_config=config_from_settings(),
+        project_id=project_id, questions=body.questions,
+        slug=body.slug, expansions=body.expansions,
     )

@@ -45,6 +45,19 @@ def _code_from_slug(slug: str, ptype: str) -> str | None:
     return None
 
 
+def build_code_inventory(pages, min_evidence: int = 1) -> dict[str, int]:
+    """从 KB 页建「库前缀/游戏代号 → 证据(页)数」清单。过滤 common 与低于 min_evidence 的。
+
+    供 enrich(回填已建词条)与 miner(结构化时喂给 LLM 直接填 expansions)共用。
+    """
+    codes: dict[str, int] = {}
+    for p in pages:
+        code = _code_from_slug(p.slug, p.type)
+        if code and code != "common":
+            codes[code] = codes.get(code, 0) + 1
+    return {k: v for k, v in codes.items() if v >= max(1, min_evidence)}
+
+
 def _aliases_from_glossary(title: str, body: str) -> list[str]:
     """从 glossary 页解析别名集(term + 「别名/中文名:」行)。"""
     al = {title.strip()}
@@ -96,16 +109,16 @@ async def enrich_glossary_expansions(
     project_id: UUID,
     apply: bool = False,
     min_evidence: int = 1,
+    only_slugs: list[str] | None = None,
 ) -> GlossaryEnrichResult:
-    """扫 KB 建代号清单 → 匹配 glossary 词条别名 → (可选)把库前缀写回词条页。"""
-    allp = await repo.list_pages(project_id, PageFilter(limit=5000))
+    """扫 KB 建代号清单 → 匹配 glossary 词条别名 → (可选)把库前缀写回词条页。
 
-    codes: dict[str, int] = {}
-    for p in allp:
-        code = _code_from_slug(p.slug, p.type)
-        if code and code != "common":
-            codes[code] = codes.get(code, 0) + 1
-    codes = {k: v for k, v in codes.items() if v >= max(1, min_evidence)}
+    only_slugs 非 None 时:apply 模式下只写这些 slug 的词条(前端多选后只写勾选的);
+    None=写全部匹配到的(向后兼容)。预览(apply=False)不受影响,始终返回全部候选。
+    """
+    allp = await repo.list_pages(project_id, PageFilter(limit=5000))
+    codes = build_code_inventory(allp, min_evidence)
+    selected = set(only_slugs) if only_slugs is not None else None
 
     proposals: list[GlossaryEnrichProposal] = []
     for p in allp:
@@ -117,7 +130,7 @@ async def enrich_glossary_expansions(
         expansions = (adopt + [f"metric.{adopt[0]}.*"]) if adopt else []
 
         applied = False
-        if apply and expansions:
+        if apply and expansions and (selected is None or p.slug in selected):
             new_body = _rewrite_body(p.body, expansions)
             if new_body != p.body:
                 p.body = new_body

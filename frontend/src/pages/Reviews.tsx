@@ -23,6 +23,7 @@ export default function Reviews() {
   const [enrichLoading, setEnrichLoading] = useState(false)
   const [enrichWriting, setEnrichWriting] = useState(false)
   const [proposals, setProposals] = useState<GlossaryEnrichProposal[]>([])
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([])   // 勾选要写入的词条
 
   const load = () => {
     if (!projectId) return
@@ -49,6 +50,8 @@ export default function Reviews() {
     try {
       const res = await api.enrichGlossary(projectId, false)
       setProposals(res.proposals)
+      // 默认勾选所有「有映射可写」的词条
+      setSelectedSlugs(res.proposals.filter((p) => p.expansions.length > 0).map((p) => p.slug))
     } catch (e) {
       message.error(String(e))
       setEnrichOpen(false)
@@ -57,12 +60,12 @@ export default function Reviews() {
     }
   }
 
-  // 确认写入:apply=true
+  // 确认写入:apply=true,只写勾选的
   const applyEnrich = async () => {
     if (!projectId) return
     setEnrichWriting(true)
     try {
-      const res = await api.enrichGlossary(projectId, true)
+      const res = await api.enrichGlossary(projectId, true, selectedSlugs)
       const n = res.proposals.filter((p) => p.applied).length
       message.success(n > 0 ? `已写入 ${n} 个词条的库映射` : "没有可写入的映射")
       setEnrichOpen(false)
@@ -74,7 +77,7 @@ export default function Reviews() {
     }
   }
 
-  const writable = proposals.filter((p) => p.expansions.length > 0).length
+  const writable = selectedSlugs.length
 
   return (
     <div className="page-card">
@@ -167,7 +170,7 @@ export default function Reviews() {
           type="info"
           showIcon
           style={{ marginBottom: 12 }}
-          message="从已入库的 metric/entity 页匹配库前缀,回填到词条页的「对应库/前缀」。只做字面匹配、不臆造;前缀匹配为低置信,请核对后再写入。"
+          message="从已入库的 metric/entity 页匹配库前缀,回填到词条页的「对应库/前缀」。只做字面匹配、不臆造;前缀匹配为低置信,请核对后再勾选写入。仅勾选的词条会被写入。"
         />
         <Table<GlossaryEnrichProposal>
           size="small"
@@ -175,6 +178,12 @@ export default function Reviews() {
           loading={enrichLoading}
           dataSource={proposals}
           pagination={false}
+          rowSelection={{
+            selectedRowKeys: selectedSlugs,
+            onChange: (keys) => setSelectedSlugs(keys as string[]),
+            // 无可写映射的词条(expansions 空)不可勾选
+            getCheckboxProps: (r) => ({ disabled: r.expansions.length === 0 }),
+          }}
           columns={[
             { title: "词条", dataIndex: "title", width: 120 },
             {

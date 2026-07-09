@@ -35,6 +35,7 @@ async def create_project(
         purpose_md=payload.purpose_md,
         owner_uid=principal.uid,  # 归属当前用户
         auto_ingest=payload.auto_ingest,
+        glossary_mining=payload.glossary_mining,
     )
     return await repo.create_project(project)
 
@@ -49,6 +50,8 @@ async def update_project(
     data = payload.model_dump(exclude_unset=True)   # 只改显式传入的字段
     if "auto_ingest" in data:
         await repo.set_auto_ingest(project_id, data["auto_ingest"])
+    if "glossary_mining" in data:
+        await repo.set_glossary_mining(project_id, data["glossary_mining"])
     if "scan_prefix" in data or "scan_interval_min" in data:
         await repo.set_scan_config(
             project_id,

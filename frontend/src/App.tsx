@@ -10,6 +10,7 @@ import Lineage from "./pages/Lineage"
 import Reviews from "./pages/Reviews"
 import Eval from "./pages/Eval"
 import Pipeline from "./pages/Pipeline"
+import MyProfile from "./pages/MyProfile"
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/eval" element={<Eval />} />
         <Route path="/pipeline" element={<Pipeline />} />
+        <Route path="/profile" element={<MyProfile />} />
         <Route path="/jobs" element={<Jobs />} />
       </Routes>
     </Layout>

@@ -30,6 +30,7 @@ from app.domain.models import (
     ReviewStatus,
     Source,
     SourceConnection,
+    UserProfile,
 )
 
 
@@ -72,6 +73,9 @@ class WikiRepository(Protocol):
         ...
 
     async def set_auto_ingest(self, project_id: UUID, value: bool | None) -> Project | None:
+        ...
+
+    async def set_glossary_mining(self, project_id: UUID, value: bool | None) -> Project | None:
         ...
 
     async def set_scan_config(
@@ -178,6 +182,19 @@ class WikiRepository(Protocol):
         ...
 
     async def list_messages(self, conversation_id: UUID) -> list[Message]:
+        ...
+
+    # ── 用户画像（自进化③）──
+    async def get_user_profile(
+        self, project_id: UUID, owner_uid: str
+    ) -> UserProfile | None:
+        ...
+
+    async def upsert_user_profile(self, profile: UserProfile) -> UserProfile:
+        """按 (project_id, owner_uid) upsert 画像。"""
+        ...
+
+    async def list_user_profiles(self, project_id: UUID) -> list[UserProfile]:
         ...
 
     async def delete_page(self, project_id: UUID, page_id: UUID) -> DeletedCascade:

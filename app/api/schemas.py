@@ -15,10 +15,12 @@ class ProjectCreate(BaseModel):
     schema_md: str = ""
     purpose_md: str = ""
     auto_ingest: bool | None = None   # 上传后自动 ingest;None=用全局默认
+    glossary_mining: bool | None = None   # 参与定时 glossary 挖掘;None/True=参与,False=排除
 
 
 class ProjectUpdate(BaseModel):
     auto_ingest: bool | None = None
+    glossary_mining: bool | None = None
     scan_prefix: str | None = None
     scan_interval_min: int | None = None
     name: str | None = None

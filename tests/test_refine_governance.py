@@ -246,6 +246,30 @@ async def test_run_modeling_writes_semantic_model(repo, project_id):
     assert any(sp.page.slug == "msdk_ads.t" for sp in res2)
 
 
+async def test_run_modeling_only_slugs_targets_subset(repo, project_id):
+    """靶向:only_slugs 只建模指定 slug 的表,其余不碰、LLM 只对目标调。"""
+    for i in range(3):
+        await repo.upsert_page(Page(
+            project_id=project_id, slug=f"ml_ods.t{i}", type="entity", title=f"ml_ods.t{i}",
+            body=f"**ml_ods.t{i}** — 表{i}\n\n## 列清单\n| a | int | x |",
+            frontmatter={"database": "ml_ods", "table": f"t{i}", "layer": "ODS(贴源)"},
+        ))
+    seen: list = []
+
+    async def fake_llm(config, messages):
+        seen.append(messages[-1].content)
+        return '{"grain":["a"],"purpose":"x","columns":[],"metrics":[],"aliases":{}}'
+
+    agent = RefineAgent(repo=repo, llm_complete=fake_llm, llm_config=object(), prompts=_FakePrompts())
+    res = await agent.run_modeling(project_id, budget_tokens=500_000, only_slugs={"ml_ods.t1"})
+
+    assert res.modeled == 1 and len(seen) == 1          # 只建了目标那张
+    assert "ml_ods.t1" in seen[0]                        # 喂给 LLM 的正是目标表
+    assert (await repo.get_page(project_id, "ml_ods.t1")).frontmatter.get("semantic_model")
+    assert not (await repo.get_page(project_id, "ml_ods.t0")).frontmatter.get("semantic_model")
+    assert not (await repo.get_page(project_id, "ml_ods.t2")).frontmatter.get("semantic_model")
+
+
 async def test_run_refine_concurrent_respects_budget(repo, project_id):
     # 6 张表 → 多个簇;并发分批跑,预算极小 → 跑一批就停(不会把所有簇都调一遍)
     for i in range(6):

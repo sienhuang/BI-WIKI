@@ -40,6 +40,7 @@ class ProjectORM(Base):
     purpose_md: Mapped[str] = mapped_column(Text, default="")    # 原 purpose.md
     owner_uid: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     auto_ingest: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    glossary_mining: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     scan_prefix: Mapped[str | None] = mapped_column(String, nullable=True)
     scan_interval_min: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -150,6 +151,30 @@ class MessageORM(Base):
     content: Mapped[str] = mapped_column(Text, default="")
     references: Mapped[list] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class UserProfileORM(Base):
+    """自进化③:用户画像。(project_id, owner_uid) 唯一。新表,create_all 自动建。"""
+
+    __tablename__ = "user_profiles"
+    __table_args__ = (
+        UniqueConstraint("project_id", "owner_uid", name="uq_user_profiles_project_owner"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    owner_uid: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    role: Mapped[str] = mapped_column(Text, default="")
+    domains: Mapped[list] = mapped_column(JSON, default=list)
+    terms: Mapped[list] = mapped_column(JSON, default=list)
+    style: Mapped[str] = mapped_column(Text, default="")
+    tentative: Mapped[dict] = mapped_column(JSON, default=dict)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    locked_fields: Mapped[list] = mapped_column(JSON, default=list)
+    version: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    source_cursor: Mapped[str] = mapped_column(String, default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    updated_by: Mapped[str] = mapped_column(String(32), default="profiler")
 
 
 class EvalFolderORM(Base):

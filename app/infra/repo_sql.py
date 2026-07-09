@@ -29,6 +29,7 @@ from app.domain.models import (
     ReviewStatus,
     Source,
     SourceConnection,
+    UserProfile,
     utcnow,
 )
 from app.domain.repository import ConflictError, DeletedCascade, PageFilter, ScoredPage
@@ -47,6 +48,7 @@ from app.infra.db.orm import (
     SourceConnectionORM,
     SourceORM,
     UsageCounterORM,
+    UserProfileORM,
 )
 
 
@@ -163,6 +165,7 @@ def _project_to_domain(row: ProjectORM) -> Project:
         purpose_md=row.purpose_md,
         owner_uid=row.owner_uid,
         auto_ingest=row.auto_ingest,
+        glossary_mining=row.glossary_mining,
         scan_prefix=row.scan_prefix,
         scan_interval_min=row.scan_interval_min or 0,
         created_at=row.created_at,
@@ -221,6 +224,7 @@ class SqlWikiRepository:
                     purpose_md=project.purpose_md,
                     owner_uid=project.owner_uid,
                     auto_ingest=project.auto_ingest,
+                    glossary_mining=project.glossary_mining,
                     scan_prefix=project.scan_prefix,
                     scan_interval_min=project.scan_interval_min,
                     created_at=project.created_at,
@@ -240,6 +244,15 @@ class SqlWikiRepository:
                 if row is None:
                     return None
                 row.auto_ingest = value
+            return _project_to_domain(row)
+
+    async def set_glossary_mining(self, project_id: UUID, value: bool | None) -> Project | None:
+        async with self._sf() as s:
+            async with s.begin():
+                row = await s.get(ProjectORM, str(project_id))
+                if row is None:
+                    return None
+                row.glossary_mining = value
             return _project_to_domain(row)
 
     async def set_scan_config(
@@ -662,6 +675,87 @@ class SqlWikiRepository:
                 )
                 for r in rows
             ]
+
+    # ── 用户画像（自进化③）──
+    @staticmethod
+    def _profile_to_domain(row: UserProfileORM) -> UserProfile:
+        return UserProfile(
+            id=UUID(row.id),
+            project_id=UUID(row.project_id),
+            owner_uid=row.owner_uid,
+            role=row.role or "",
+            domains=list(row.domains or []),
+            terms=list(row.terms or []),
+            style=row.style or "",
+            tentative=dict(row.tentative or {}),
+            enabled=row.enabled,
+            locked_fields=list(row.locked_fields or []),
+            version=row.version,
+            source_cursor=row.source_cursor or "",
+            updated_at=row.updated_at,
+            updated_by=row.updated_by or "profiler",
+        )
+
+    async def get_user_profile(
+        self, project_id: UUID, owner_uid: str
+    ) -> UserProfile | None:
+        async with self._sf() as s:
+            stmt = select(UserProfileORM).where(
+                UserProfileORM.project_id == str(project_id),
+                UserProfileORM.owner_uid == owner_uid,
+            )
+            row = (await s.execute(stmt)).scalars().first()
+            return self._profile_to_domain(row) if row is not None else None
+
+    async def upsert_user_profile(self, profile: UserProfile) -> UserProfile:
+        async with self._sf() as s:
+            async with s.begin():
+                stmt = select(UserProfileORM).where(
+                    UserProfileORM.project_id == str(profile.project_id),
+                    UserProfileORM.owner_uid == profile.owner_uid,
+                )
+                row = (await s.execute(stmt)).scalars().first()
+                if row is None:
+                    s.add(
+                        UserProfileORM(
+                            id=str(profile.id),
+                            project_id=str(profile.project_id),
+                            owner_uid=profile.owner_uid,
+                            role=profile.role,
+                            domains=profile.domains,
+                            terms=profile.terms,
+                            style=profile.style,
+                            tentative=profile.tentative,
+                            enabled=profile.enabled,
+                            locked_fields=profile.locked_fields,
+                            version=profile.version,
+                            source_cursor=profile.source_cursor,
+                            updated_at=profile.updated_at,
+                            updated_by=profile.updated_by,
+                        )
+                    )
+                else:
+                    row.role = profile.role
+                    row.domains = profile.domains
+                    row.terms = profile.terms
+                    row.style = profile.style
+                    row.tentative = profile.tentative
+                    row.enabled = profile.enabled
+                    row.locked_fields = profile.locked_fields
+                    row.version = profile.version
+                    row.source_cursor = profile.source_cursor
+                    row.updated_at = profile.updated_at
+                    row.updated_by = profile.updated_by
+                    profile.id = UUID(row.id)   # 保持返回对象与库行一致
+            return profile
+
+    async def list_user_profiles(self, project_id: UUID) -> list[UserProfile]:
+        async with self._sf() as s:
+            stmt = select(UserProfileORM).where(
+                UserProfileORM.project_id == str(project_id)
+            )
+            rows = (await s.execute(stmt)).scalars().all()
+            return [self._profile_to_domain(r) for r in rows]
 
     async def list_pages(self, project_id: UUID, f: PageFilter) -> list[Page]:
         async with self._sf() as s:

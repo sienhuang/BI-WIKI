@@ -91,11 +91,22 @@ def _metric_modeling_default(v: dict) -> str:
 # ── 非-pipeline 域的 system 种子(原先散在 chat.py / rewrite.py / judge.py 里的硬编码)──
 def _chat_system_default(v: dict) -> str:
     context = v.get("context", "")
-    return (
+    base = (
         "你是一个知识库助手。**仅依据下面提供的知识库内容**回答用户问题;"
         "若内容不足以回答,直说不知道,不要编造。回答用中文,简洁准确。\n\n"
         f"## 知识库相关内容\n{context if context else '(没有检索到相关内容)'}"
     )
+    # 自进化③ 阶段 B:用户画像(若有)。**置于知识库铁律之后**,明确标注为背景、非事实来源:
+    # 只调回答的侧重/口径/表达,不能凌驾「以 KB 为准、不编造」。为空则整段不出现,行为同旧。
+    up = (v.get("user_profile") or "").strip()
+    if up:
+        base += (
+            "\n\n## 用户背景(仅供参考,非事实来源)\n"
+            "下面是对当前用户的画像,**仅用于调整回答的侧重、口径与表达方式**,"
+            "**不得作为回答内容的事实依据**——事实一律以上面的知识库内容为准。\n"
+            f"{up}"
+        )
+    return base
 
 
 def _rewrite_system_default(v: dict) -> str:
@@ -123,21 +134,50 @@ _REWRITE_USER_TEMPLATE = (
 def _glossary_propose_default(v: dict) -> str:
     return (
         "你是**数仓业务词表提炼器**。下面给你一批从真实问答里挖出的**高频业务词候选**"
-        "(每条带命中次数/用户数与举证问题),以及**现有词表标题**。\n"
+        "(每条带命中次数/用户数与举证问题)、**现有词表标题**、以及本项目**可用的库前缀/游戏代号清单**。\n"
         "你的目标:把这些候选整理成结构化的 glossary 词条,让查询改写器能把业务名展开成库表标识。规则:\n"
         "- 只处理**真正的业务名/游戏名/中文简称/口径词**;把纯功能词、口水词、明显不是业务词的丢弃(不输出);\n"
-        "- `aliases`=同义词/中文名/简称;`expansions`=对应的库名/库前缀/英文名/表名关键词;`note`=一句话业务口径;\n"
-        "- **绝不臆造库名**:`expansions` 只在你能从举证问题合理推断时才填,拿不准一律留空数组 `[]`,交人工补;\n"
+        "- `aliases`=同义词/中文名/简称;`note`=一句话业务口径;\n"
+        "- `expansions`=该业务词对应的库前缀/代号,**只能从给你的『可用库前缀/代号清单』里挑**"
+        "(如 无尽对决 → 清单里的 mlbb);**清单里没有对应项就留空 `[]`,绝不编造清单外的库名**;\n"
         "- 与「现有词表标题」重复的候选可跳过(不输出)。\n"
         '只输出一个 JSON 数组,元素形如 {"term":"无尽对决","aliases":["决胜巅峰","ML"],'
-        '"expansions":["ml_ods*","MLBB"],"note":"…"},不要 markdown 围栏、不要额外文字。'
+        '"expansions":["mlbb"],"note":"…"},不要 markdown 围栏、不要额外文字。'
     )
 
 
 _GLOSSARY_PROPOSE_USER_TEMPLATE = (
-    "## 现有词表标题\n{existing}\n\n## 高频业务词候选\n{candidates}\n\n"
-    "请据举证把上面的候选整理成结构化词条,拿不准的库名留空 expansions。"
+    "## 现有词表标题\n{existing}\n\n## 可用库前缀/代号清单(expansions 只能从这里挑,括号内为证据数)\n{codes}\n\n"
+    "## 高频业务词候选\n{candidates}\n\n"
+    "请据举证把上面的候选整理成结构化词条;expansions 只从上面清单里挑对应项,挑不到就留空。"
     '只输出 JSON 数组(term/aliases/expansions/note)。'
+)
+
+
+# ── 自进化③:用户画像提炼(从历史对话提炼「这个人是谁」)──
+def _profile_refine_default(v: dict) -> str:
+    ms = v.get("min_support", 2)
+    return (
+        "你是**用户画像提炼器**。给你某个用户在本知识库里的近期问答记录、以及他**上一版画像**,"
+        "请提炼出关于「这个用户是谁」的**稳定**特征,供后续回答更贴合他的语境。规则:\n"
+        f"- 只沉淀**稳定**信号:某个领域/口径需在**≥{ms} 次不同问答**里反复出现才写入;"
+        "只出现一次的、临时的、或与上一版明显矛盾的,**一律不写**(宁缺毋滥);\n"
+        "- `role`=角色/岗位/团队(如「MLBB 项目的数据分析师」),看不出就留空;\n"
+        "- `domains`=他反复关注的领域/主题(如「留存」「付费」),数组,每项是短词;\n"
+        "- `terms`=他习惯的**个人口径/术语**(如他说的「大盘」特指什么),数组 [{term,meaning}];"
+        "**团队通用词不算**(那属于词表),只收带个人口径的;\n"
+        "- `style`=他偏好的答案风格(如「要 SQL」「先结论后解释」「简洁」),看不出就留空;\n"
+        "- **不要提炼与业务无关的个人隐私**;拿不准就少写、留空。\n"
+        '只输出一个 JSON 对象,形如 {"role":"…","domains":["留存","付费"],'
+        '"terms":[{"term":"大盘","meaning":"全量 DAU 不含新增"}],"style":"先结论后给 SQL"},'
+        "不要 markdown 围栏、不要额外文字。"
+    )
+
+
+_PROFILE_REFINE_USER_TEMPLATE = (
+    "## 该用户的上一版画像\n{existing}\n\n## 该用户近期问答(问题为主)\n{conversations}\n\n"
+    "请据上面记录提炼这个用户的稳定画像(role/domains/terms/style);"
+    "只沉淀反复出现的稳定信号,拿不准就留空。只输出 JSON 对象。"
 )
 
 
@@ -200,6 +240,11 @@ _DEFAULT_BUILDERS: dict[str, dict] = {
     "eval": {
         "judge": _judge_system_default,   # 准确性裁判 system(评分准则)
         "recall": _recall_system_default,  # 召回裁判 system
+    },
+    "profile": {
+        # 自进化③:用户画像提炼(system + user)
+        "refine": _profile_refine_default,
+        "refine_user": lambda v: _render_template(_PROFILE_REFINE_USER_TEMPLATE, v),
     },
 }
 

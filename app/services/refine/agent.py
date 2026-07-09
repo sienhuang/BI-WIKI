@@ -134,6 +134,18 @@ class RefineAgent:
         self.llm_config = llm_config
         self.prompts = prompts             # PromptRegistry,渲染 table_knowledge 提示
         self.batch = batch
+        # 靶向富化的重点提示(如 eval 失败问题):run_* 开头设置,LLM 调用点拼进 user prompt。
+        # 每个 job 新建一个 agent 实例,故实例级存储无并发串扰。
+        self._focus_hint = ""
+
+    def _hint_block(self) -> str:
+        """有 focus_hint 时,返回拼进 user prompt 的重点补足段;否则空串。"""
+        if not self._focus_hint:
+            return ""
+        return (
+            "\n\n【重点补足】以下评测问题此前未被很好地回答,请针对性补足本页缺失的口径/字段/示例:\n"
+            f"{self._focus_hint}"
+        )
 
     async def _stream_tables(self, project_id: UUID) -> tuple[list[TableInfo], dict]:
         """分批流式读 entity 页 → 轻量 TableInfo,避免一次性把全量 body 搬进内存。"""
@@ -364,7 +376,7 @@ class RefineAgent:
             {"purpose": "", "schema": "", "source_filename": c.key}, "pipeline",
         )
         user_tmpl = await self.prompts.render(project_id, "table_knowledge_user", {}, "pipeline")
-        user = render_template(user_tmpl, {"digest": digest})
+        user = render_template(user_tmpl, {"digest": digest}) + self._hint_block()
         try:
             text = await self.llm_complete(
                 self.llm_config,
@@ -405,15 +417,19 @@ class RefineAgent:
         max_per_cluster: int = 40,
         concurrency: int = 5,
         max_clusters: int | None = None, ##为了测试，跑前几个cluster。
+        only_slugs: set[str] | None = None,
+        focus_hint: str | None = None,
         on_progress: ProgressCb = None,
     ) -> RefineResult:
         """聚类全量表 → 按优先级逐簇 LLM 提炼跨表知识,落 concept/finding/methodology/synthesis。
 
         预算(≈token)用尽即停,下轮可续(簇按优先级稳定排序)。需注入 llm_complete/llm_config/prompts。
+        only_slugs 非空:只对这些 slug 的页聚类提炼(靶向);focus_hint:重点补足的评测问题。
         """
         if not (self.llm_complete and self.llm_config and self.prompts):
             raise ValueError("run_refine 需要注入 llm_complete / llm_config / prompts")
 
+        self._focus_hint = focus_hint or ""
         import asyncio
 
         from app.services.refine.cluster import build_clusters
@@ -424,6 +440,8 @@ class RefineAgent:
 
         await emit("扫描已入库页…")
         items = await self._stream_items(project_id, _KNOWLEDGE_TYPES)
+        if only_slugs:   # 靶向:只对指定 slug 的页聚类提炼
+            items = [it for it in items if it.slug in only_slugs]
         await emit(f"已扫描 {len(items)} 条,语义聚类中…")
         clusters = await build_clusters(items, embedder=self.embedder, target_size=max_per_cluster)
         conc = max(1, concurrency)
@@ -490,6 +508,7 @@ class RefineAgent:
         user = (
             f"表:{page.title}\n库:{ti.database}\n分层:{ti.layer}\n\n"
             f"以下是该表的元数据页(含列清单与血缘):\n\n{src_body}"
+            f"{self._hint_block()}"
         )
         try:
             text = await self.llm_complete(
@@ -542,12 +561,18 @@ class RefineAgent:
         budget_tokens: int = 500_000,
         concurrency: int = 5,
         max_tables: int | None = None,
+        only_slugs: set[str] | None = None,
+        focus_hint: str | None = None,
         on_progress: ProgressCb = None,
     ) -> RefineResult:
-        """逐表(按权威层+重要度优先)LLM 生成 NL2SQL 语义模型并写回 entity。预算封顶、并发分批。"""
+        """逐表(按权威层+重要度优先)LLM 生成 NL2SQL 语义模型并写回 entity。预算封顶、并发分批。
+
+        only_slugs 非空:只建模这些 slug 的表(靶向,供 eval→refine 闭环补薄弱页);focus_hint:重点补足的评测问题。
+        """
         if not (self.llm_complete and self.llm_config and self.prompts):
             raise ValueError("run_modeling 需要注入 llm_complete / llm_config / prompts")
 
+        self._focus_hint = focus_hint or ""
         import asyncio
 
         from app.services.refine.cluster import _layer_priority
@@ -558,6 +583,8 @@ class RefineAgent:
 
         await emit("列出待建模的表…")
         tables, _ = await self._stream_tables(project_id)
+        if only_slugs:   # 靶向:只建模指定 slug 的表
+            tables = [t for t in tables if t.slug in only_slugs]
         tables.sort(key=lambda t: _layer_priority(t.layer) + t.weight, reverse=True)
         if max_tables:   # 限流(快速试跑):取前 N 张高优先级表
             tables = tables[:max_tables]
@@ -570,7 +597,6 @@ class RefineAgent:
         budget_hit = False
         fails: dict[str, int] = {}
         i = 0
-        i = 644
         while i < len(tables):
             if spent >= budget_tokens:
                 await emit(f"预算用尽,停在 {done}/{len(tables)} 表(已用 {spent // 1000}K)")
@@ -646,6 +672,7 @@ class RefineAgent:
             f"数据集元信息:\n{chr(10).join(ds_lines) or '(无)'}\n\n"
             f"同卡片相关指标:{related or '(无)'}\n\n"
             f"指标页正文(含业务口径):\n{page.body[:1500]}"
+            f"{self._hint_block()}"
         )
         sys_prompt = await self.prompts.render(project_id, "metric_modeling", {}, "pipeline")
         try:
@@ -687,12 +714,17 @@ class RefineAgent:
 
     async def run_metric_modeling(
         self, project_id: UUID, *, budget_tokens: int = 500_000, concurrency: int = 5,
-        max_tables: int | None = None, on_progress: ProgressCb = None,
+        max_tables: int | None = None, only_slugs: set[str] | None = None,
+        focus_hint: str | None = None, on_progress: ProgressCb = None,
     ) -> RefineResult:
-        """逐指标 LLM 建模:维度从数据集(metadata_kb.datasets)取,相关从同卡片取,写回 metric 页。"""
+        """逐指标 LLM 建模:维度从数据集(metadata_kb.datasets)取,相关从同卡片取,写回 metric 页。
+
+        only_slugs 非空:只建模这些 slug 的指标页(靶向;related_index 仍用全量,保「同卡片相关」完整);focus_hint:重点补足的评测问题。
+        """
         if not (self.llm_complete and self.llm_config and self.prompts):
             raise ValueError("run_metric_modeling 需要注入 llm_complete / llm_config / prompts")
 
+        self._focus_hint = focus_hint or ""
         import asyncio
 
         from app.services.ingest.dataset_meta import fetch_datasets
@@ -714,6 +746,8 @@ class RefineAgent:
                 ds_ids.add(str(d))
         await emit(f"预取 {len(ds_ids)} 个数据集元信息…")
         datasets = await fetch_datasets(ds_ids)
+        if only_slugs:   # 靶向:只建模指定 slug 的指标(related_index 已按全量建好)
+            pages = [p for p in pages if p.slug in only_slugs]
         if max_tables:
             pages = pages[:max_tables]
         conc = max(1, concurrency)

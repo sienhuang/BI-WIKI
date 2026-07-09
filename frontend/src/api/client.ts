@@ -26,6 +26,8 @@ import type {
   SearchHit,
   Source,
   Usage,
+  UserProfile,
+  ProfileRefineResult,
 } from "./types"
 
 import { moaHeaders } from "../auth"
@@ -109,6 +111,11 @@ export const api = {
     req<Project>(`/projects/${id}`, {
       method: "PATCH",
       body: JSON.stringify({ auto_ingest }),
+    }),
+  setGlossaryMining: (id: string, glossary_mining: boolean) =>
+    req<Project>(`/projects/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ glossary_mining }),
     }),
   setScanConfig: (id: string, scan_prefix: string | null, scan_interval_min: number) =>
     req<Project>(`/projects/${id}`, {
@@ -210,11 +217,11 @@ export const api = {
       `/projects/${pid}/reviews/${rid}/resolve`,
       { method: "POST", body: JSON.stringify({ action }) }
     ),
-  // glossary 词条补库映射:apply=false 预览,true 写入
-  enrichGlossary: (pid: string, apply: boolean) =>
+  // glossary 词条补库映射:apply=false 预览;apply=true 写入(slugs 非空则只写勾选的)
+  enrichGlossary: (pid: string, apply: boolean, slugs?: string[]) =>
     req<GlossaryEnrichResult>(
       `/projects/${pid}/glossary/enrich?apply=${apply}`,
-      { method: "POST" }
+      { method: "POST", body: slugs ? JSON.stringify({ slugs }) : undefined }
     ),
 
   // ── search ──
@@ -260,6 +267,13 @@ export const api = {
     }),
   listMessages: (pid: string, cid: string) =>
     req<Message[]>(`/projects/${pid}/conversations/${cid}/messages`),
+
+  // ── 用户画像(自进化③);uid 缺省=当前登录人 ──
+  getProfile: (pid: string) => req<UserProfile | null>(`/projects/${pid}/profile`),
+  refineProfile: (pid: string) =>
+    req<ProfileRefineResult>(`/projects/${pid}/profile/refine`, { method: "POST" }),
+  patchProfile: (pid: string, patch: Partial<Pick<UserProfile, "enabled" | "locked_fields" | "role" | "domains" | "terms" | "style">>) =>
+    req<UserProfile>(`/projects/${pid}/profile`, { method: "PATCH", body: JSON.stringify(patch) }),
 
   // ── 问答评估 ──
   listEvalFolders: (pid: string) => req<EvalFolder[]>(`/projects/${pid}/eval/folders`),

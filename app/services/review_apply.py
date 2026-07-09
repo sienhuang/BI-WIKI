@@ -77,6 +77,52 @@ async def apply_create_page(
     return saved.slug
 
 
+async def apply_enrich_page(
+    *,
+    repo: WikiRepository,
+    embedder: EmbeddingProvider | None,
+    vectors: VectorStore | None,
+    project_id: UUID,
+    review: ReviewItem,
+    editor: str | None = None,
+) -> str:
+    """据 enrich-page review(自进化① 弱答),给 review.pages 首个现有页追加评测反馈段并重索引。
+
+    目标页 = review.pages[0](弱答题检索到的页)。追加「## 评测反馈:待补充」段(失败问题 +
+    裁判理由,来自 review.description),使该页含缺口信息、下轮检索更易命中。目标页不存在则退化为建页。
+    返回被富化(或新建)的页 slug。
+    """
+    slug = review.pages[0] if review.pages else ""
+    page = await repo.get_page(project_id, slug) if slug else None
+    if page is None:
+        # 目标页已不在(被删/改名)→ 缺口仍值得沉淀,退化为建页。
+        return await apply_create_page(
+            repo=repo, embedder=embedder, vectors=vectors,
+            project_id=project_id, review=review, editor=editor,
+        )
+
+    section = "\n".join([
+        "",
+        "## 评测反馈:待补充",
+        review.description or f"评测问题「{review.title}」在本页上回答质量偏低,请补充。",
+    ])
+    new_body = page.body.rstrip() + "\n" + section
+    # 复用旧页改 body 时必须清空 content_hash,否则 upsert 按旧 hash 判为未变而跳过(§7.5 坑)。
+    updated = page.model_copy(update={"body": new_body, "content_hash": ""})
+    saved = await repo.upsert_page(updated, editor=editor, reason="eval-feedback-enrich")
+
+    await repo.set_page_edges(project_id, saved.id, extract_wikilinks(new_body))
+    if embedder is not None and vectors is not None:
+        try:
+            from app.services.ingest.pipeline import _index_page
+
+            await _index_page(vectors, embedder, project_id, saved)
+        except Exception:  # noqa: BLE001 - 向量化失败不阻断富化
+            pass
+
+    return saved.slug
+
+
 _JSON_BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.DOTALL)
 
 

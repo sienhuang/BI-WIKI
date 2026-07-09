@@ -12,12 +12,14 @@ from time import perf_counter
 from typing import AsyncIterator, Awaitable, Callable
 from uuid import UUID
 
+from app.config import get_settings
 from app.domain.models import Message
 from app.domain.repository import WikiRepository
 from app.infra.logger.timing import StepTimer
 from app.infra.vectors.base import VectorStore
 from app.services.embedding import EmbeddingProvider
 from app.services.ingest.prompt_registry import PromptRegistry
+from app.services.profile.profiler import render_profile_block
 from app.services.llm.client import complete as default_complete
 from app.services.llm.client import stream_chat as default_stream
 from app.services.llm.types import ChatMessage, LLMConfig, Role
@@ -33,9 +35,36 @@ _MAX_CONTEXT_PAGES = 10
 _MAX_HISTORY = 10
 
 
-async def _system_prompt(repo: WikiRepository, project_id: UUID, context: str) -> str:
-    """RAG 系统提示。category='chat',key='system' —— 可经 DB 项目级覆盖(在线改)。"""
-    return await PromptRegistry(repo).render(project_id, "system", {"context": context}, "chat")
+async def _system_prompt(
+    repo: WikiRepository, project_id: UUID, context: str, user_profile: str = ""
+) -> str:
+    """RAG 系统提示。category='chat',key='system' —— 可经 DB 项目级覆盖(在线改)。
+
+    user_profile:自进化③ 用户画像文本(阶段 B)。为空则模板里整段不出现,行为同旧。
+    """
+    return await PromptRegistry(repo).render(
+        project_id, "system", {"context": context, "user_profile": user_profile}, "chat"
+    )
+
+
+async def _profile_text(
+    repo: WikiRepository, project_id: UUID, conversation_id: UUID
+) -> str:
+    """按会话主人取画像并渲染成注入文本。受 profile_inject_enabled 门控;失败/未开→空串。
+
+    阶段 B「初步」:注入发生在流式问答链路;eval 的 answer_once 不走这里,基线保持纯净。
+    """
+    s = get_settings()
+    if not s.profile_inject_enabled:
+        return ""
+    try:
+        conv = await repo.get_conversation(project_id, conversation_id)
+        if conv is None or not conv.owner_uid:
+            return ""
+        prof = await repo.get_user_profile(project_id, conv.owner_uid)
+        return render_profile_block(prof, s.profile_max_chars)
+    except Exception:  # noqa: BLE001 - 画像注入失败绝不阻断问答
+        return ""
 
 
 async def retrieve_context(
@@ -137,9 +166,13 @@ async def chat_stream(
     # 先把引用发给前端(便于即时展示来源)
     yield {"type": "references", "items": refs}
 
-    # 3) 组装消息:system(上下文)+ 历史 + 当前问题
+    # 3) 组装消息:system(上下文 + 可选用户画像)+ 历史 + 当前问题
     history = await timer.timed("history", repo.list_messages(conversation_id))
-    messages = [ChatMessage(role=Role.system, content=await _system_prompt(repo, project_id, context))]
+    user_profile = await _profile_text(repo, project_id, conversation_id)
+    messages = [ChatMessage(
+        role=Role.system,
+        content=await _system_prompt(repo, project_id, context, user_profile),
+    )]
     for m in history[-_MAX_HISTORY:]:
         if m.role in ("user", "assistant"):
             messages.append(ChatMessage(role=Role(m.role), content=m.content))

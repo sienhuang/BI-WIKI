@@ -144,11 +144,33 @@ class Settings(BaseSettings):
     # ── 自进化④:团队词表 → glossary 挖掘(从真实问答挖高频未覆盖业务词,建词条候选 review)──
     glossary_mining_enabled: bool = False     # 总开关(阶段 B 定时器用;阶段 A 手动触发不看它)
     glossary_mining_interval_min: int = 0     # 自动挖掘间隔(分钟);0 或 enabled 关 = 不定时(阶段 B 用)
+    glossary_mining_check_interval_s: int = 300  # 定时器唤醒频率(秒,阶段 B 用)
     glossary_mining_lookback_days: int = 7    # 采样最近几天问答
     glossary_mining_min_freq: int = 1         # 候选词最少命中问题次数(护栏:滤一次性)
     glossary_mining_min_users: int = 1        # 候选词最少命中用户数(护栏:团队级而非个人口癖)
     glossary_mining_max_candidates: int = 20  # 每轮最多提多少候选(控 LLM 成本)
     glossary_mining_weak_score: float = 0.3   # 弱信号:检索最高 score 低于此算「检索勉强」
+
+    # ── 自进化①:eval → refine 靶向闭环(读 eval 失败信号建靶向 review)──
+    eval_feedback_enabled: bool = False       # 总开关(阶段 C 定时器用;阶段 A 手动触发不看它)
+    eval_feedback_interval_min: int = 0       # 自动消费间隔(分钟);0 或 enabled 关 = 不定时(阶段 C 用)
+    eval_feedback_check_interval_s: int = 300  # 定时器唤醒频率(秒,阶段 C 用)
+    eval_feedback_weak_score: float = 60.0    # 答分低于此判「弱答」(阶段 B 用)
+    eval_feedback_weak_folder_score: float = 60.0  # 类别均分低于此(连续 N 轮)判「弱类」(阶段 B 用)
+    eval_feedback_min_runs: int = 2           # 「弱类」需连续几轮低分(滤单轮抖动护栏,阶段 B 用)
+    eval_feedback_max_reviews: int = 20       # 每轮最多建多少 review(控噪音)
+    eval_feedback_auto_build: bool = False    # 默认只建 review;true=高置信缺页自动建页(谨慎,阶段 B+)
+
+    # ── 自进化③:用户/团队画像(从历史对话提炼「这个人是谁」)──
+    profile_enabled: bool = False             # 定时器总开关(阶段 C 用;阶段 A 手动触发不看它)
+    profile_interval_min: int = 0             # 自动提炼间隔(分钟);0 或 enabled 关 = 不定时(阶段 C 用)
+    profile_check_interval_s: int = 300       # 定时器唤醒频率(秒,阶段 C 用)
+    profile_inject_enabled: bool = False      # ⚠️ 是否把画像注入 system prompt;阶段 A 影子模式=false(只提炼不注入)
+    profile_lookback_days: int = 30           # 提炼采样最近几天对话
+    profile_min_turns: int = 10               # cadence:新增问答轮数达到才提炼(护栏:省成本/滤抖动)
+    profile_min_support: int = 2              # 信号需跨几次问答复现才算稳定(软约束写进 prompt)
+    profile_max_terms: int = 20               # 个人口径 terms 上限(控篇幅)
+    profile_max_chars: int = 500              # 注入 system prompt 的画像文本上限(阶段 B 用)
 
     # ── 自动 ingest(上传即自动触发,移植自 llm_wiki source-watch 的过滤判定)──
     auto_ingest_default: bool = False   # 项目未显式设置 auto_ingest 时的默认值

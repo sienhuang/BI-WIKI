@@ -66,6 +66,9 @@ async def init_db(engine: AsyncEngine) -> None:
                 "ALTER TABLE projects ADD COLUMN IF NOT EXISTS auto_ingest BOOLEAN"
             )
             await conn.exec_driver_sql(
+                "ALTER TABLE projects ADD COLUMN IF NOT EXISTS glossary_mining BOOLEAN"
+            )
+            await conn.exec_driver_sql(
                 "ALTER TABLE conversations ADD COLUMN IF NOT EXISTS owner_uid VARCHAR(64)"
             )
             await conn.exec_driver_sql(

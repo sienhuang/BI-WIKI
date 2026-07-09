@@ -67,6 +67,7 @@ class EvalRun(BaseModel):
     model: str | None = None
     note: str = ""
     item_count: int = 0
+    done_count: int = 0  # 已完成(打分)的题数;运行中据 EvalResult 行数回填,用于进度展示
     avg_score: float | None = None
     recall_rate: float | None = None  # 召回成功率:有金标的题里 hit@k 占比(无金标题则为 None)
     # 各文件夹的得分明细:{folder_name: {"avg": float, "count": int, "recall": float, "recall_count": int}}

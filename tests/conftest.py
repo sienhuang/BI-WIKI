@@ -140,6 +140,15 @@ async def app(session_factory, store, embedder, vectors):
         embedder=embedder,
         llm_complete_provider=lambda: application.state.llm_complete or default_complete,
     )
+    # 二次提炼执行器:同样动态取 fake llm,使 eval→refine 闭环测试可注入
+    from app.services.refine.runner import RefineJobRunner
+
+    application.state.refine_runner = RefineJobRunner(
+        repo=application.state.repo,
+        vectors=vectors,
+        embedder=embedder,
+        llm_complete_provider=lambda: application.state.llm_complete or default_complete,
+    )
     return application
 
 

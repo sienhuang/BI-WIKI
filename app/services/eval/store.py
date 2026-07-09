@@ -46,7 +46,7 @@ def _item_to_domain(r: EvalItemORM, folder_name: str = _DEFAULT_FOLDER) -> EvalI
     )
 
 
-def _run_to_domain(r: EvalRunORM) -> EvalRun:
+def _run_to_domain(r: EvalRunORM, done_count: int = 0) -> EvalRun:
     return EvalRun(
         id=UUID(r.id),
         project_id=UUID(r.project_id),
@@ -56,6 +56,7 @@ def _run_to_domain(r: EvalRunORM) -> EvalRun:
         model=r.model,
         note=r.note or "",
         item_count=r.item_count,
+        done_count=done_count,
         avg_score=r.avg_score,
         recall_rate=r.recall_rate,
         folder_scores=dict(r.folder_scores or {}),
@@ -320,7 +321,12 @@ class EvalStore:
             row = await s.get(EvalRunORM, str(run_id))
             if row is None or row.project_id != str(project_id):
                 return None
-            return _run_to_domain(row)
+            done = (
+                await s.execute(
+                    select(func.count()).where(EvalResultORM.run_id == str(run_id))
+                )
+            ).scalar_one()
+            return _run_to_domain(row, int(done or 0))
 
     async def list_runs(self, project_id: UUID, limit: int = 50) -> list[EvalRun]:
         async with self._sf() as s:
@@ -332,7 +338,20 @@ class EvalStore:
                     .limit(limit)
                 )
             ).scalars().all()
-            return [_run_to_domain(r) for r in rows]
+            # 一次分组计数各 run 的已完成题数(= 已落库结果行数),用于进度展示
+            ids = [r.id for r in rows]
+            done_map: dict[str, int] = {}
+            if ids:
+                done_map = dict(
+                    (
+                        await s.execute(
+                            select(EvalResultORM.run_id, func.count())
+                            .where(EvalResultORM.run_id.in_(ids))
+                            .group_by(EvalResultORM.run_id)
+                        )
+                    ).all()
+                )
+            return [_run_to_domain(r, int(done_map.get(r.id, 0))) for r in rows]
 
     async def add_result(self, result: EvalResult) -> EvalResult:
         async with self._sf() as s:

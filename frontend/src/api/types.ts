@@ -5,6 +5,7 @@ export interface Project {
   purpose_md: string
   owner_uid?: string | null
   auto_ingest?: boolean | null
+  glossary_mining?: boolean | null
   scan_prefix?: string | null
   scan_interval_min?: number
   created_at: string
@@ -222,6 +223,7 @@ export interface EvalRun {
   model: string | null
   note: string
   item_count: number
+  done_count: number
   avg_score: number | null
   recall_rate: number | null
   folder_scores: Record<string, FolderScore>
@@ -318,4 +320,30 @@ export interface GlossaryEnrichResult {
   applied: boolean
   code_inventory: Record<string, number>
   proposals: GlossaryEnrichProposal[]
+}
+
+// 自进化③:用户画像
+export interface ProfileTerm {
+  term: string
+  meaning?: string
+}
+export interface UserProfile {
+  id: string
+  project_id: string
+  owner_uid: string
+  role: string
+  domains: string[]
+  terms: ProfileTerm[]
+  style: string
+  tentative: { domains?: string[]; terms?: ProfileTerm[] }
+  enabled: boolean
+  locked_fields: string[]
+  version: number
+  source_cursor: string
+  updated_at: string
+  updated_by: string
+}
+export interface ProfileRefineResult {
+  updated: boolean
+  profile: UserProfile | null
 }

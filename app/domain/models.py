@@ -28,6 +28,7 @@ class Project(BaseModel):
     purpose_md: str = ""       # 原 purpose.md:目标/关键问题
     owner_uid: str | None = None  # 拥有者(moa uid);多租户隔离用
     auto_ingest: bool | None = None  # 上传后是否自动 ingest;None=用全局默认
+    glossary_mining: bool | None = None  # 是否参与定时 glossary 挖掘;None/True=参与,False=排除(全局 ENABLED 是总闸)
     scan_prefix: str | None = None   # 定时扫描的对象存储前缀(S3 路径)
     scan_interval_min: int = 0       # 扫描间隔(分钟);0=不扫
     created_at: datetime = Field(default_factory=utcnow)
@@ -144,6 +145,30 @@ class Message(BaseModel):
     content: str
     references: list[dict] = Field(default_factory=list)  # 回答引用的页 [{slug,title,type,score}]
     created_at: datetime = Field(default_factory=utcnow)
+
+
+class UserProfile(BaseModel):
+    """自进化③:用户/团队画像。后台从历史对话提炼「这个人是谁」,注入 system prompt(阶段 B)。
+
+    键 = (project_id, owner_uid)。护栏见 docs/self-evolution-design.md §15:
+      - 稳定信号才进 domains/terms;一次性/未确认的先落 tentative,不注入,复现才转正。
+      - enabled=False 或 locked_fields 由用户控制,自动提炼让位于用户显式编辑(可见可纠偏)。
+    """
+
+    id: UUID = Field(default_factory=uuid4)
+    project_id: UUID
+    owner_uid: str                                     # (project_id, owner_uid) 唯一
+    role: str = ""                                     # 角色/岗位/团队
+    domains: list[str] = Field(default_factory=list)   # 常问领域/主题(稳定项)
+    terms: list[dict] = Field(default_factory=list)    # 个人口径 [{term, meaning}]
+    style: str = ""                                    # 偏好答案风格
+    tentative: dict = Field(default_factory=dict)      # 未转正的候选信号(不注入,等复现)
+    enabled: bool = True                               # 用户可关:False 则不注入(护栏)
+    locked_fields: list[str] = Field(default_factory=list)  # 用户锁定的字段,自动提炼不覆盖
+    version: int = 0                                   # 每次自动/手动更新 +1
+    source_cursor: str = ""                            # 上次提炼消费到的最新消息时间(ISO;增量+幂等)
+    updated_at: datetime = Field(default_factory=utcnow)
+    updated_by: str = "profiler"                       # profiler | user(区分自动 vs 用户编辑)
 
 
 class ReviewStatus(str, Enum):

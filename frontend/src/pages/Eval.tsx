@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import {
   Button, Table, Tag, Space, Modal, Input, Switch, message, Tabs, Popconfirm,
-  Empty, Tooltip, Select, List, Badge,
+  Empty, Tooltip, Select, List, Badge, Progress, Alert,
 } from "antd"
 import {
   PlusOutlined, PlayCircleOutlined, ImportOutlined, ReloadOutlined,
@@ -381,6 +381,27 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
         )}
       </Space>
 
+      {(() => {
+        const cur = shownRuns.find((r) => r.status === "running" || r.status === "pending")
+        if (!cur) return null
+        const pct = cur.item_count ? Math.round((cur.done_count / cur.item_count) * 100) : 0
+        return (
+          <Alert
+            type="info" showIcon style={{ marginBottom: 12 }}
+            message={
+              <Space size="middle" style={{ width: "100%" }}>
+                <span>{cur.status === "running" ? "评估进行中" : "排队中"}</span>
+                <Progress
+                  percent={pct} size="small" status="active"
+                  style={{ width: 320 }} format={() => `${cur.done_count}/${cur.item_count}`}
+                />
+                <span className="muted" style={{ fontSize: 12 }}>每 3 秒自动刷新</span>
+              </Space>
+            }
+          />
+        )
+      })()}
+
       {latest && Object.keys(latest.folder_scores || {}).length > 0 && (
         <div style={{ marginBottom: 10 }}>
           <span className="muted" style={{ fontSize: 12, marginRight: 6 }}>最新各文件夹:</span>
@@ -402,7 +423,24 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
         columns={[
           { title: "时间", dataIndex: "created_at", width: 160, render: (v: string) => new Date(v).toLocaleString() },
           { title: "触发", dataIndex: "trigger", width: 66, render: (v: string) => v === "scheduled" ? "定时" : "手动" },
-          { title: "状态", dataIndex: "status", width: 84, render: (v: string) => <Tag color={STATUS_COLOR[v]}>{v}</Tag> },
+          {
+            title: "状态", dataIndex: "status", width: 150,
+            render: (v: string, r: EvalRun) => {
+              if (v === "running" || v === "pending") {
+                const pct = r.item_count ? Math.round((r.done_count / r.item_count) * 100) : 0
+                return (
+                  <Space direction="vertical" size={2} style={{ width: "100%" }}>
+                    <Tag color={STATUS_COLOR[v]}>{v === "running" ? "评估中" : "排队中"}</Tag>
+                    <Progress
+                      percent={pct} size="small" status="active"
+                      format={() => `${r.done_count}/${r.item_count}`}
+                    />
+                  </Space>
+                )
+              }
+              return <Tag color={STATUS_COLOR[v]}>{v}</Tag>
+            },
+          },
           { title: "题数", dataIndex: "item_count", width: 60 },
           {
             title: "均分", dataIndex: "avg_score", width: 80,

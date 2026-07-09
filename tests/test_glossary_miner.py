@@ -133,6 +133,33 @@ async def test_llm_exception_degrades_to_bare_candidates(repo, project_id):
     assert cands[0].aliases == [] and cands[0].expansions == []   # 裸候选,无结构
 
 
+async def test_code_inventory_fed_into_llm_prompt(repo, project_id):
+    """KB 的库前缀/代号清单应喂进 LLM 结构化 prompt,供其填 expansions。"""
+    from app.domain.models import Page
+    # 种几张 metric 页 → 代号 mlbb 应出现在 prompt 里
+    for slug in ["metric.mlbb.a", "metric.mlbb.b", "metric.wegame.c"]:
+        await repo.upsert_page(Page(project_id=project_id, slug=slug, type="metric", title=slug))
+    now = utcnow()
+    await _seed_qa(repo, project_id, "userA", "无尽对决 的日活", now)
+    await _seed_qa(repo, project_id, "userB", "无尽对决 留存", now)
+
+    seen_prompt = {}
+
+    async def capture(config, messages):
+        seen_prompt["user"] = messages[-1].content
+        return '[{"term":"无尽对决","aliases":["MLBB"],"expansions":["mlbb"],"note":"手游"}]'
+
+    cands = await mine_glossary_candidates(
+        repo=repo, llm_complete=capture, llm_config=config_from_settings(),
+        prompts=PromptRegistry(repo), project_id=project_id,
+        lookback_days=7, min_freq=2, min_users=2, max_candidates=20,
+    )
+    assert "mlbb" in seen_prompt["user"]          # 代号清单进了 prompt
+    assert "wegame" in seen_prompt["user"]
+    hit = next(c for c in cands if c.term == "无尽对决")
+    assert hit.expansions == ["mlbb"]             # LLM 据清单填了库映射
+
+
 async def test_lookback_excludes_old_qa(repo, project_id):
     old = utcnow() - timedelta(days=30)
     await _seed_qa(repo, project_id, "userA", "陈年老词 的日活", old)

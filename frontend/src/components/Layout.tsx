@@ -13,6 +13,7 @@ import {
   AppstoreOutlined,
   ExperimentOutlined,
   ApiOutlined,
+  IdcardOutlined,
 } from "@ant-design/icons"
 import { LogoutOutlined, UserOutlined } from "@ant-design/icons"
 import { api } from "../api/client"
@@ -30,6 +31,7 @@ const NAV = [
   { key: "/reviews", icon: <AuditOutlined />, label: "审阅" },
   { key: "/eval", icon: <ExperimentOutlined />, label: "问答评估" },
   { key: "/pipeline", icon: <ApiOutlined />, label: "Pipeline 配置" },
+  { key: "/profile", icon: <IdcardOutlined />, label: "我的画像" },
   { key: "/jobs", icon: <ScheduleOutlined />, label: "任务" },
   { key: "/projects", icon: <AppstoreOutlined />, label: "项目管理" },
 ]

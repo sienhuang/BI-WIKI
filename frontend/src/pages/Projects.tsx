@@ -192,6 +192,20 @@ export default function Projects() {
                     />
                   </span>
                 </Tooltip>
+                <Tooltip title="关闭后:本项目不参与定时 glossary 词条挖掘(需全局开关已开启才生效)">
+                  <span onClick={(e) => e.stopPropagation()}>
+                    <span className="muted" style={{ fontSize: 12, marginRight: 6 }}>词表挖掘</span>
+                    <Switch
+                      size="small"
+                      checked={p.glossary_mining !== false}
+                      onChange={async (v) => {
+                        await api.setGlossaryMining(p.id, v)
+                        message.success(v ? "本项目参与词表挖掘" : "本项目已排除词表挖掘")
+                        load()
+                      }}
+                    />
+                  </span>
+                </Tooltip>
               </div>
             </Card>
           </List.Item>

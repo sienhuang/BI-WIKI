@@ -17,6 +17,7 @@ from uuid import UUID
 
 from app.domain.models import ReviewItem, utcnow
 from app.domain.repository import PageFilter, WikiRepository
+from app.services.glossary.enrich import build_code_inventory
 from app.services.glossary.models import GlossaryCandidate
 from app.services.ingest.prompt_registry import PromptRegistry
 from app.services.llm.types import ChatMessage, LLMConfig, Role
@@ -136,9 +137,11 @@ async def mine_glossary_candidates(
     if not freq:
         return []
 
-    # ② 去重:已被现有 glossary 覆盖的词丢弃
-    gloss_pages = await repo.list_pages(project_id, PageFilter(type="glossary", limit=500))
+    # ② 去重:已被现有 glossary 覆盖的词丢弃;同时从 KB 建代号清单(供 LLM 填 expansions)
+    all_pages = await repo.list_pages(project_id, PageFilter(limit=5000))
+    gloss_pages = [p for p in all_pages if p.type == "glossary"]
     covered = " ".join(f"{p.title} {p.body}" for p in gloss_pages).lower()
+    code_inv = build_code_inventory(all_pages)
 
     # ③ 门控 + 排序(护栏):min_freq / min_users / 未覆盖,按 freq×用户数 降序取 top-N
     kept = [
@@ -161,6 +164,10 @@ async def mine_glossary_candidates(
 
     # ④ LLM 结构化(拿不准就少写/留空,不臆造)。失败静默返回裸候选。
     existing = "\n".join(f"- {p.title}" for p in gloss_pages[:50]) or "(暂无)"
+    # 可用库前缀/代号清单:让 LLM 从这里挑着填 expansions(不在清单里的一律不填 → 护栏)
+    codes_str = "、".join(
+        f"{c}({n})" for c, n in sorted(code_inv.items(), key=lambda kv: -kv[1])
+    ) or "(无)"
     listing = "\n".join(
         f"{i + 1}. {c.term}(命中 {c.freq} 次 / {c.user_count} 人)"
         f" 例:{' / '.join(c.example_questions[:2])}"
@@ -170,7 +177,7 @@ async def mine_glossary_candidates(
         sys_prompt = await prompts.render(project_id, "glossary_propose", {}, "search")
         user = await prompts.render(
             project_id, "glossary_propose_user",
-            {"candidates": listing, "existing": existing}, "search",
+            {"candidates": listing, "existing": existing, "codes": codes_str}, "search",
         )
         out = await llm_complete(
             llm_config,

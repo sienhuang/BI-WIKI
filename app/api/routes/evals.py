@@ -20,7 +20,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from app.api.deps import get_eval_runner, get_eval_store, get_repo, verify_project_access
+from app.config import get_settings
 from app.domain.repository import WikiRepository
+from app.services.eval.feedback import propose_reviews
 from app.services.eval.models import EvalFolder, EvalItem, EvalResult, EvalRun
 from app.services.eval.runner import EvalRunner
 from app.services.eval.store import EvalStore
@@ -75,6 +77,10 @@ class RunCreate(BaseModel):
 class RunDetail(BaseModel):
     run: EvalRun
     results: list[EvalResult]
+
+
+class FeedbackResult(BaseModel):
+    created: int  # 新建的缺页 review 数
 
 
 # ── 文件夹 ──
@@ -229,3 +235,27 @@ async def get_run(
         raise HTTPException(status_code=404, detail="eval run not found")
     results = await store.list_results(run_id)
     return RunDetail(run=run, results=results)
+
+
+@router.post("/runs/{run_id}/feedback", response_model=FeedbackResult, status_code=202)
+async def run_feedback(
+    project_id: UUID,
+    run_id: UUID,
+    repo: WikiRepository = Depends(get_repo),
+    store: EvalStore = Depends(get_eval_store),
+) -> FeedbackResult:
+    """自进化①:读该运行的失败题 → 缺页建「建页」/ 弱答建「富化」review(去重)。返回新建数。"""
+    if await store.get_run(project_id, run_id) is None:
+        raise HTTPException(status_code=404, detail="eval run not found")
+    s = get_settings()
+    created = await propose_reviews(
+        repo=repo,
+        store=store,
+        project_id=project_id,
+        run_id=run_id,
+        weak_score=s.eval_feedback_weak_score,
+        weak_folder_score=s.eval_feedback_weak_folder_score,
+        min_runs=s.eval_feedback_min_runs,
+        max_reviews=s.eval_feedback_max_reviews,
+    )
+    return FeedbackResult(created=created)
