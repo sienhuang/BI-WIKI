@@ -25,6 +25,24 @@ def _resolve_log_path(log_file: str) -> Path:
     return p if p.is_absolute() else _PROJECT_ROOT / p
 
 
+class _TraceIdFilter(logging.Filter):
+    """给每条日志注入 otelTraceID:取自当前活跃 span;无 span(如后台任务)时为 32 个 0。
+
+    自己从 opentelemetry 当前上下文取,不依赖 LoggingInstrumentor(其注入在部分版本不生效)。
+    """
+
+    def __init__(self):
+        super().__init__()
+        from opentelemetry import trace  # 仅 otel 开启时才会构造本 filter,故此处必可导入
+
+        self._trace = trace
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        ctx = self._trace.get_current_span().get_span_context()
+        record.otelTraceID = format(ctx.trace_id, "032x") if ctx.trace_id else "0" * 32
+        return True
+
+
 def setup_logging() -> None:
     settings = get_settings()
 
@@ -37,15 +55,21 @@ def setup_logging() -> None:
     level = getattr(logging, settings.log_level.upper(), logging.INFO)
     root_logger.setLevel(level)
 
-    formatter = logging.Formatter(
-        "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
-    )
+    # otel 开启时,日志里带上 trace_id(由 _TraceIdFilter 从当前 span 注入),
+    # 便于「日志某行 → 粘 trace_id 进 Jaeger 查这条请求的完整调用树」。无活跃 span 时值为 32 个 0。
+    trace_filter = _TraceIdFilter() if settings.otel_enabled else None
+    if trace_filter is not None:
+        fmt = "%(asctime)s - %(name)s - %(levelname)s - [trace=%(otelTraceID)s] - %(message)s"
+    else:
+        fmt = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    formatter = logging.Formatter(fmt, datefmt="%Y-%m-%d %H:%M:%S")
 
     # 1) 控制台 handler(始终开启)
     console_handler = logging.StreamHandler(sys.stderr)
     console_handler.setFormatter(formatter)
     console_handler.setLevel(level)
+    if trace_filter is not None:
+        console_handler.addFilter(trace_filter)
     root_logger.addHandler(console_handler)
 
     # 2) 文件 handler(可选,按时间轮转)
@@ -63,6 +87,8 @@ def setup_logging() -> None:
         file_handler.suffix = "%Y-%m-%d"
         file_handler.setFormatter(formatter)
         file_handler.setLevel(level)
+        if trace_filter is not None:
+            file_handler.addFilter(trace_filter)
         root_logger.addHandler(file_handler)
 
     root_logger.info(

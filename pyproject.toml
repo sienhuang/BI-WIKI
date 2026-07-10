@@ -30,6 +30,13 @@ dev = [
     "httpx>=0.27",          # 测试用 AsyncClient
     "ruff>=0.7",            # lint / format
 ]
+otel = [                    # 可观测:OpenTelemetry 分布式追踪(默认关,OTEL_ENABLED=true 才生效)
+    "opentelemetry-sdk>=1.43",
+    "opentelemetry-exporter-otlp>=1.43",         # OTLP 导出(Jaeger/Tempo/Phoenix 等)
+    "opentelemetry-instrumentation-fastapi>=0.64b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.64b0",
+    "opentelemetry-instrumentation-httpx>=0.64b0",  # 自动 trace 出站 LLM/embedding HTTP
+]
 
 [tool.ruff]
 line-length = 100

@@ -7,11 +7,16 @@ from __future__ import annotations
 
 from typing import AsyncIterator
 
+from opentelemetry import trace
+
 from app.config import get_settings
 from app.services.llm.base import LLMProvider
 from app.services.llm.cli import CliProvider
 from app.services.llm.openai_compat import OpenAICompatibleProvider
 from app.services.llm.types import ChatMessage, LLMConfig, ProviderType
+
+# 可观测:LLM 调用埋点。otel 未初始化时是 no-op tracer(非记录 span,零开销)。
+_tracer = trace.get_tracer("biwiki.llm")
 
 
 def get_provider(config: LLMConfig) -> LLMProvider:
@@ -42,11 +47,32 @@ async def stream_chat(
     temperature: float | None = None,
     max_tokens: int | None = None,
 ) -> AsyncIterator[str]:
-    provider = get_provider(config)
-    async for token in provider.stream_chat(
-        messages, temperature=temperature, max_tokens=max_tokens
-    ):
-        yield token
+    # GenAI 语义约定 span:所有 LLM 调用(chat/eval/refine/glossary/profile)都过这里。
+    # 用 start_span+finally 而非 start_as_current_span——避开异步生成器跨 yield 的上下文串位坑。
+    span = _tracer.start_span("llm.generate")
+    span.set_attribute("gen_ai.system", config.provider.value)
+    span.set_attribute("gen_ai.request.model", config.model or "")
+    if max_tokens or config.max_tokens:
+        span.set_attribute("gen_ai.request.max_tokens", int(max_tokens or config.max_tokens))
+    span.set_attribute("gen_ai.prompt.message_count", len(messages))
+    if get_settings().otel_capture_content and messages:
+        # 合规开关:默认关。开了也只记最后一条用户消息的前 200 字预览,不记全文。
+        span.set_attribute("gen_ai.prompt.preview", (messages[-1].content or "")[:200])
+    chunks = 0
+    try:
+        provider = get_provider(config)
+        async for token in provider.stream_chat(
+            messages, temperature=temperature, max_tokens=max_tokens
+        ):
+            chunks += 1
+            yield token
+    except Exception as e:
+        span.record_exception(e)
+        span.set_status(trace.Status(trace.StatusCode.ERROR))
+        raise
+    finally:
+        span.set_attribute("gen_ai.response.chunk_count", chunks)  # 无原生 token 数时按 chunk 近似
+        span.end()
 
 
 async def complete(

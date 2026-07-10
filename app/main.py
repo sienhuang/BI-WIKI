@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.infra.db.base import init_db, make_engine, make_session_factory
 from app.infra.logger import setup_logging
+from app.infra.otel import instrument_db, setup_tracing
 from app.infra.repo_sql import SqlWikiRepository
 from app.infra.storage.factory import get_object_store
 from app.infra.storage.s3 import S3ObjectStore
@@ -33,6 +34,7 @@ async def lifespan(app: FastAPI):
     setup_logging()
     logger.info("%s starting (debug=%s)", settings.app_name, settings.debug)
     engine = make_engine(settings.database_url)
+    instrument_db(engine)          # 可观测:插桩 SQLAlchemy(otel 关则 no-op)
     await init_db(engine)
     session_factory = make_session_factory(engine)
     app.state.engine = engine
@@ -238,6 +240,9 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+
+    # 可观测:OpenTelemetry(插桩 FastAPI + httpx)。必须在应用启动前调;otel 关则 no-op。
+    setup_tracing(app)
 
     # 前后端分离 → 必须开 CORS,否则浏览器里的前端调不通后端。
     app.add_middleware(

@@ -172,6 +172,12 @@ class Settings(BaseSettings):
     profile_max_terms: int = 20               # 个人口径 terms 上限(控篇幅)
     profile_max_chars: int = 500              # 注入 system prompt 的画像文本上限(阶段 B 用)
 
+    # ── 可观测:OpenTelemetry 分布式追踪(默认关;开了才埋点/导出)──
+    otel_enabled: bool = True                # 总开关。关 → 全程 no-op,对现状零影响
+    otel_service_name: str = "bi-wiki"        # trace 里的 service.name
+    otel_exporter_endpoint: str = ""          # OTLP 端点,如 http://localhost:4317;空=控制台导出(dev)
+    otel_capture_content: bool = True        # ⚠️ 是否把 prompt/响应预览写进 span;默认关(合规)
+
     # ── 自动 ingest(上传即自动触发,移植自 llm_wiki source-watch 的过滤判定)──
     auto_ingest_default: bool = False   # 项目未显式设置 auto_ingest 时的默认值
     auto_ingest_include_exts: list[str] = [
