@@ -14,6 +14,7 @@ import {
   ExperimentOutlined,
   ApiOutlined,
   IdcardOutlined,
+  ConsoleSqlOutlined,
 } from "@ant-design/icons"
 import { LogoutOutlined, UserOutlined } from "@ant-design/icons"
 import { api } from "../api/client"
@@ -26,6 +27,7 @@ const NAV = [
   { key: "/wiki", icon: <BookOutlined />, label: "知识库" },
   { key: "/sources", icon: <CloudUploadOutlined />, label: "来源导入" },
   { key: "/search", icon: <SearchOutlined />, label: "检索" },
+  { key: "/analyze", icon: <ConsoleSqlOutlined />, label: "分析" },
   { key: "/graph", icon: <ShareAltOutlined />, label: "知识图谱" },
   { key: "/lineage", icon: <PartitionOutlined />, label: "血缘" },
   { key: "/reviews", icon: <AuditOutlined />, label: "审阅" },

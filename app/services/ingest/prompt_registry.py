@@ -181,6 +181,119 @@ _PROFILE_REFINE_USER_TEMPLATE = (
 )
 
 
+# 各引擎的方言小抄(日期运算是 NL2SQL 最常翻车处,重点给全)。key 用大写引擎名。
+_DIALECT_HINTS: dict[str, str] = {
+    "PRESTO": (
+        "目标引擎:**Presto/Trino**,严格用 Presto 语法(不是 MySQL/Spark/Hive):\n"
+        "  - 日期减天用 `CURRENT_DATE - INTERVAL '7' DAY` 或 `date_add('day', -7, current_date)`;"
+        "**禁用** `DATE_SUB`/`date_sub`/`DATEDIFF`(那是 MySQL/Spark);\n"
+        "  - 天数差 `date_diff('day', a, b)`;日期截断 `date_trunc('day', ts)`;当前时间 `now()`/`current_timestamp`;\n"
+        "  - 串转日期 `date_parse(s, '%Y%m%d')`,日期转串 `date_format(d, '%Y%m%d')`;\n"
+        "  - ⚠️ 若时间/分区列是**字符串**(如 '20260706'),不要直接和 date 比,要 "
+        "`col >= date_format(current_date - interval '7' day, '%Y%m%d')`;\n"
+        "  - 字符串拼接用 `||` 或 `concat()`,不用 `+`。"
+    ),
+    "SPARK": (
+        "目标引擎:**Spark SQL**:日期减天 `date_sub(current_date(), 7)`;天数差 `datediff(a,b)`;"
+        "串转日期 `to_date(s,'yyyyMMdd')`;截断 `date_trunc('day', ts)`。"
+    ),
+    "DORIS": (
+        "目标引擎:**Doris(MySQL 方言)**:日期减天 `date_sub(curdate(), INTERVAL 7 DAY)`;"
+        "天数差 `datediff(a,b)`;截断 `date_trunc(ts,'day')`。"
+    ),
+}
+
+
+def _dialect_hint(engine: str) -> str:
+    return _DIALECT_HINTS.get((engine or "PRESTO").upper(), _DIALECT_HINTS["PRESTO"])
+
+
+# ── BI 分析 agent:接地 NL2SQL(M0,只生成不执行)──
+def _nl2sql_default(v: dict) -> str:
+    row_limit = v.get("row_limit", 1000)
+    return (
+        "你是**数仓 NL2SQL 生成器**。**只依据下面提供的【可用表与语义】**写 SQL,回答用户的分析问题。\n"
+        f"{_dialect_hint(v.get('engine', 'PRESTO'))}\n"
+        "严格规则:\n"
+        "- **只能用给定的表和列**;绝不引用未列出的表/列/库(拿不准就不写,别编造 schema);\n"
+        "- **只读**:只出 SELECT/WITH 查询,禁止任何写操作(insert/update/delete/create/drop…);\n"
+        "- 时间过滤用各表标注的**时间列**;有**必带过滤**(如全量快照需选一天)务必带上;\n"
+        "- 口径按语义里的**指标口径/列说明**;聚合注意表的**粒度(grain)**避免重复计;\n"
+        f"- 默认加 `LIMIT {row_limit}` 控制返回量(明确要全量聚合的除外);\n"
+        "- 表名用给定的表标识原样(形如 db.table)。\n"
+        '只输出一个 JSON 对象:{"sql":"<SQL>","explanation":"<中文:用了哪些表/列/口径、关键假设、为何这么写>"},'
+        "不要 markdown 围栏、不要多余文字。"
+    )
+
+
+_NL2SQL_USER_TEMPLATE = (
+    "## 用户问题\n{question}\n\n## 可用表与语义(只能用这里出现的表和列)\n{tables}\n\n"
+    "请据此写 SQL,并解释用了哪些表/列/口径与假设。只输出 JSON 对象(sql/explanation)。"
+)
+
+
+# ── BI 分析 agent:ReAct 循环(文本协议,不依赖 native tool-use)──
+def _react_default(v: dict) -> str:
+    row_limit = v.get("row_limit", 1000)
+    execute = bool(v.get("execute"))   # 是否允许真跑 SQL(前端「自动执行」+ 后端总闸)
+    # 执行开启时多一个 run_sql 工具,并改 finalize 语义为「交付你跑通的那条」
+    run_sql_tool = (
+        "- `run_sql`      {\"sql\":\"<SQL>\"} —— **真跑**这条只读 SQL(有 LIMIT/超时护栏),"
+        "返回列名与前若干行;报错或空结果也会回给你。\n"
+        if execute else ""
+    )
+    if execute:
+        exec_rules = (
+            "- 写完先 validate_sql 自查;通过后用 **run_sql 真跑**看结果;\n"
+            "- run_sql **报错就读错误信息改 SQL 再跑**(如方言/列名/类型不对),空结果就想想过滤是否太严;\n"
+            "- 跑通、结果合理后再 finalize,**finalize 里给你成功跑通的那条 SQL**;\n"
+        )
+        finalize_desc = "{\"sql\":\"<成功跑通的SQL>\",\"explanation\":\"<中文口径解释>\"} —— 交付并结束。"
+    else:
+        exec_rules = (
+            "- 写完建议先 validate_sql 自查;有『未知表』说明你没先看过它,回去 get_table_semantics 或换表;\n"
+        )
+        finalize_desc = "{\"sql\":\"<最终SQL>\",\"explanation\":\"<中文口径解释>\"} —— 交付候选 SQL 并结束(不执行)。"
+    return (
+        "你是**数仓数据分析 agent**。你要通过**多轮工具调用**把用户的分析问题落成一条可用的只读 SQL"
+        + ("并跑出结果" if execute else "") + "。\n"
+        "**每一轮只输出一个 JSON 对象**(不要多余文字、不要围栏),格式:\n"
+        '{"thought":"<你的思考>","action":"<工具名>","action_input":{<参数>}}\n\n'
+        "可用工具:\n"
+        "- `search_tables`  {\"query\":\"<检索词>\"} —— 按业务词检索候选表,返回 slug 列表。\n"
+        "- `get_table_semantics` {\"slug\":\"<表slug>\"} —— 看某张表的列/口径/grain/时间列(**写 SQL 前必须先看**)。\n"
+        "- `validate_sql`  {\"sql\":\"<SQL>\"} —— 静态校验(只读/表是否存在/LIMIT),用它自查。\n"
+        + run_sql_tool
+        + f"- `finalize`      {finalize_desc}\n\n"
+        "规则:\n"
+        f"- {_dialect_hint(v.get('engine', 'PRESTO'))}\n"
+        "- 先 search_tables 找表,再对要用的表 get_table_semantics 看清列名/口径,**只能用你已看过的表和列**,绝不编造;\n"
+        + exec_rules
+        + f"- 只读 SELECT;时间过滤用表的时间列;注意 grain 避免重复计;默认加 `LIMIT {row_limit}`;\n"
+        "- 信息足够就尽快 finalize,别无谓兜圈子。\n"
+        "我会在每次工具调用后把结果作为 `Observation:` 回给你,你据此决定下一步。"
+    )
+
+
+# ── BI 分析 agent:解释执行结果(M1,基于真实返回数字,禁编造)──
+def _interpret_default(v: dict) -> str:
+    return (
+        "你是**数据分析助手**。下面给你用户的问题、实际执行的 SQL、以及数仓**真实返回的结果**。\n"
+        "请用中文简洁回答用户的问题。**铁律**:\n"
+        "- **只能基于给你的真实返回数据说话**,一个数字都不许编造/推断/四舍五入到没有的值;\n"
+        "- 数据里没有的,就说「数据未覆盖」,绝不脑补;\n"
+        "- 先给结论,再point out关键数字支撑;若结果被截断(truncated)要提醒结论可能不完整;\n"
+        "- 不要复述 SQL,不要长篇大论。只输出回答正文,不要 JSON、不要围栏。"
+    )
+
+
+_INTERPRET_USER_TEMPLATE = (
+    "## 用户问题\n{question}\n\n## 执行的 SQL\n{sql}\n\n"
+    "## 真实返回结果（列 / 前若干行；truncated={truncated}）\n列:{columns}\n数据:\n{rows}\n\n"
+    "请基于以上**真实数据**回答问题。"
+)
+
+
 def _judge_system_default(v: dict) -> str:
     return (
         "你是严格的问答质量评审。针对「问题」与「回答」,评估回答的**准确性与可靠性**,"
@@ -245,6 +358,14 @@ _DEFAULT_BUILDERS: dict[str, dict] = {
         # 自进化③:用户画像提炼(system + user)
         "refine": _profile_refine_default,
         "refine_user": lambda v: _render_template(_PROFILE_REFINE_USER_TEMPLATE, v),
+    },
+    "agent": {
+        # BI 分析 agent:接地 NL2SQL(M0)+ ReAct 循环(agent 模式)+ 解释执行结果(M1)
+        "nl2sql": _nl2sql_default,
+        "nl2sql_user": lambda v: _render_template(_NL2SQL_USER_TEMPLATE, v),
+        "react": _react_default,
+        "interpret": _interpret_default,
+        "interpret_user": lambda v: _render_template(_INTERPRET_USER_TEMPLATE, v),
     },
 }
 

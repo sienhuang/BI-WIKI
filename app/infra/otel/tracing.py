@@ -10,13 +10,49 @@ LLM 客户端里的 span 即使不初始化也安全(默认 no-op provider → �
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from functools import wraps
+
+from opentelemetry import trace
 
 from app.config import get_settings
 
 logger = logging.getLogger("biwiki.otel")
 
 _provider_ready = False
+
+
+def traced(name: str | None = None, tracer: str = "biwiki"):
+    """装饰器:把一个函数(同步/异步都行)包进一个 span,免去到处写 `with start_as_current_span`。
+
+    - span 名默认取函数名,可显式传 name。
+    - otel 未开时是**廉价 no-op**(proxy tracer 出非记录 span)。
+    - 需要补属性时,函数体内 `from opentelemetry import trace; trace.get_current_span().set_attribute(...)`。
+
+    用法:
+        @traced()                      # span 名 = 函数名
+        async def ground_tables(...): ...
+
+        @traced("agent.suggest_sql")   # 自定义 span 名
+        async def suggest_sql(...): ...
+    """
+    def deco(fn):
+        span_name = name or fn.__name__
+        tr = trace.get_tracer(tracer)   # proxy:真正的 provider 在 span 创建时才解析(晚于本装饰)
+        if asyncio.iscoroutinefunction(fn):
+            @wraps(fn)
+            async def awrap(*args, **kwargs):
+                with tr.start_as_current_span(span_name):
+                    return await fn(*args, **kwargs)
+            return awrap
+
+        @wraps(fn)
+        def wrap(*args, **kwargs):
+            with tr.start_as_current_span(span_name):
+                return fn(*args, **kwargs)
+        return wrap
+    return deco
 
 
 def _ensure_provider(s) -> None:

@@ -270,6 +270,7 @@ def create_app() -> FastAPI:
     # 业务路由(M2 起):统一挂在 /api/v1 下
     from app.api.routes import (
         admin,
+        agent,
         chat,
         evals,
         glossary,
@@ -305,6 +306,7 @@ def create_app() -> FastAPI:
     app.include_router(refine.router, prefix="/api/v1")
     app.include_router(glossary.router, prefix="/api/v1")
     app.include_router(profile.router, prefix="/api/v1")
+    app.include_router(agent.router, prefix="/api/v1")
     app.include_router(retrieve.router, prefix="/api/v1")
     app.include_router(lineage.router, prefix="/api/v1")
 

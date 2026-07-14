@@ -172,6 +172,17 @@ class Settings(BaseSettings):
     profile_max_terms: int = 20               # 个人口径 terms 上限(控篇幅)
     profile_max_chars: int = 500              # 注入 system prompt 的画像文本上限(阶段 B 用)
 
+    # ── BI 分析 agent(见 docs/bi-agent-design.md)。M0:接地 NL2SQL,只生成不执行 ──
+    agent_enabled: bool = False       # 预留总开关(M0 手动路由不看它;M1+ 执行相关用)
+    agent_max_tables: int = 5         # 接地时最多取几张相关表作 NL2SQL 上下文
+    agent_sql_row_limit: int = 1000   # 建议注入的 LIMIT(M0 写进 prompt/校验;M1 执行时强制注入 + 行数上限)
+    agent_max_steps: int = 6          # agent(ReAct)模式单次最多几轮工具调用(护栏)
+    agent_max_sql_runs: int = 3       # agent 循环内最多执行几次 SQL(护栏:防反复烧算力)
+    # M1 只读执行(见 §5 护栏)。默认全关,开了才可能真跑 SQL;跑什么由 validate 白名单卡死
+    agent_execute_enabled: bool = False   # 只读执行总开关(默认关,防误触真实数仓)
+    agent_sql_timeout_s: int = 30         # 单条 SQL 执行超时(秒),超时中止
+    agent_sql_engine: str = "PRESTO"      # OneSQL 引擎:交互式默认 Presto(大数据量再切 SPARK)
+
     # ── 可观测:OpenTelemetry 分布式追踪(默认关;开了才埋点/导出)──
     otel_enabled: bool = True                # 总开关。关 → 全程 no-op,对现状零影响
     otel_service_name: str = "bi-wiki"        # trace 里的 service.name

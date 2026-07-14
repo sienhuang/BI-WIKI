@@ -347,3 +347,52 @@ export interface ProfileRefineResult {
   updated: boolean
   profile: UserProfile | null
 }
+
+// BI 分析 agent(M0:SQL 建议,不执行)
+export interface SqlValidation {
+  ok: boolean
+  read_only: boolean
+  has_limit: boolean
+  unknown_tables: string[]
+  notes: string[]
+}
+export interface GroundedTableMeta {
+  slug: string
+  title: string
+  score: number
+  has_semantics: boolean
+}
+// agent(ReAct)模式下,每一轮的思考/动作/观察摘要
+export interface AgentStep {
+  step: number
+  thought?: string
+  action: string                       // 工具名,或 "(parse_error)"
+  action_input?: Record<string, unknown>
+  observation?: string
+  raw?: string                         // parse_error 时保留原始输出片段
+}
+// M1 只读执行结果(未执行时 execution 为空对象、answer 为空串)
+export interface ExecutionResult {
+  ok: boolean
+  columns: string[]
+  rows: unknown[][]
+  row_count: number
+  truncated: boolean
+  engine: string
+  executed_sql: string
+  elapsed_s: number
+  error: string                        // 非空即失败(未开启/被拒/报错/超时)
+}
+export interface SqlSuggestion {
+  question: string
+  rewritten_query: string
+  tables: GroundedTableMeta[]
+  sql: string
+  explanation: string
+  validation: SqlValidation
+  grounded: boolean
+  mode: string                         // chain=固定链路 | agent=ReAct 循环
+  steps: AgentStep[]                   // agent 模式:每步摘要;chain 模式为空
+  execution?: ExecutionResult          // M1:执行结果;未执行为 {} / undefined
+  answer?: string                      // M1:基于真实数字的回答;未执行为空
+}

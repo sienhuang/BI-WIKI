@@ -28,6 +28,7 @@ import type {
   Usage,
   UserProfile,
   ProfileRefineResult,
+  SqlSuggestion,
 } from "./types"
 
 import { moaHeaders } from "../auth"
@@ -274,6 +275,13 @@ export const api = {
     req<ProfileRefineResult>(`/projects/${pid}/profile/refine`, { method: "POST" }),
   patchProfile: (pid: string, patch: Partial<Pick<UserProfile, "enabled" | "locked_fields" | "role" | "domains" | "terms" | "style">>) =>
     req<UserProfile>(`/projects/${pid}/profile`, { method: "PATCH", body: JSON.stringify(patch) }),
+
+  // ── BI 分析 agent。mode: chain=固定链路 | agent=ReAct 循环;execute=是否自动执行 SQL ──
+  agentAsk: (pid: string, question: string, mode: "chain" | "agent" = "chain", execute = false, maxTables?: number) =>
+    req<SqlSuggestion>(`/projects/${pid}/agent/ask`, {
+      method: "POST",
+      body: JSON.stringify({ question, mode, execute, max_tables: maxTables ?? null }),
+    }),
 
   // ── 问答评估 ──
   listEvalFolders: (pid: string) => req<EvalFolder[]>(`/projects/${pid}/eval/folders`),
