@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from uuid import uuid4
-
 import pytest_asyncio
 
 from app.domain.models import Conversation, Page

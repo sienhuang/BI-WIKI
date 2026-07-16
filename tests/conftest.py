@@ -1,7 +1,8 @@
 """pytest 异步夹具。
 
-每个测试用一个独立的临时 SQLite 文件库(tmp_path),互不污染。
-pyproject 里 asyncio_mode=auto,async 测试无需逐个加装饰器。
+测试始终使用独立 PostgreSQL 测试库。优先读取 TEST_DATABASE_URL；未配置时为兼容
+现有本地环境，才从 DATABASE_URL 派生 `<database>_test`。任何 drop/create 前都会执行
+防误连校验。pyproject 里 asyncio_mode=auto，async 测试无需逐个加装饰器。
 """
 
 from __future__ import annotations
@@ -19,9 +20,21 @@ from app.infra.repo_sql import SqlWikiRepository
 
 
 def _test_database_url() -> str:
-    """测试库 = 开发库名 + _test 后缀(biwiki → biwiki_test),避免污染开发数据。"""
-    url = make_url(get_settings().database_url)
-    return url.set(database=f"{url.database}_test").render_as_string(hide_password=False)
+    """返回经过防误连校验的 PostgreSQL 测试库 URL。"""
+    settings = get_settings()
+    runtime_url = make_url(settings.database_url)
+    if settings.test_database_url:
+        test_url = make_url(settings.test_database_url)
+    else:
+        test_url = runtime_url.set(database=f"{runtime_url.database}_test")
+
+    if not test_url.drivername.startswith("postgresql"):
+        raise RuntimeError("测试必须使用 PostgreSQL；TEST_DATABASE_URL 不能指向其他数据库")
+    if not test_url.database or not test_url.database.lower().endswith("_test"):
+        raise RuntimeError("拒绝运行破坏性测试：PostgreSQL 测试库名必须以 _test 结尾")
+    if test_url == runtime_url:
+        raise RuntimeError("拒绝运行破坏性测试：TEST_DATABASE_URL 不能等于 DATABASE_URL")
+    return test_url.render_as_string(hide_password=False)
 
 
 @pytest_asyncio.fixture

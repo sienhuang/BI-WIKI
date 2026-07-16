@@ -36,9 +36,12 @@ def _item_to_domain(r: EvalItemORM, folder_name: str = _DEFAULT_FOLDER) -> EvalI
         folder_id=UUID(r.folder_id) if r.folder_id else None,
         folder_name=folder_name,
         question=r.question,
+        target=r.target or "chat",
+        agent_execute=bool(r.agent_execute),
         reference_answer=r.reference_answer,
         expected_slugs=list(r.expected_slugs or []),
         recall_goal=r.recall_goal,
+        criteria=dict(r.criteria or {}),
         tags=list(r.tags or []),
         enabled=r.enabled,
         created_at=r.created_at,
@@ -60,6 +63,7 @@ def _run_to_domain(r: EvalRunORM, done_count: int = 0) -> EvalRun:
         avg_score=r.avg_score,
         recall_rate=r.recall_rate,
         folder_scores=dict(r.folder_scores or {}),
+        capability_scores=dict(r.capability_scores or {}),
         error=r.error,
         created_at=r.created_at,
         finished_at=r.finished_at,
@@ -72,6 +76,7 @@ def _result_to_domain(r: EvalResultORM) -> EvalResult:
         run_id=UUID(r.run_id),
         item_id=UUID(r.item_id) if r.item_id else None,
         question=r.question,
+        target=r.target or "chat",
         folder=r.folder or _DEFAULT_FOLDER,
         reference_answer=r.reference_answer,
         answer=r.answer,
@@ -79,6 +84,8 @@ def _result_to_domain(r: EvalResultORM) -> EvalResult:
         recall_hit=r.recall_hit,
         reason=r.reason or "",
         refs=list(r.refs or []),
+        details=dict(r.details or {}),
+        metrics=dict(r.metrics or {}),
         created_at=r.created_at,
     )
 
@@ -199,8 +206,10 @@ class EvalStore:
             s.add(EvalItemORM(
                 id=str(item.id), project_id=str(item.project_id),
                 folder_id=str(item.folder_id) if item.folder_id else None,
-                question=item.question, reference_answer=item.reference_answer,
+                question=item.question, target=item.target, agent_execute=item.agent_execute,
+                reference_answer=item.reference_answer,
                 expected_slugs=item.expected_slugs, recall_goal=item.recall_goal,
+                criteria=item.criteria,
                 tags=item.tags, enabled=item.enabled,
                 created_at=item.created_at, updated_at=item.updated_at,
             ))
@@ -235,6 +244,8 @@ class EvalStore:
         *, question: str | None = None, reference_answer: str | None = None,
         folder_id: UUID | None = None, tags: list[str] | None = None, enabled: bool | None = None,
         expected_slugs: list[str] | None = None, recall_goal: str | None = None,
+        target: str | None = None, agent_execute: bool | None = None,
+        criteria: dict | None = None,
     ) -> EvalItem | None:
         async with self._sf() as s:
             row = await s.get(EvalItemORM, str(item_id))
@@ -242,6 +253,12 @@ class EvalStore:
                 return None
             if question is not None:
                 row.question = question
+            if target is not None:
+                row.target = target
+            if agent_execute is not None:
+                row.agent_execute = agent_execute
+            if criteria is not None:
+                row.criteria = criteria
             if reference_answer is not None:
                 row.reference_answer = reference_answer or None
             if folder_id is not None:
@@ -284,7 +301,7 @@ class EvalStore:
                 folder_id=str(run.folder_id) if run.folder_id else None,
                 status=run.status, trigger=run.trigger, model=run.model, note=run.note,
                 item_count=run.item_count, avg_score=run.avg_score, recall_rate=run.recall_rate,
-                folder_scores=run.folder_scores,
+                folder_scores=run.folder_scores, capability_scores=run.capability_scores,
                 error=run.error, created_at=run.created_at, finished_at=run.finished_at,
             ))
             await s.commit()
@@ -294,6 +311,7 @@ class EvalStore:
         self, run_id: UUID, *, status: str | None = None, item_count: int | None = None,
         avg_score: float | None = None, recall_rate: float | None = None,
         folder_scores: dict | None = None,
+        capability_scores: dict | None = None,
         error: str | None = None, finished: bool = False,
     ) -> None:
         async with self._sf() as s:
@@ -310,6 +328,8 @@ class EvalStore:
                 row.recall_rate = recall_rate
             if folder_scores is not None:
                 row.folder_scores = folder_scores
+            if capability_scores is not None:
+                row.capability_scores = capability_scores
             if error is not None:
                 row.error = error
             if finished:
@@ -358,10 +378,13 @@ class EvalStore:
             s.add(EvalResultORM(
                 id=str(result.id), run_id=str(result.run_id),
                 item_id=str(result.item_id) if result.item_id else None,
-                question=result.question, folder=result.folder or _DEFAULT_FOLDER,
+                question=result.question, target=result.target,
+                folder=result.folder or _DEFAULT_FOLDER,
                 reference_answer=result.reference_answer,
                 answer=result.answer, score=result.score, recall_hit=result.recall_hit,
-                reason=result.reason, refs=result.refs, created_at=result.created_at,
+                reason=result.reason, refs=result.refs, details=result.details,
+                metrics=result.metrics,
+                created_at=result.created_at,
             ))
             await s.commit()
             return result

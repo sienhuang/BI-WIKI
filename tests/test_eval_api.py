@@ -37,6 +37,50 @@ async def test_eval_items_crud(client, project_id):
     assert r.json() == []
 
 
+async def test_eval_agent_chain_item_crud(client, project_id):
+    pid = str(project_id)
+    r = await client.post(
+        f"/api/v1/projects/{pid}/eval/items",
+        json={
+            "question": "生成登录 DAU SQL",
+            "target": "agent_chain",
+            "agent_execute": True,
+            "criteria": {"required_sql_terms": ["roleid", "zoneid"]},
+        },
+    )
+    assert r.status_code == 201
+    item = r.json()
+    assert item["target"] == "agent_chain"
+    assert item["agent_execute"] is True
+    assert item["criteria"]["required_sql_terms"] == ["roleid", "zoneid"]
+
+    r = await client.put(
+        f"/api/v1/projects/{pid}/eval/items/{item['id']}",
+        json={"agent_execute": False},
+    )
+    assert r.status_code == 200
+    assert r.json()["target"] == "agent_chain"
+    assert r.json()["agent_execute"] is False
+
+    loop = await client.put(
+        f"/api/v1/projects/{pid}/eval/items/{item['id']}",
+        json={"target": "agent_loop"},
+    )
+    assert loop.status_code == 200
+    assert loop.json()["target"] == "agent_loop"
+
+    invalid = await client.post(
+        f"/api/v1/projects/{pid}/eval/items",
+        json={"question": "Q", "target": "unknown"},
+    )
+    assert invalid.status_code == 422
+    invalid_criteria = await client.post(
+        f"/api/v1/projects/{pid}/eval/items",
+        json={"question": "Q", "target": "agent_chain", "criteria": {"expected_result": []}},
+    )
+    assert invalid_criteria.status_code == 422
+
+
 async def test_import_from_chat(client, app, project_id):
     pid = str(project_id)
     repo = app.state.repo
@@ -49,6 +93,26 @@ async def test_import_from_chat(client, app, project_id):
     assert r.status_code == 200
     qs = [i["question"] for i in r.json()]
     assert qs == ["什么是 ODS 层?"]  # 去重 + 只取用户消息
+    assert r.json()[0]["target"] == "chat"
+    assert r.json()[0]["agent_execute"] is False
+
+
+async def test_import_from_chat_with_agent_target(client, app, project_id):
+    pid = str(project_id)
+    repo = app.state.repo
+    conv = await repo.create_conversation(Conversation(project_id=project_id, title="agent"))
+    await repo.add_message(Message(
+        conversation_id=conv.id, role="user", content="分析昨天的登录 DAU",
+    ))
+
+    r = await client.post(
+        f"/api/v1/projects/{pid}/eval/items/import-from-chat",
+        json={"limit": 20, "target": "agent_loop", "agent_execute": True},
+    )
+    assert r.status_code == 200
+    assert len(r.json()) == 1
+    assert r.json()[0]["target"] == "agent_loop"
+    assert r.json()[0]["agent_execute"] is True
 
 
 async def test_folders_crud_and_item_assignment(client, project_id):

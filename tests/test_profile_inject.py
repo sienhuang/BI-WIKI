@@ -5,7 +5,6 @@ from __future__ import annotations
 from app.config import get_settings
 from app.domain.models import Conversation, UserProfile
 from app.services.chat import _system_prompt, chat_stream
-from app.services.ingest.prompt_registry import PromptRegistry
 from app.services.llm.client import config_from_settings
 from app.services.profile.profiler import render_profile_block
 

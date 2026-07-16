@@ -10,7 +10,14 @@ import asyncio
 
 from app.config import get_settings
 from app.services.agent import sql_gateway
-from app.services.agent.sql_gateway import execute_sql
+from app.services.agent.sql_gateway import (
+    MtbiCliError,
+    SqlExecutorResult,
+    _extract_query_id,
+    _parse_mtbi_json,
+    execute_sql,
+    mtbi_cli_executor,
+)
 
 ALLOWED = {"ml_ods.login"}
 
@@ -127,3 +134,76 @@ async def test_executor_exception_wrapped(monkeypatch):
         sql="SELECT dt FROM ml_ods.login LIMIT 1", allowed_tables=ALLOWED, executor=boom,
     )
     assert res.ok is False and "执行失败" in res.error and "presto" in res.error
+
+
+def test_parse_real_mtbi_json_shape():
+    columns, rows = _parse_mtbi_json('[{"day":"2026-07-14","dau":"42"},{"day":"2026-07-15","dau":"43"}]')
+    assert columns == ["day", "dau"]
+    assert rows == [["2026-07-14", "42"], ["2026-07-15", "43"]]
+    assert _extract_query_id("queryId: abc123\n") == "abc123"
+
+
+def test_parse_mtbi_json_rejects_old_guessed_shape():
+    try:
+        _parse_mtbi_json('{"columns":["x"],"rows":[[1]]}')
+    except MtbiCliError as e:
+        assert "不是数组" in str(e)
+    else:
+        raise AssertionError("旧的猜测协议不应被当成成功结果")
+
+
+async def test_real_executor_protocol_and_timeout_flags(monkeypatch):
+    called = {}
+
+    class FakeProcess:
+        returncode = 0
+
+        async def communicate(self):
+            return b'[{"biwiki_probe":"1"}]', b"queryId: q123\n"
+
+    async def fake_subprocess_exec(*args, **kwargs):
+        called["args"] = args
+        called["kwargs"] = kwargs
+        return FakeProcess()
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", fake_subprocess_exec)
+    result = await mtbi_cli_executor("SELECT 1", "PRESTO", 30)
+    assert result == SqlExecutorResult(
+        columns=["biwiki_probe"], rows=[["1"]], query_id="q123"
+    )
+    assert "--format" in called["args"] and "json" in called["args"]
+    assert "--no-progress" in called["args"]
+    assert called["args"][-4:] == ("--timeout", "30s", "--remote-timeout", "30s")
+
+
+async def test_real_executor_preserves_query_id_on_error(monkeypatch):
+    class FakeProcess:
+        returncode = 1
+
+        async def communicate(self):
+            return b"", b"queryId: failed123\n\xe9\x94\x99\xe8\xaf\xaf\xef\xbc\x9aSYNTAX_ERROR\n"
+
+    async def fake_subprocess_exec(*args, **kwargs):
+        return FakeProcess()
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", fake_subprocess_exec)
+    try:
+        await mtbi_cli_executor("SELECT FROM", "PRESTO", 30)
+    except MtbiCliError as e:
+        assert e.query_id == "failed123" and "SYNTAX_ERROR" in str(e)
+        assert "queryId" not in str(e)
+    else:
+        raise AssertionError("mtbi-cli 非零退出必须抛错")
+
+
+async def test_execute_sql_keeps_executor_query_id(monkeypatch):
+    _enable_exec(monkeypatch)
+
+    async def ex(sql, engine, timeout_s):
+        return SqlExecutorResult(columns=["dt"], rows=[["d1"]], query_id="audit123")
+
+    res = await execute_sql(
+        sql="SELECT dt FROM ml_ods.login LIMIT 1", allowed_tables=ALLOWED, executor=ex,
+    )
+    assert res.ok is True and res.query_id == "audit123"
+    assert res.as_dict()["query_id"] == "audit123"

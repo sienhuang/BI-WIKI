@@ -9,7 +9,7 @@ import {
 } from "@ant-design/icons"
 import * as echarts from "echarts"
 import { api } from "../api/client"
-import type { EvalFolder, EvalItem, EvalRun, EvalResult } from "../api/types"
+import type { EvalCriteria, EvalFolder, EvalItem, EvalRun, EvalResult, EvalTarget } from "../api/types"
 import { useStore } from "../store"
 
 const STATUS_COLOR: Record<string, string> = {
@@ -55,9 +55,21 @@ function EvalSet({ projectId }: { projectId: string }) {
   const [editOpen, setEditOpen] = useState(false)
   const [editing, setEditing] = useState<EvalItem | null>(null)
   const [q, setQ] = useState("")
+  const [target, setTarget] = useState<EvalTarget>("chat")
+  const [agentExecute, setAgentExecute] = useState(false)
+  const [importOpen, setImportOpen] = useState(false)
+  const [importTarget, setImportTarget] = useState<EvalTarget>("chat")
+  const [importExecute, setImportExecute] = useState(false)
+  const [importing, setImporting] = useState(false)
   const [ref, setRef] = useState("")
   const [exp, setExp] = useState<string[]>([])   // 金标页 slug/通配符(召回率 hit@k)
   const [goal, setGoal] = useState("")           // 召回要求(自然语言,LLM 判定)
+  const [requiredSqlTerms, setRequiredSqlTerms] = useState<string[]>([])
+  const [forbiddenSqlTerms, setForbiddenSqlTerms] = useState<string[]>([])
+  const [expectedResult, setExpectedResult] = useState("")
+  const [answerMinScore, setAnswerMinScore] = useState(70)
+  const [expectedActions, setExpectedActions] = useState<string[]>([])
+  const [requireCorrection, setRequireCorrection] = useState(false)
   const [fid, setFid] = useState<string | undefined>(undefined)
   // 金标页选择器:按标题/slug 远程搜项目页面,避免凭空填 slug
   const [pageOpts, setPageOpts] = useState<{ value: string; label: string }[]>([])
@@ -114,22 +126,52 @@ function EvalSet({ projectId }: { projectId: string }) {
   }
 
   const openNew = () => {
-    setEditing(null); setQ(""); setRef(""); setExp([]); setGoal("")
+    setEditing(null); setQ(""); setTarget("chat"); setAgentExecute(false); setRef(""); setExp([]); setGoal("")
+    setRequiredSqlTerms([]); setForbiddenSqlTerms([]); setExpectedResult(""); setAnswerMinScore(70)
+    setExpectedActions([]); setRequireCorrection(false)
     setFid(sel !== "全部" ? sel : defaultFid)
     searchPages("")
     setEditOpen(true)
   }
   const openEdit = (it: EvalItem) => {
-    setEditing(it); setQ(it.question); setRef(it.reference_answer ?? ""); setExp(it.expected_slugs ?? [])
+    setEditing(it); setQ(it.question); setTarget(it.target); setAgentExecute(it.agent_execute)
+    setRef(it.reference_answer ?? ""); setExp(it.expected_slugs ?? [])
     setGoal(it.recall_goal ?? "")
+    setRequiredSqlTerms(it.criteria?.required_sql_terms ?? [])
+    setForbiddenSqlTerms(it.criteria?.forbidden_sql_terms ?? [])
+    setExpectedResult(it.criteria?.expected_result ? JSON.stringify(it.criteria.expected_result, null, 2) : "")
+    setAnswerMinScore(it.criteria?.answer_min_score ?? 70)
+    setExpectedActions(it.criteria?.expected_actions ?? [])
+    setRequireCorrection(it.criteria?.require_correction ?? false)
     setFid(it.folder_id ?? defaultFid)
     searchPages("")
     setEditOpen(true)
   }
   const save = async () => {
     if (!q.trim()) { message.warning("问题不能为空"); return }
-    const base: { question: string; reference_answer: string | null; expected_slugs: string[]; recall_goal: string | null; folder_id?: string } = {
-      question: q.trim(), reference_answer: ref.trim() || null, expected_slugs: exp, recall_goal: goal.trim() || "",
+    const criteria: EvalCriteria = {}
+    if (target !== "chat") {
+      criteria.required_sql_terms = requiredSqlTerms
+      criteria.forbidden_sql_terms = forbiddenSqlTerms
+      criteria.answer_min_score = answerMinScore
+      if (expectedResult.trim()) {
+        try {
+          const parsed = JSON.parse(expectedResult)
+          if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") throw new Error()
+          criteria.expected_result = parsed
+        } catch {
+          message.warning("期望结果必须是 JSON 对象，例如 {\"dau\":\"100\"}")
+          return
+        }
+      }
+      if (target === "agent_loop") {
+        criteria.expected_actions = expectedActions
+        criteria.require_correction = requireCorrection
+      }
+    }
+    const base: { question: string; target: EvalTarget; agent_execute: boolean; reference_answer: string | null; expected_slugs: string[]; recall_goal: string | null; criteria: EvalCriteria; folder_id?: string } = {
+      question: q.trim(), target, agent_execute: target !== "chat" && agentExecute,
+      reference_answer: ref.trim() || null, expected_slugs: exp, recall_goal: goal.trim() || "", criteria,
     }
     if (fid) base.folder_id = fid
     if (editing) await api.updateEvalItem(projectId, editing.id, base)
@@ -141,9 +183,18 @@ function EvalSet({ projectId }: { projectId: string }) {
   const del = async (it: EvalItem) => { await api.deleteEvalItem(projectId, it.id); loadFolders(); loadItems() }
   const toggle = async (it: EvalItem, enabled: boolean) => { await api.updateEvalItem(projectId, it.id, { enabled }); loadItems() }
   const importChat = async () => {
-    const added = await api.importEvalFromChat(projectId, 20, sel === "全部" ? defaultFid : sel)
-    message.success(`从历史对话导入 ${added.length} 道题`)
-    loadFolders(); loadItems()
+    setImporting(true)
+    try {
+      const added = await api.importEvalFromChat(
+        projectId, 20, sel === "全部" ? defaultFid : sel,
+        importTarget, importTarget !== "chat" && importExecute,
+      )
+      message.success(`从历史对话导入 ${added.length} 道${importTarget === "chat" ? "普通问答" : " Agent"}题`)
+      setImportOpen(false)
+      loadFolders(); loadItems()
+    } finally {
+      setImporting(false)
+    }
   }
 
   return (
@@ -185,7 +236,9 @@ function EvalSet({ projectId }: { projectId: string }) {
         <Space style={{ marginBottom: 12 }} wrap>
           <Button type="primary" icon={<PlusOutlined />} onClick={openNew}>加题</Button>
           <Tooltip title="把历史对话里的用户问题去重后导入当前文件夹(最近 20 条)">
-            <Button icon={<ImportOutlined />} onClick={importChat}>从对话导入</Button>
+            <Button icon={<ImportOutlined />} onClick={() => {
+              setImportTarget("chat"); setImportExecute(false); setImportOpen(true)
+            }}>从对话导入</Button>
           </Tooltip>
           <Button icon={<ReloadOutlined />} onClick={() => { loadFolders(); loadItems() }}>刷新</Button>
           <span className="muted">{sel === "全部" ? "全部" : folders.find((f) => f.id === sel)?.name} · 启用 {items.filter((i) => i.enabled).length}/{items.length} 题</span>
@@ -200,6 +253,12 @@ function EvalSet({ projectId }: { projectId: string }) {
             ...(sel === "全部"
               ? [{ title: "文件夹", dataIndex: "folder_name", width: 120, render: (v: string) => <Tag color="geekblue">{v}</Tag> }]
               : []),
+            {
+              title: "目标", dataIndex: "target", width: 110,
+              render: (v: EvalTarget) => v === "agent_chain"
+                ? <Tag color="purple">Agent Chain</Tag>
+                : v === "agent_loop" ? <Tag color="magenta">Agent Loop</Tag> : <Tag>普通问答</Tag>,
+            },
             { title: "问题", dataIndex: "question", ellipsis: true },
             {
               title: "参考答案", dataIndex: "reference_answer", width: 190, ellipsis: true,
@@ -245,23 +304,133 @@ function EvalSet({ projectId }: { projectId: string }) {
           options={folders.map((f) => ({ value: f.id, label: f.name }))}
           placeholder="选择文件夹"
         />
+        <div style={{ margin: "12px 0 8px" }}>评测目标</div>
+        <Select
+          style={{ width: "100%" }} value={target} onChange={setTarget}
+          options={[
+            { value: "chat", label: "普通问答" },
+            { value: "agent_chain", label: "Agent 固定链路（NL2SQL）" },
+            { value: "agent_loop", label: "Agent 循环（ReAct + 自纠错）" },
+          ]}
+        />
+        {target !== "chat" && (
+          <div style={{ marginTop: 10 }}>
+            <Space>
+              <Switch checked={agentExecute} onChange={setAgentExecute} />
+              <span>执行只读 SQL</span>
+            </Space>
+            <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+              默认关闭；开启后仍需部署级 Agent 执行总闸同时开启。
+            </div>
+          </div>
+        )}
         <div style={{ margin: "12px 0 8px" }}>问题</div>
         <Input.TextArea value={q} onChange={(e) => setQ(e.target.value)} autoSize={{ minRows: 2, maxRows: 5 }} placeholder="如:拍卖行上架物品表有哪些关键字段?" />
-        <div style={{ margin: "12px 0 8px" }}>参考答案 / 要点(可选)</div>
+        <div style={{ margin: "12px 0 8px" }}>{target === "chat" ? "参考答案 / 要点" : "最终回答参考 / 要点"}(可选)</div>
         <Input.TextArea value={ref} onChange={(e) => setRef(e.target.value)} autoSize={{ minRows: 2, maxRows: 6 }} placeholder="留空则裁判只看回答是否被检索内容支撑、有无臆造" />
-        <div style={{ margin: "12px 0 8px" }}>期望命中页 / 通配符(可选,用于召回率 hit@k)</div>
+        <div style={{ margin: "12px 0 8px" }}>
+          {target === "chat" ? "期望命中页" : "期望命中表"} / 通配符(可选)
+        </div>
         <Select
           mode="tags" style={{ width: "100%" }} value={exp} onChange={setExp}
           showSearch filterOption={false} onSearch={searchPages} options={pageOpts}
           tokenSeparators={[",", "，", " "]} notFoundContent={null}
           placeholder="搜页面选,或直接输通配符(如 db_xx.*、*dau*);任一检索页命中任一项即算召回"
         />
+        {target !== "chat" && (
+          <>
+            <div style={{ margin: "12px 0 8px" }}>SQL 必须包含的词(可选)</div>
+            <Select
+              mode="tags" style={{ width: "100%" }} value={requiredSqlTerms}
+              onChange={setRequiredSqlTerms} tokenSeparators={[",", "，"]}
+              placeholder="如 roleid、zoneid、group by；逐项做大小写无关检查"
+            />
+            <div style={{ margin: "12px 0 8px" }}>SQL 禁止包含的词(可选)</div>
+            <Select
+              mode="tags" style={{ width: "100%" }} value={forbiddenSqlTerms}
+              onChange={setForbiddenSqlTerms} tokenSeparators={[",", "，"]}
+              placeholder="如 select *、错误表名"
+            />
+            <div style={{ margin: "12px 0 8px" }}>期望执行结果(可选,JSON 对象)</div>
+            <Input.TextArea
+              value={expectedResult} onChange={(e) => setExpectedResult(e.target.value)}
+              autoSize={{ minRows: 2, maxRows: 6 }}
+              placeholder={'如 {"dau":"39696221","login_cnt":"175112326"}；按结果第一行列名精确比对'}
+            />
+            {ref.trim() && (
+              <div style={{ marginTop: 10 }}>
+                <Space>
+                  <span>最终回答最低分</span>
+                  <Input
+                    type="number" min={0} max={100} style={{ width: 90 }} value={answerMinScore}
+                    onChange={(e) => setAnswerMinScore(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
+                  />
+                </Space>
+              </div>
+            )}
+          </>
+        )}
+        {target === "agent_loop" && (
+          <>
+            <div style={{ margin: "12px 0 8px" }}>预期使用的循环动作(可选)</div>
+            <Select
+              mode="multiple" style={{ width: "100%" }} value={expectedActions}
+              onChange={setExpectedActions}
+              options={["search_tables", "get_table_semantics", "validate_sql", "run_sql", "finalize"].map((v) => ({ value: v, label: v }))}
+              placeholder="只在题目确实要求某个过程时选择，避免过度约束 Agent 路径"
+            />
+            <div style={{ marginTop: 10 }}>
+              <Space>
+                <Switch checked={requireCorrection} onChange={setRequireCorrection} />
+                <span>本题要求发生一次执行失败后自纠错成功</span>
+              </Space>
+            </div>
+          </>
+        )}
         <div style={{ margin: "12px 0 8px" }}>召回要求(可选,自然语言,由 LLM 判定是否满足)</div>
         <Input.TextArea
           value={goal} onChange={(e) => setGoal(e.target.value)}
           autoSize={{ minRows: 1, maxRows: 4 }}
           placeholder="如:应检索到与英雄基础属性相关的表。通配符没命中时才走它;两者留空=该题不计召回"
         />
+      </Modal>
+      <Modal
+        title="从历史对话导入评测题"
+        open={importOpen}
+        onOk={importChat}
+        onCancel={() => setImportOpen(false)}
+        confirmLoading={importing}
+        okText="导入最近 20 道"
+        cancelText="取消"
+      >
+        <Alert
+          type="info"
+          showIcon
+          message="历史用户问题会去重后批量导入当前文件夹，并统一使用下面选择的评测目标。"
+          style={{ marginBottom: 12 }}
+        />
+        <div style={{ marginBottom: 8 }}>评测目标</div>
+        <Select
+          style={{ width: "100%" }}
+          value={importTarget}
+          onChange={setImportTarget}
+          options={[
+            { value: "chat", label: "普通问答" },
+            { value: "agent_chain", label: "Agent 固定链路（NL2SQL）" },
+            { value: "agent_loop", label: "Agent 循环（ReAct + 自纠错）" },
+          ]}
+        />
+        {importTarget !== "chat" && (
+          <div style={{ marginTop: 12 }}>
+            <Space>
+              <Switch checked={importExecute} onChange={setImportExecute} />
+              <span>导入的题目允许执行只读 SQL</span>
+            </Space>
+            <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+              默认关闭；开启后仍受部署总闸与 Agent 执行护栏限制。
+            </div>
+          </div>
+        )}
       </Modal>
     </div>
   )
@@ -306,24 +475,21 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
     // eslint-disable-next-line
   }, [runs, active])
 
-  // 趋势图:总均分 + 每个文件夹一条线(随评估范围过滤)
+  // 趋势图按能力目标分线；不同 target 的评分含义不同，禁止混成一条“总均分”。
   useEffect(() => {
     if (!active || !chartRef.current) return
     const inst = chartInst.current ?? echarts.init(chartRef.current)
     chartInst.current = inst
-    const done = [...shownRuns].filter((r) => r.avg_score != null).reverse()
+    const done = [...shownRuns].filter((r) => Object.keys(r.capability_scores || {}).length > 0).reverse()
     const x = done.map((r) => new Date(r.created_at).toLocaleString().slice(5, -3))
-    const allFolders = Array.from(new Set(done.flatMap((r) => Object.keys(r.folder_scores || {})))).sort()
-    const series: any[] = [{
-      name: "总均分", type: "line", smooth: true, data: done.map((r) => r.avg_score),
-      lineStyle: { width: 3 }, z: 3,
-    }]
-    for (const name of allFolders) {
-      series.push({
-        name, type: "line", smooth: true, connectNulls: true,
-        data: done.map((r) => r.folder_scores?.[name]?.avg ?? null),
-      })
-    }
+    const targets = Array.from(new Set(done.flatMap((r) => Object.keys(r.capability_scores || {})))).sort()
+    const series: any[] = targets.map((targetName) => ({
+      name: `${targetName} 通过率`, type: "line", smooth: true, connectNulls: true,
+      data: done.map((r) => {
+        const value = r.capability_scores?.[targetName]?.pass_rate
+        return value == null ? null : value * 100
+      }),
+    }))
     inst.setOption({
       legend: { type: "scroll", top: 0 },
       grid: { left: 40, right: 16, top: 30, bottom: 28 },
@@ -353,8 +519,6 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
 
   const doneRuns = shownRuns.filter((r) => r.status === "done")
   const latest = doneRuns[0]
-  const prev = doneRuns[1]
-  const delta = latest?.avg_score != null && prev?.avg_score != null ? latest.avg_score - prev.avg_score : null
 
   return (
     <>
@@ -366,18 +530,15 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
         />
         <Button type="primary" icon={<PlayCircleOutlined />} loading={running} onClick={() => setRunOpen(true)}>运行评估</Button>
         <Button icon={<ReloadOutlined />} onClick={load}>刷新</Button>
-        {latest?.avg_score != null && (
-          <span>
-            最新均分 <Tag color={scoreColor(latest.avg_score)}>{latest.avg_score}</Tag>
-            {delta != null && (
-              <Tag color={delta > 0 ? "green" : delta < 0 ? "red" : "default"}>
-                {delta > 0 ? "↑" : delta < 0 ? "↓" : "→"} {Math.abs(delta).toFixed(1)}(较上次)
-              </Tag>
-            )}
+        {latest && Object.entries(latest.capability_scores || {}).map(([targetName, value]) => (
+          <span key={targetName}>
+            {targetName} <Tag color={value.pass_rate === 1 ? "green" : value.pass_rate >= 0.6 ? "orange" : "red"}>
+              {(value.pass_rate * 100).toFixed(0)}%
+            </Tag>
           </span>
-        )}
+        ))}
         {latest?.recall_rate != null && (
-          <span>召回率 <Tag color="blue">{(latest.recall_rate * 100).toFixed(0)}%</Tag></span>
+          <span>Chat 召回率 <Tag color="blue">{(latest.recall_rate * 100).toFixed(0)}%</Tag></span>
         )}
       </Space>
 
@@ -401,15 +562,6 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
           />
         )
       })()}
-
-      {latest && Object.keys(latest.folder_scores || {}).length > 0 && (
-        <div style={{ marginBottom: 10 }}>
-          <span className="muted" style={{ fontSize: 12, marginRight: 6 }}>最新各文件夹:</span>
-          {Object.entries(latest.folder_scores).map(([name, s]) => (
-            <Tag key={name} color={scoreColor(s.avg)}>{name} {s.avg}<span style={{ opacity: 0.6 }}>·{s.count}</span></Tag>
-          ))}
-        </div>
-      )}
 
       <div ref={chartRef} style={{ height: 220, marginBottom: 12 }} />
 
@@ -443,24 +595,24 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
           },
           { title: "题数", dataIndex: "item_count", width: 60 },
           {
-            title: "均分", dataIndex: "avg_score", width: 80,
-            render: (v: number | null) => v == null ? <span className="muted">—</span> : <Tag color={scoreColor(v)}>{v}</Tag>,
+            title: "能力通过率", dataIndex: "capability_scores", width: 260,
+            render: (values: EvalRun["capability_scores"]) => {
+              const entries = Object.entries(values || {})
+              if (!entries.length) return <span className="muted">—</span>
+              return entries.map(([targetName, value]) => (
+                <Tag key={targetName} color={value.pass_rate === 1 ? "green" : value.pass_rate >= 0.6 ? "orange" : "red"}>
+                  {targetName} {(value.pass_rate * 100).toFixed(0)}%
+                </Tag>
+              ))
+            },
           },
           {
-            title: "召回率", dataIndex: "recall_rate", width: 80,
+            title: "Chat 召回", dataIndex: "recall_rate", width: 90,
             render: (v: number | null) => v == null ? <span className="muted">—</span> : <Tag color="blue">{(v * 100).toFixed(0)}%</Tag>,
           },
           {
             title: "备注", dataIndex: "note", width: 200, ellipsis: true,
             render: (v: string) => v ? <Tooltip title={v}>{v}</Tooltip> : <span className="muted">—</span>,
-          },
-          {
-            title: "各文件夹", dataIndex: "folder_scores",
-            render: (cs: EvalRun["folder_scores"]) => {
-              const e = Object.entries(cs || {})
-              if (!e.length) return <span className="muted">—</span>
-              return e.map(([name, s]) => <Tag key={name} color={scoreColor(s.avg)} style={{ fontSize: 11 }}>{name} {s.avg}</Tag>)
-            },
           },
         ]}
       />
@@ -494,7 +646,7 @@ function EvalRuns({ projectId, active }: { projectId: string; active: boolean })
       </Modal>
 
       <Modal
-        title={detail ? `运行详情 · 均分 ${detail.run.avg_score ?? "—"} · ${new Date(detail.run.created_at).toLocaleString()}` : ""}
+        title={detail ? `运行详情 · ${new Date(detail.run.created_at).toLocaleString()}` : ""}
         open={!!detail} onCancel={() => setDetail(null)} footer={null} width={920}
       >
         {detail && <RunResults run={detail.run} results={detail.results} />}
@@ -512,26 +664,122 @@ function RunResults({ run, results }: { run: EvalRun; results: EvalResult[] }) {
 
   return (
     <div style={{ maxHeight: "65vh", overflow: "auto" }}>
+      {Object.entries(run.capability_scores || {}).length > 0 && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 10 }}
+          message="按评测目标的能力结果"
+          description={(
+            <Space wrap>
+              {Object.entries(run.capability_scores).map(([targetName, value]) => (
+                <Tag key={targetName} color={value.pass_rate === 1 ? "green" : value.pass_rate >= 0.6 ? "orange" : "red"}>
+                  {targetName} · 通过率 {(value.pass_rate * 100).toFixed(0)}% · {value.count} 题
+                </Tag>
+              ))}
+            </Space>
+          )}
+        />
+      )}
       {groups.map(([folder, rs]) => {
         const cs = run.folder_scores?.[folder]
+        const singleTarget = new Set(rs.map((r) => r.target)).size === 1
         return (
           <div key={folder} style={{ marginBottom: 12 }}>
             <div style={{ position: "sticky", top: 0, background: "#fff", padding: "6px 0", zIndex: 1 }}>
               <Tag color="geekblue">{folder}</Tag>
-              {cs && <Tag color={scoreColor(cs.avg)}>文件夹均分 {cs.avg} · {cs.count} 题</Tag>}
+              {cs && singleTarget && <Tag color={scoreColor(cs.avg)}>同类型均分 {cs.avg} · {cs.count} 题</Tag>}
               {cs?.recall != null && <Tag color="blue">召回 {(cs.recall * 100).toFixed(0)}% · {cs.recall_count} 题</Tag>}
             </div>
             {rs.map((r) => (
               <div key={r.id} style={{ borderBottom: "1px solid #eee", padding: "8px 0" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                   <b style={{ flex: 1 }}>{r.question}</b>
+                  {r.target === "agent_chain" && <Tag color="purple">Agent Chain</Tag>}
+                  {r.target === "agent_loop" && <Tag color="magenta">Agent Loop</Tag>}
                   {r.recall_hit != null && (
                     <Tag color={r.recall_hit ? "green" : "red"}>{r.recall_hit ? "召回✓" : "召回✗"}</Tag>
+                  )}
+                  {r.metrics?.passed != null && (
+                    <Tag color={r.metrics.passed ? "green" : "red"}>
+                      {r.metrics.passed ? "能力检查✓" : "能力检查✗"}
+                    </Tag>
                   )}
                   <Tag color={scoreColor(r.score)}>{r.score == null ? "失败" : r.score}</Tag>
                 </div>
                 {r.reason && <div className="muted" style={{ fontSize: 12, margin: "4px 0" }}>裁判:{r.reason}</div>}
                 {r.reference_answer && <div style={{ fontSize: 12 }}><span className="muted">参考:</span>{r.reference_answer}</div>}
+                {r.metrics?.checks && Object.keys(r.metrics.checks).length > 0 && (
+                  <div style={{ marginTop: 4 }}>
+                    {Object.entries(r.metrics.checks).map(([name, ok]) => (
+                      <Tag key={name} color={ok ? "green" : "red"} bordered={false}>
+                        {name} {ok ? "✓" : "✗"}
+                      </Tag>
+                    ))}
+                  </div>
+                )}
+                {r.target !== "chat" && (
+                  <details style={{ marginTop: 4 }}>
+                    <summary style={{ cursor: "pointer", fontSize: 12, color: "#722ed1" }}>查看 Agent 详情</summary>
+                    <div style={{ fontSize: 12, marginTop: 6 }}>
+                      {r.details?.rewritten_query && (
+                        <div><span className="muted">改写检索词:</span> {r.details.rewritten_query}</div>
+                      )}
+                      {!!r.details?.tables?.length && (
+                        <div style={{ marginTop: 4 }}>
+                          <span className="muted">候选表:</span>{" "}
+                          {r.details.tables.map((t) => (
+                            <Tag key={t.slug} color="blue" bordered={false}>{t.slug}</Tag>
+                          ))}
+                        </div>
+                      )}
+                      {!!r.details?.steps?.length && (
+                        <div style={{ marginTop: 6 }}>
+                          <div className="muted">循环步骤:</div>
+                          {r.details.steps.map((step) => (
+                            <div key={step.step} style={{ borderLeft: "2px solid #d3adf7", paddingLeft: 8, marginTop: 4 }}>
+                              <b>#{step.step} {step.action}</b>
+                              {step.thought && <span className="muted"> · {step.thought}</span>}
+                              {step.observation && <div>{step.observation}</div>}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {r.details?.sql && (
+                        <pre style={{ whiteSpace: "pre-wrap", background: "#f6f8fa", padding: 8, borderRadius: 4 }}>
+                          {r.details.sql}
+                        </pre>
+                      )}
+                      {r.details?.validation && (
+                        <div style={{ marginTop: 4 }}>
+                          <Tag color={r.details.validation.ok ? "green" : "red"}>
+                            SQL 校验{r.details.validation.ok ? "通过" : "失败"}
+                          </Tag>
+                          {!!r.details.validation.notes?.length && (
+                            <span className="muted">{r.details.validation.notes.join("；")}</span>
+                          )}
+                        </div>
+                      )}
+                      {r.details?.execution?.query_id && (
+                        <span className="muted"> Query ID: {r.details.execution.query_id}</span>
+                      )}
+                      {r.details?.execution?.error && (
+                        <Alert style={{ marginTop: 6 }} type="error" showIcon message={r.details.execution.error} />
+                      )}
+                      {r.details?.execution?.ok && (
+                        <div style={{ marginTop: 6 }}>
+                          执行成功，返回 {r.details.execution.row_count ?? 0} 行
+                          {r.details.execution.preview_truncated ? "（仅保存前 20 行预览）" : ""}
+                          {!!r.details.execution.rows?.length && (
+                            <pre style={{ whiteSpace: "pre-wrap", background: "#f6f8fa", padding: 8, borderRadius: 4 }}>
+                              {JSON.stringify(r.details.execution.rows, null, 2)}
+                            </pre>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                )}
                 <details style={{ marginTop: 4 }}>
                   <summary style={{ cursor: "pointer", fontSize: 12, color: "#178FFF" }}>查看回答</summary>
                   <div style={{ whiteSpace: "pre-wrap", fontSize: 13, marginTop: 4 }}>{r.answer || "(空)"}</div>

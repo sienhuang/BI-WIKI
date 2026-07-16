@@ -55,6 +55,7 @@ function ExecutionView({ exec }: { exec: ExecutionResult }) {
       extra={
         <Space size={4} className="muted" style={{ fontSize: 12 }}>
           <Tag>{exec.engine}</Tag>
+          {exec.query_id && <span title={exec.query_id}>Query {exec.query_id.slice(0, 8)}</span>}
           <span>{exec.elapsed_s}s</span>
           {exec.truncated && <Tag color="orange">已截断</Tag>}
         </Space>

@@ -15,7 +15,7 @@
 #   <out>            —— 全区间汇总: 表名 \t insert 次数 \t select 次数(按总次数降序)
 #   <out>.daily.tsv  —— 逐天明细:   日期 \t 表名 \t insert \t select
 #
-# 连接参数用环境变量覆盖(默认按你给的命令填好):
+# 连接参数通过环境变量提供；CH_PASSWORD 必填:
 #   CH_CONTAINER / CH_PASSWORD / CH_HOST / CH_PORT
 #   QLOG_TABLE     query_log 表名，默认 system.query_log(若你有集群合并表就改这里)
 
@@ -27,7 +27,7 @@ OUTFILE="${3:-table_stats.tsv}"
 DAILY="${OUTFILE}.daily.tsv"
 
 CONTAINER="${CH_CONTAINER:-ch-new-m1}"
-PASSWORD="${CH_PASSWORD:-OkJZo5NHuj4d}"
+PASSWORD="${CH_PASSWORD:?错误: 必须通过 CH_PASSWORD 提供 ClickHouse 密码}"
 HOST="${CH_HOST:-127.0.0.1}"
 PORT="${CH_PORT:-19000}"
 QLOG_TABLE="${QLOG_TABLE:-system.query_log}"

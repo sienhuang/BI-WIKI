@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import app.services.eval.runner as runner_mod
+from app.services.agent.orchestrator import SqlSuggestion
 from app.services.eval.models import EvalItem, EvalRun
-from app.services.eval.runner import run_evaluation
+from app.services.eval.runner import _agent_metrics, run_evaluation
 from app.services.eval.store import EvalStore
 from app.services.llm.types import LLMConfig
 
@@ -13,6 +14,52 @@ def fake_judge(reply: str):
     async def _call(config, messages):
         return reply
     return _call
+
+
+def test_agent_metrics_are_target_specific():
+    chain_item = EvalItem(
+        project_id="00000000-0000-0000-0000-000000000001",
+        question="Q", target="agent_chain", agent_execute=True,
+        expected_slugs=["bi_test.login"],
+        criteria={
+            "required_sql_terms": ["roleid", "zoneid"],
+            "expected_result": {"dau": "100"},
+        },
+    )
+    chain = SqlSuggestion(
+        question="Q", rewritten_query="", grounded=True,
+        tables=[{"slug": "bi_test.login"}],
+        sql="SELECT COUNT(DISTINCT roleid) AS dau FROM bi_test.login LIMIT 1000",
+        validation={"ok": True},
+        execution={"ok": True, "columns": ["dau"], "rows": [["99"]]},
+    )
+    chain_metrics = _agent_metrics(chain_item, chain, max_steps=6)
+    assert chain_metrics["checks"]["table_hit"] is True
+    assert chain_metrics["checks"]["required_sql"] is False
+    assert chain_metrics["checks"]["execution_ok"] is True
+    assert chain_metrics["checks"]["result_match"] is False
+
+    loop_item = chain_item.model_copy(update={
+        "target": "agent_loop",
+        "criteria": {
+            "expected_actions": ["run_sql", "finalize"],
+            "require_correction": True,
+        },
+    })
+    loop = SqlSuggestion(
+        question="Q", rewritten_query="", grounded=True,
+        tables=[{"slug": "bi_test.login"}], sql="SELECT 1 LIMIT 1",
+        validation={"ok": True}, execution={"ok": True}, mode="agent",
+        steps=[
+            {"step": 1, "action": "run_sql", "observation": "执行失败:语法错误"},
+            {"step": 2, "action": "run_sql", "observation": "跑通 1 行"},
+            {"step": 3, "action": "finalize", "observation": "(finalize)"},
+        ],
+    )
+    loop_metrics = _agent_metrics(loop_item, loop, max_steps=6)
+    assert loop_metrics["checks"]["expected_actions"] is True
+    assert loop_metrics["checks"]["self_correction"] is True
+    assert loop_metrics["checks"]["within_step_budget"] is True
 
 
 async def test_run_evaluation_recall_glob_and_nl(session_factory, project_id, monkeypatch):
@@ -130,3 +177,115 @@ async def test_run_evaluation_handles_answer_failure(session_factory, project_id
     assert saved.status == "done"
     results = await store.list_results(run.id)
     assert len(results) == 1 and results[0].score is None and "回答失败" in results[0].reason
+
+
+async def test_run_evaluation_agent_chain_persists_sql_details(
+    session_factory, project_id, monkeypatch
+):
+    store = EvalStore(session_factory)
+    item = await store.create_item(EvalItem(
+        project_id=project_id,
+        question="登录 DAU 是多少?",
+        target="agent_chain",
+        expected_slugs=["bi_test.gameserver_login_benchmark"],
+        criteria={
+            "required_sql_terms": ["count(*)"],
+            "forbidden_sql_terms": ["select *"],
+        },
+    ))
+
+    async def fake_suggest(**kwargs):
+        assert kwargs["question"] == item.question
+        assert kwargs["executor"] is None
+        return SqlSuggestion(
+            question=item.question,
+            rewritten_query="登录 DAU benchmark",
+            tables=[{
+                "slug": "bi_test.gameserver_login_benchmark",
+                "title": "登录 benchmark 表",
+                "score": 9.5,
+                "has_semantics": True,
+            }],
+            sql="SELECT COUNT(*) FROM bi_test.gameserver_login_benchmark LIMIT 1000",
+            explanation="统计登录记录。",
+            validation={"ok": True, "notes": []},
+            grounded=True,
+        )
+
+    monkeypatch.setattr(runner_mod, "suggest_sql", fake_suggest)
+    run = EvalRun(project_id=project_id, status="pending", item_count=1)
+    await store.create_run(run)
+    await run_evaluation(
+        store=store, repo=None, vectors=None, embedder=None,
+        llm_config=LLMConfig(), project_id=project_id, run_id=run.id,
+        items=[item], llm_complete=fake_judge('{"score": 88, "reason": "SQL 合理"}'),
+    )
+
+    result = (await store.list_results(run.id))[0]
+    assert result.target == "agent_chain"
+    assert result.recall_hit is True
+    assert result.score == 100
+    assert "SELECT COUNT(*)" in result.answer
+    assert result.details["rewritten_query"] == "登录 DAU benchmark"
+    assert result.details["validation"]["ok"] is True
+    assert result.metrics["passed"] is True
+    assert result.metrics["checks"]["table_hit"] is True
+    assert result.metrics["checks"]["required_sql"] is True
+    saved = await store.get_run(project_id, run.id)
+    assert saved.capability_scores["agent_chain"]["pass_rate"] == 1.0
+
+
+async def test_run_evaluation_agent_loop_persists_steps(
+    session_factory, project_id, monkeypatch
+):
+    store = EvalStore(session_factory)
+    item = await store.create_item(EvalItem(
+        project_id=project_id,
+        question="分析登录 DAU",
+        target="agent_loop",
+        expected_slugs=["bi_test.gameserver_login_benchmark"],
+        criteria={"expected_actions": ["search_tables", "finalize"]},
+    ))
+
+    async def fake_loop(**kwargs):
+        assert kwargs["max_steps"] > 0
+        assert kwargs["max_sql_runs"] > 0
+        assert kwargs["executor"] is None
+        return SqlSuggestion(
+            question=item.question,
+            rewritten_query="",
+            tables=[{
+                "slug": "bi_test.gameserver_login_benchmark",
+                "title": "登录 benchmark 表",
+                "score": 0,
+                "has_semantics": True,
+            }],
+            sql="SELECT COUNT(*) FROM bi_test.gameserver_login_benchmark LIMIT 1000",
+            explanation="循环完成。",
+            validation={"ok": True},
+            grounded=True,
+            mode="agent",
+            steps=[
+                {"step": 1, "action": "search_tables", "observation": "1 张候选表"},
+                {"step": 2, "action": "finalize", "observation": "(finalize)"},
+            ],
+        )
+
+    monkeypatch.setattr(runner_mod, "run_agent_loop", fake_loop)
+    run = EvalRun(project_id=project_id, status="pending", item_count=1)
+    await store.create_run(run)
+    await run_evaluation(
+        store=store, repo=None, vectors=None, embedder=None,
+        llm_config=LLMConfig(), project_id=project_id, run_id=run.id,
+        items=[item], llm_complete=fake_judge('{"score": 91, "reason": "循环合理"}'),
+    )
+
+    result = (await store.list_results(run.id))[0]
+    assert result.target == "agent_loop"
+    assert result.recall_hit is True
+    assert result.details["mode"] == "agent"
+    assert [step["action"] for step in result.details["steps"]] == [
+        "search_tables", "finalize",
+    ]
+    assert result.metrics["checks"]["finalized"] is True
+    assert result.metrics["checks"]["expected_actions"] is True

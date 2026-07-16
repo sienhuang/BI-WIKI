@@ -198,10 +198,13 @@ class EvalItemORM(Base):
     project_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
     folder_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
     question: Mapped[str] = mapped_column(Text, nullable=False)
+    target: Mapped[str] = mapped_column(String(32), default="chat", nullable=False)
+    agent_execute: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     reference_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     tags: Mapped[list] = mapped_column(JSON, default=list)
     expected_slugs: Mapped[list] = mapped_column(JSON, default=list)  # 金标页模式(glob);hit@k
     recall_goal: Mapped[str | None] = mapped_column(Text, nullable=True)  # 召回要求(自然语言),LLM 判定
+    criteria: Mapped[dict] = mapped_column(JSON, default=dict)
     enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -224,6 +227,7 @@ class EvalRunORM(Base):
     recall_rate: Mapped[float | None] = mapped_column(Float, nullable=True)  # 召回成功率(有金标的题里 hit@k 占比)
     # 各文件夹得分明细:{folder_name: {"avg": float, "count": int, "recall": float, "recall_count": int}}
     folder_scores: Mapped[dict] = mapped_column(JSON, default=dict)
+    capability_scores: Mapped[dict] = mapped_column(JSON, default=dict)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -238,6 +242,7 @@ class EvalResultORM(Base):
     run_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
     item_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     question: Mapped[str] = mapped_column(Text, nullable=False)
+    target: Mapped[str] = mapped_column(String(32), default="chat", nullable=False)
     folder: Mapped[str] = mapped_column(String, default="默认", nullable=False)  # 文件夹名快照
     reference_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     answer: Mapped[str] = mapped_column(Text, default="")
@@ -245,6 +250,8 @@ class EvalResultORM(Base):
     recall_hit: Mapped[bool | None] = mapped_column(Boolean, nullable=True)  # 召回是否命中金标;None=该题无金标
     reason: Mapped[str] = mapped_column(Text, default="")
     refs: Mapped[list] = mapped_column(JSON, default=list)       # 命中的引用页
+    details: Mapped[dict] = mapped_column(JSON, default=dict)    # agent_chain 结构化轨迹
+    metrics: Mapped[dict] = mapped_column(JSON, default=dict)    # target-specific 能力检查
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 

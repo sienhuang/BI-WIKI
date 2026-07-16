@@ -9,7 +9,7 @@ import json
 
 import pytest_asyncio
 
-from app.services.ingest.introspect import build_dsn, introspect_to_sources, run_introspect
+from app.services.ingest.introspect import build_dsn, introspect_to_sources
 from app.services.ingest.metadata import Column, NormalizedTableMeta, TableRef, to_table_json
 from app.services.ingest.pipeline import ingest_source
 from app.services.ingest.table_render import looks_like_table_json

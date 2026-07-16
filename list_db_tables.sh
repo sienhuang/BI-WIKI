@@ -14,7 +14,7 @@
 #
 # 输出格式：一行一条 `库名.表名`（WITH_ROWS=1 时再加一列制表符分隔的行数）。
 #
-# 连接参数可用环境变量覆盖（默认按你给的命令填好）:
+# 连接参数通过环境变量提供；CH_PASSWORD 必填:
 #   CH_CONTAINER / CH_PASSWORD / CH_HOST / CH_PORT
 
 set -euo pipefail
@@ -22,7 +22,7 @@ set -euo pipefail
 DBFILE="${1:-DB.txt}"
 OUTFILE="${2:-tables.txt}"
 CONTAINER="${CH_CONTAINER:-ch-new-m1}"
-PASSWORD="${CH_PASSWORD:-OkJZo5NHuj4d}"
+PASSWORD="${CH_PASSWORD:?错误: 必须通过 CH_PASSWORD 提供 ClickHouse 密码}"
 HOST="${CH_HOST:-127.0.0.1}"
 PORT="${CH_PORT:-19000}"
 WITH_ROWS="${WITH_ROWS:-0}"       # 1=顺带写入行数

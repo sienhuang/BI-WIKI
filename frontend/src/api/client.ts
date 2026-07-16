@@ -1,6 +1,7 @@
 import type {
   ChatEvent,
   Conversation,
+  EvalCriteria,
   EvalFolder,
   EvalItem,
   EvalRun,
@@ -293,14 +294,14 @@ export const api = {
     req<void>(`/projects/${pid}/eval/folders/${id}`, { method: "DELETE" }),
   listEvalItems: (pid: string, folderId?: string | null) =>
     req<EvalItem[]>(`/projects/${pid}/eval/items${folderId ? `?folder_id=${folderId}` : ""}`),
-  createEvalItem: (pid: string, body: { question: string; reference_answer?: string | null; expected_slugs?: string[]; recall_goal?: string | null; folder_id?: string | null; tags?: string[]; enabled?: boolean }) =>
+  createEvalItem: (pid: string, body: { question: string; target?: "chat" | "agent_chain" | "agent_loop"; agent_execute?: boolean; reference_answer?: string | null; expected_slugs?: string[]; recall_goal?: string | null; criteria?: EvalCriteria; folder_id?: string | null; tags?: string[]; enabled?: boolean }) =>
     req<EvalItem>(`/projects/${pid}/eval/items`, { method: "POST", body: JSON.stringify(body) }),
-  updateEvalItem: (pid: string, id: string, body: Partial<{ question: string; reference_answer: string | null; expected_slugs: string[]; recall_goal: string | null; folder_id: string; tags: string[]; enabled: boolean }>) =>
+  updateEvalItem: (pid: string, id: string, body: Partial<{ question: string; target: "chat" | "agent_chain" | "agent_loop"; agent_execute: boolean; reference_answer: string | null; expected_slugs: string[]; recall_goal: string | null; criteria: EvalCriteria; folder_id: string; tags: string[]; enabled: boolean }>) =>
     req<EvalItem>(`/projects/${pid}/eval/items/${id}`, { method: "PUT", body: JSON.stringify(body) }),
   deleteEvalItem: (pid: string, id: string) =>
     req<void>(`/projects/${pid}/eval/items/${id}`, { method: "DELETE" }),
-  importEvalFromChat: (pid: string, limit = 20, folderId?: string | null) =>
-    req<EvalItem[]>(`/projects/${pid}/eval/items/import-from-chat`, { method: "POST", body: JSON.stringify({ limit, folder_id: folderId ?? null }) }),
+  importEvalFromChat: (pid: string, limit = 20, folderId?: string | null, target: "chat" | "agent_chain" | "agent_loop" = "chat", agentExecute = false) =>
+    req<EvalItem[]>(`/projects/${pid}/eval/items/import-from-chat`, { method: "POST", body: JSON.stringify({ limit, folder_id: folderId ?? null, target, agent_execute: agentExecute }) }),
   triggerEvalRun: (pid: string, note = "", folderId?: string | null) =>
     req<EvalRun>(`/projects/${pid}/eval/runs`, { method: "POST", body: JSON.stringify({ note, folder_id: folderId ?? null }) }),
   listEvalRuns: (pid: string) => req<EvalRun[]>(`/projects/${pid}/eval/runs`),

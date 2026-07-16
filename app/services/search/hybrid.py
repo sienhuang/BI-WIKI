@@ -21,6 +21,7 @@ from app.domain.models import Page
 from app.domain.repository import WikiRepository
 from app.infra.vectors.base import VectorStore
 from app.services.embedding import EmbeddingProvider
+from app.services.search.tokenize import tokenize
 
 RRF_K = 60
 
@@ -123,6 +124,12 @@ async def hybrid_search(
     pool_ids = pool_ids[: max(limit * 5, 50)]
 
     do_exact = len(eq) >= 2
+    # identity 信号不应被页面 authority 权重淹没：显式写出的长 ASCII 资产标识
+    # (benchmark/gameserver 等)命中标题时，在最终融合后加分。排除纯数字和短业务词。
+    identifier_anchors = [
+        token for token in tokenize(eq)
+        if len(token) >= 4 and any("a" <= ch <= "z" for ch in token)
+    ]
     scored_pages: list[tuple[Page, float]] = []
     for pid in pool_ids:
         page = page_cache.get(pid)
@@ -132,6 +139,9 @@ async def hybrid_search(
             continue
         w = page.weight if page.weight is not None else 1.0
         final = rel[pid] * w  # 融合相关度 × 页重要度,量级 ≲ (kw_w+vec_w)×max_weight
+        title_slug = f"{page.title or ''} {page.slug}".lower()
+        if any(anchor in title_slug for anchor in identifier_anchors):
+            final += 5.0      # 显式身份锚点压过普通语义相关/高权页
         # 精准匹配压倒性奖励:整段命中标题/正文 → 远超上面的量级,确保精准匹配稳居最前
         if do_exact:
             t = (page.title or "").lower()

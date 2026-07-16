@@ -12,7 +12,7 @@ docs/bi-agent-design.md §5。
   ⑤ 行数截断到 row_limit,标记 truncated。
 
 executor 可注入(仿 llm_complete 的做法):单测传 fake 不碰真实数仓;默认 mtbi_cli_executor
-走 `mtbi-cli onesql` 子进程。**默认执行器的输出解析需按真实 mtbi-cli 输出核对**(见函数注释)。
+走 `mtbi-cli onesql` 子进程。真实协议为 stdout 输出 JSON 对象数组、stderr 输出 queryId/错误。
 """
 
 from __future__ import annotations
@@ -33,13 +33,32 @@ from app.services.agent.nl2sql import validate_sql
 
 logger = logging.getLogger("biwiki.agent")
 
-# 执行器:(sql, engine, timeout_s) -> (columns, rows)。失败/超时抛异常,由 execute_sql 兜住。
-SqlExecutor = Callable[[str, str, int], Awaitable[tuple[list[str], list[list]]]]
+@dataclass
+class SqlExecutorResult:
+    """执行器原始结果；query_id 用于审计、续接和排障。"""
+
+    columns: list[str] = field(default_factory=list)
+    rows: list[list] = field(default_factory=list)
+    query_id: str = ""
+
+
+class MtbiCliError(RuntimeError):
+    """mtbi-cli 非零退出；保留服务端 queryId 供上层审计。"""
+
+    def __init__(self, message: str, *, query_id: str = ""):
+        super().__init__(message)
+        self.query_id = query_id
+
+
+# fake executor 可继续返回旧二元组；真实 mtbi executor 返回带 query_id 的结构。
+SqlExecutorOutput = tuple[list[str], list[list]] | SqlExecutorResult
+SqlExecutor = Callable[[str, str, int], Awaitable[SqlExecutorOutput]]
 
 # executor 自身应按 timeout_s 自限;这是外层 backstop 的额外宽限,给 CLI 先自己超时的余地。
 _TIMEOUT_GRACE_S = 5
 
 _TRAILING_SEMI = re.compile(r";\s*$")
+_QUERY_ID_LINE = re.compile(r"(?m)^queryId:\s*([A-Za-z0-9_-]+)\s*$")
 
 
 @dataclass
@@ -50,6 +69,7 @@ class QueryResult:
     row_count: int = 0                                # 截断后行数
     truncated: bool = False                           # 是否因超行数被截断
     engine: str = ""
+    query_id: str = ""                                 # OneSQL queryId(审计/续接/取消)
     executed_sql: str = ""                            # 实际执行的 SQL(可能被注入 LIMIT)
     elapsed_s: float = 0.0
     error: str = ""                                   # 非空即失败(被拒绝/报错/超时)
@@ -58,7 +78,8 @@ class QueryResult:
         return {
             "ok": self.ok, "columns": self.columns, "rows": self.rows,
             "row_count": self.row_count, "truncated": self.truncated,
-            "engine": self.engine, "executed_sql": self.executed_sql,
+            "engine": self.engine, "query_id": self.query_id,
+            "executed_sql": self.executed_sql,
             "elapsed_s": round(self.elapsed_s, 3), "error": self.error,
         }
 
@@ -104,18 +125,29 @@ async def execute_sql(
     # ④ 执行 + 超时兜底
     t0 = time.monotonic()
     try:
-        columns, rows = await asyncio.wait_for(
+        raw_result = await asyncio.wait_for(
             executor(executed, engine, timeout_s), timeout=timeout_s + _TIMEOUT_GRACE_S
         )
     except asyncio.TimeoutError:
         logger.warning("agent.execute_sql: 超时 %ds", timeout_s)
         return QueryResult(engine=engine, executed_sql=executed,
                            elapsed_s=time.monotonic() - t0, error=f"执行超时(>{timeout_s}s)")
+    except MtbiCliError as e:
+        logger.warning("agent.execute_sql: OneSQL 执行失败 query_id=%s %s", e.query_id, e)
+        return QueryResult(
+            engine=engine, query_id=e.query_id, executed_sql=executed,
+            elapsed_s=time.monotonic() - t0, error=f"执行失败:{e}",
+        )
     except Exception as e:  # noqa: BLE001 — 执行后端各种报错统一兜住,不外泄堆栈
         logger.warning("agent.execute_sql: 执行失败 %s", e)
         return QueryResult(engine=engine, executed_sql=executed,
                            elapsed_s=time.monotonic() - t0, error=f"执行失败:{e}")
     elapsed = time.monotonic() - t0
+    if isinstance(raw_result, SqlExecutorResult):
+        columns, rows, query_id = raw_result.columns, raw_result.rows, raw_result.query_id
+    else:
+        columns, rows = raw_result
+        query_id = ""
 
     # ⑤ 行数截断
     truncated = len(rows) > row_limit
@@ -126,31 +158,76 @@ async def execute_sql(
                 len(capped), truncated, elapsed)
     return QueryResult(
         ok=True, columns=list(columns), rows=capped, row_count=len(capped),
-        truncated=truncated, engine=engine, executed_sql=executed, elapsed_s=elapsed,
+        truncated=truncated, engine=engine, query_id=query_id,
+        executed_sql=executed, elapsed_s=elapsed,
     )
 
 
-async def mtbi_cli_executor(sql: str, engine: str, timeout_s: int) -> tuple[list[str], list[list]]:
+def _extract_query_id(stderr: str) -> str:
+    match = _QUERY_ID_LINE.search(stderr)
+    return match.group(1) if match else ""
+
+
+def _without_query_id(stderr: str) -> str:
+    """错误正文中移除单独的 queryId 行，queryId 由结构化字段承载。"""
+    return _QUERY_ID_LINE.sub("", stderr).strip()
+
+
+def _parse_mtbi_json(text: str) -> tuple[list[str], list[list]]:
+    """解析 mtbi-cli `--format json` 的对象数组，按首次出现顺序合并列。"""
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise MtbiCliError(f"mtbi-cli 返回了非 JSON 结果:{e.msg}") from e
+    if not isinstance(payload, list):
+        raise MtbiCliError("mtbi-cli JSON 结果不是数组")
+    if not payload:
+        return [], []
+    if not all(isinstance(row, dict) for row in payload):
+        raise MtbiCliError("mtbi-cli JSON 行不是对象")
+
+    columns: list[str] = []
+    for row in payload:
+        for key in row:
+            name = str(key)
+            if name not in columns:
+                columns.append(name)
+    rows = [[row.get(column) for column in columns] for row in payload]
+    return columns, rows
+
+
+async def mtbi_cli_executor(sql: str, engine: str, timeout_s: int) -> SqlExecutorResult:
     """默认执行器:子进程调 `mtbi-cli onesql <sql> --engine <engine>`(仿 llm CliProvider)。
 
-    ⚠️ 输出解析是**按约定的 JSON 猜测**,上线前必须对真实 mtbi-cli 输出核对格式:
-      - 期望 stdout 是 {"columns":[...],"rows":[[...],...]} 的 JSON;
-      - 解析不了则退化为「整段文本当单列单行」,不 crash,但需要改这里的解析。
-    非零退出码抛 RuntimeError(由 execute_sql 兜住转成 error)。
+    已按 2026-07-14 实测协议实现:
+      - stdout:`[{"column":"value",...}, ...]`;
+      - stderr 成功时:`queryId: <id>`，失败时再跟 `错误：...`;
+      - 非零退出码抛 MtbiCliError，并结构化保留 queryId。
+    同时把 timeout_s 传给 CLI 的本地/远端超时；外层取消时回收子进程。
     """
+    cli_timeout = max(1, int(timeout_s))
     proc = await asyncio.create_subprocess_exec(
         "mtbi-cli", "onesql", sql, "--engine", engine,
+        "--format", "json", "--no-progress",
+        "--timeout", f"{cli_timeout}s", "--remote-timeout", f"{cli_timeout}s",
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
     )
-    out, err = await proc.communicate()
+    try:
+        out, err = await proc.communicate()
+    except asyncio.CancelledError:
+        if proc.returncode is None:
+            proc.kill()
+            await proc.communicate()
+        raise
+
+    stderr = err.decode("utf-8", errors="replace").strip()
+    query_id = _extract_query_id(stderr)
     if proc.returncode != 0:
-        raise RuntimeError(err.decode("utf-8", errors="replace").strip() or f"退出码 {proc.returncode}")
+        message = _without_query_id(stderr) or f"mtbi-cli 退出码 {proc.returncode}"
+        raise MtbiCliError(message, query_id=query_id)
     text = out.decode("utf-8", errors="replace").strip()
     try:
-        d = json.loads(text)
-        cols = [str(c) for c in (d.get("columns") or [])]
-        rows = [list(r) for r in (d.get("rows") or [])]
-        return cols, rows
-    except (json.JSONDecodeError, ValueError, AttributeError):
-        # 未知格式:不 crash,原文兜底(提醒去核对真实输出格式)
-        return ["result"], [[text]]
+        columns, rows = _parse_mtbi_json(text)
+    except MtbiCliError as e:
+        raise MtbiCliError(str(e), query_id=query_id) from e
+    return SqlExecutorResult(columns=columns, rows=rows, query_id=query_id)

@@ -8,10 +8,15 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from fnmatch import fnmatch
 from typing import Awaitable, Callable
 from uuid import UUID
 
+from app.config import get_settings
 from app.infra.vectors.base import VectorStore
+from app.services.agent.loop import run_agent_loop
+from app.services.agent.orchestrator import SqlSuggestion, suggest_sql
+from app.services.agent.sql_gateway import mtbi_cli_executor
 from app.services.chat import answer_once
 from app.services.embedding import EmbeddingProvider
 from app.services.eval.judge import judge_answer, judge_recall
@@ -26,6 +31,108 @@ logger = logging.getLogger("biwiki.eval")
 
 LlmComplete = Callable[[LLMConfig, list[ChatMessage]], Awaitable[str]]
 ProgressCb = Callable[[int, int], Awaitable[None]] | None
+
+
+def _agent_answer(suggestion: SqlSuggestion) -> str:
+    """把结构化 Agent 结果整理成可供现有裁判阅读的回答。"""
+    parts: list[str] = []
+    if suggestion.answer:
+        parts.append(suggestion.answer)
+    elif suggestion.explanation:
+        parts.append(suggestion.explanation)
+    if suggestion.sql:
+        parts.append(f"SQL:\n```sql\n{suggestion.sql}\n```")
+    if suggestion.validation:
+        parts.append(f"SQL 校验:{'通过' if suggestion.validation.get('ok') else '未通过'}")
+    execution = suggestion.execution or {}
+    if execution.get("error"):
+        parts.append(f"执行:{execution['error']}")
+    elif execution.get("ok") and not suggestion.answer:
+        parts.append(
+            f"执行成功，返回 {execution.get('row_count', 0)} 行；"
+            f"结果预览:{(execution.get('rows') or [])[:5]}"
+        )
+    return "\n\n".join(parts) or "Agent 未生成可用回答。"
+
+
+def _agent_details(suggestion: SqlSuggestion) -> dict:
+    """持久化可诊断信息；结果行仅留预览，避免 EvalResult JSON 无限膨胀。"""
+    details = suggestion.as_dict()
+    execution = dict(details.get("execution") or {})
+    rows = list(execution.get("rows") or [])
+    if len(rows) > 20:
+        execution["rows"] = rows[:20]
+        execution["preview_truncated"] = True
+    details["execution"] = execution
+    return details
+
+
+def _result_mapping(execution: dict) -> dict[str, str]:
+    columns = [str(c) for c in execution.get("columns") or []]
+    rows = execution.get("rows") or []
+    if not rows:
+        return {}
+    return {name: str(value) for name, value in zip(columns, rows[0], strict=False)}
+
+
+def _agent_metrics(item: EvalItem, suggestion: SqlSuggestion, *, max_steps: int) -> dict:
+    """Agent 不用统一 LLM 印象分；按选表、SQL、执行结果和循环能力确定性验收。"""
+    criteria = item.criteria or {}
+    sql_lower = (suggestion.sql or "").lower()
+    table_slugs = [str(t.get("slug", "")) for t in suggestion.tables]
+    checks: dict[str, bool] = {
+        "grounded": bool(suggestion.grounded),
+        "generated_sql": bool((suggestion.sql or "").strip()),
+        "validation_ok": bool(suggestion.validation.get("ok")),
+    }
+    if item.expected_slugs:
+        checks["table_hit"] = all(
+            any(fnmatch(slug, pattern) for slug in table_slugs)
+            for pattern in item.expected_slugs
+        )
+    required = [str(v).strip().lower() for v in criteria.get("required_sql_terms", []) if str(v).strip()]
+    forbidden = [str(v).strip().lower() for v in criteria.get("forbidden_sql_terms", []) if str(v).strip()]
+    if required:
+        checks["required_sql"] = all(term in sql_lower for term in required)
+    if forbidden:
+        checks["forbidden_sql"] = not any(term in sql_lower for term in forbidden)
+
+    execution = suggestion.execution or {}
+    expected_result = criteria.get("expected_result") or {}
+    if item.agent_execute or expected_result:
+        checks["execution_ok"] = bool(execution.get("ok"))
+    if expected_result:
+        actual = _result_mapping(execution)
+        checks["result_match"] = all(
+            actual.get(str(column)) == str(value)
+            for column, value in expected_result.items()
+        )
+
+    if item.target == "agent_loop":
+        steps = suggestion.steps or []
+        actions = [str(step.get("action", "")) for step in steps]
+        checks["finalized"] = "finalize" in actions and bool(suggestion.sql)
+        checks["within_step_budget"] = len(steps) <= max(1, max_steps)
+        expected_actions = [str(v) for v in criteria.get("expected_actions", []) if str(v)]
+        if expected_actions:
+            checks["expected_actions"] = all(action in actions for action in expected_actions)
+        if criteria.get("require_correction"):
+            had_failure = any(
+                step.get("action") == "run_sql"
+                and str(step.get("observation", "")).startswith("执行失败")
+                for step in steps
+            )
+            checks["self_correction"] = had_failure and bool(execution.get("ok"))
+
+    failed = [name for name, ok in checks.items() if not ok]
+    score = round(100 * sum(checks.values()) / len(checks), 2) if checks else 0.0
+    return {
+        "kind": item.target,
+        "checks": checks,
+        "passed": not failed,
+        "score": score,
+        "failed": failed,
+    }
 
 
 async def run_evaluation(
@@ -44,45 +151,127 @@ async def run_evaluation(
     """对 items 逐题回答+打分,逐条落库,最后聚合 avg 写回 run。返回 avg_score。"""
     await store.update_run(run_id, status="running")
     prompts = PromptRegistry(repo)   # 裁判 prompt 走 DB(category='eval'),可在线改
+    settings = get_settings()
     scores: list[float] = []
     recalls: list[bool] = []                  # 有金标的题:是否命中(hit@k)
     by_folder: dict[str, list[float]] = {}    # 文件夹名 → 分数列表
     recall_by_folder: dict[str, list[bool]] = {}
+    capability_by_target: dict[str, list[dict]] = {}
     total = len(items)
     for i, it in enumerate(items, 1):
-        # 1) 走线上同款问答链路拿回答(不落库消息)
+        details: dict = {}
+        metrics: dict = {}
+        # 1) 按题目目标走线上同款问答或 Agent 固定链路(不落库聊天消息)
         try:
-            answer, refs = await answer_once(
-                repo=repo, vectors=vectors, embedder=embedder, llm_config=llm_config,
-                project_id=project_id, query=it.question, llm_complete=llm_complete,
-            )
+            if it.target in {"agent_chain", "agent_loop"}:
+                common = {
+                    "repo": repo,
+                    "vectors": vectors,
+                    "embedder": embedder,
+                    "llm_complete": llm_complete,
+                    "llm_config": llm_config,
+                    "prompts": prompts,
+                    "project_id": project_id,
+                    "question": it.question,
+                    "max_tables": settings.agent_max_tables,
+                    "row_limit": settings.agent_sql_row_limit,
+                    "executor": mtbi_cli_executor if it.agent_execute else None,
+                }
+                if it.target == "agent_loop":
+                    suggestion = await run_agent_loop(
+                        **common,
+                        max_steps=settings.agent_max_steps,
+                        max_sql_runs=settings.agent_max_sql_runs,
+                    )
+                else:
+                    suggestion = await suggest_sql(**common)
+                answer = _agent_answer(suggestion)
+                details = _agent_details(suggestion)
+                metrics = _agent_metrics(it, suggestion, max_steps=settings.agent_max_steps)
+                refs = [
+                    {
+                        "slug": table.get("slug", ""),
+                        "title": table.get("title", ""),
+                        "type": "entity",
+                        "score": table.get("score", 0),
+                    }
+                    for table in suggestion.tables
+                ]
+            else:
+                answer, refs = await answer_once(
+                    repo=repo, vectors=vectors, embedder=embedder, llm_config=llm_config,
+                    project_id=project_id, query=it.question, llm_complete=llm_complete,
+                )
         except Exception as e:  # noqa: BLE001 - 单题失败不该中断整轮
             answer, refs = "", []
             score, reason = None, f"回答失败:{e}"
+            metrics = {
+                "kind": it.target,
+                "checks": {"completed": False},
+                "passed": False,
+                "score": 0.0,
+                "failed": ["completed"],
+            }
         else:
-            # 2) 裁判打分
-            score, reason = await judge_answer(
-                llm_complete, llm_config,
-                question=it.question, answer=answer,
-                reference=it.reference_answer, refs=refs,
-                prompts=prompts, project_id=project_id,
-            )
+            # 2) Chat 评回答质量；Agent 主分来自确定性能力检查，参考答案只追加回答质量检查。
+            if it.target == "chat":
+                score, reason = await judge_answer(
+                    llm_complete, llm_config,
+                    question=it.question, answer=answer,
+                    reference=it.reference_answer, refs=refs,
+                    prompts=prompts, project_id=project_id,
+                )
+            else:
+                reason = "；".join(metrics.get("failed", [])) or "Agent 能力检查通过"
+                if it.reference_answer:
+                    answer_score, answer_reason = await judge_answer(
+                        llm_complete, llm_config,
+                        question=it.question, answer=answer,
+                        reference=it.reference_answer, refs=refs,
+                        prompts=prompts, project_id=project_id,
+                    )
+                    min_score = float(it.criteria.get("answer_min_score", 70))
+                    answer_ok = answer_score is not None and answer_score >= min_score
+                    metrics["checks"]["answer_quality"] = answer_ok
+                    metrics["answer_score"] = answer_score
+                    metrics["answer_reason"] = answer_reason
+                    if not answer_ok:
+                        metrics["failed"].append("answer_quality")
+                        metrics["passed"] = False
+                    checks = metrics["checks"]
+                    metrics["score"] = round(100 * sum(checks.values()) / len(checks), 2)
+                    reason = "；".join(metrics["failed"]) or answer_reason or "Agent 能力检查通过"
+                score = float(metrics["score"])
         # 3) 召回判定:通配符(glob)命中 或 自然语言(LLM)满足。无标准 → None,不计。
         recall_hit = await judge_recall(
             llm_complete, llm_config,
             expected_slugs=it.expected_slugs, recall_goal=it.recall_goal, refs=refs,
             prompts=prompts, project_id=project_id,
         )
+        if it.target == "chat":
+            checks = {"answer_quality": score is not None and score >= settings.eval_feedback_weak_score}
+            if recall_hit is not None:
+                checks["recall_hit"] = recall_hit
+            metrics = {
+                "kind": "chat", "checks": checks, "passed": all(checks.values()),
+                "score": score, "failed": [name for name, ok in checks.items() if not ok],
+            }
+        elif recall_hit is not None:
+            metrics["recall_hit"] = recall_hit
         await store.add_result(EvalResult(
             run_id=run_id, item_id=it.id, question=it.question, folder=it.folder_name,
+            target=it.target,
             reference_answer=it.reference_answer, answer=answer,
-            score=score, recall_hit=recall_hit, reason=reason, refs=refs,
+            score=score, recall_hit=recall_hit, reason=reason, refs=refs, details=details,
+            metrics=metrics,
         ))
+        capability_by_target.setdefault(it.target, []).append(metrics)
         fname = it.folder_name or "默认"
-        if score is not None:
+        if score is not None and it.target == "chat":
             scores.append(score)
+            # avg/folder_scores 是既有 Chat 裁判信号；Agent 分数口径不同，不能混入。
             by_folder.setdefault(fname, []).append(score)
-        if recall_hit is not None:
+        if recall_hit is not None and it.target == "chat":
             recalls.append(recall_hit)
             recall_by_folder.setdefault(fname, []).append(recall_hit)
         if on_progress is not None:
@@ -97,9 +286,24 @@ async def run_evaluation(
         folder_scores.setdefault(name, {})
         folder_scores[name]["recall"] = round(sum(v) / len(v), 4)
         folder_scores[name]["recall_count"] = len(v)
+    capability_scores: dict[str, dict] = {}
+    for target, values in capability_by_target.items():
+        check_names = sorted({name for value in values for name in value.get("checks", {})})
+        capability_scores[target] = {
+            "count": len(values),
+            "pass_rate": round(sum(bool(v.get("passed")) for v in values) / len(values), 4),
+            "check_rates": {
+                name: round(
+                    sum(bool(v.get("checks", {}).get(name)) for v in values if name in v.get("checks", {}))
+                    / sum(1 for v in values if name in v.get("checks", {})),
+                    4,
+                )
+                for name in check_names
+            },
+        }
     await store.update_run(
         run_id, status="done", item_count=total, avg_score=avg, recall_rate=recall_rate,
-        folder_scores=folder_scores, finished=True,
+        folder_scores=folder_scores, capability_scores=capability_scores, finished=True,
     )
     return avg
 

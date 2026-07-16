@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import os
-from urllib.parse import urlparse
 
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -109,6 +108,31 @@ async def init_db(engine: AsyncEngine) -> None:
             )
             await conn.exec_driver_sql(
                 "ALTER TABLE eval_runs ADD COLUMN IF NOT EXISTS recall_rate DOUBLE PRECISION"
+            )
+            # 评估目标：普通问答或 BI Agent 固定链路；Agent 详情随结果持久化
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_items ADD COLUMN IF NOT EXISTS "
+                "target VARCHAR(32) NOT NULL DEFAULT 'chat'"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_items ADD COLUMN IF NOT EXISTS "
+                "agent_execute BOOLEAN NOT NULL DEFAULT FALSE"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS "
+                "target VARCHAR(32) NOT NULL DEFAULT 'chat'"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS details JSON DEFAULT '{}'"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_items ADD COLUMN IF NOT EXISTS criteria JSON DEFAULT '{}'"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS metrics JSON DEFAULT '{}'"
+            )
+            await conn.exec_driver_sql(
+                "ALTER TABLE eval_runs ADD COLUMN IF NOT EXISTS capability_scores JSON DEFAULT '{}'"
             )
             # 全部 prompt 共用 prompt_templates;加 category 区分域,回填存量行 = 'pipeline'
             await conn.exec_driver_sql(

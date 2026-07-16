@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 
 from app.api.deps import get_principal, get_repo, verify_project_access
 from app.api.schemas import ProjectCreate, ProjectUpdate

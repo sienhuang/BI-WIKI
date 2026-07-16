@@ -118,13 +118,13 @@ def _auto_weight(db: str | None, meta: dict, lineage_degree: int) -> float:
         w = 0.7
     else:
         w = 1.0  # prod
-    # rows = meta.get("partition_row_count") or 0
-    # if rows >= 100_000:
-    #     w *= 1.3
-    # elif rows >= 1_000:
-    #     w *= 1.1
-    # elif rows == 0:
-    #     w *= 0.9  # 空表略降
+    rows = meta.get("partition_row_count") or 0
+    if rows >= 100_000:
+        w *= 1.3
+    elif rows >= 1_000:
+        w *= 1.1
+    elif rows == 0:
+        w *= 0.9  # 空表略降
     if lineage_degree > 0:  # 有上下游引用 = 更核心
         w *= 1.0 + min(lineage_degree * 0.03, 0.4)
     return round(max(0.1, min(w, 2.0)), 3)

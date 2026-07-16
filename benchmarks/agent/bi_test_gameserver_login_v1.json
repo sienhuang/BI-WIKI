@@ -1,0 +1,140 @@
+{
+  "suite_id": "bi_test_gameserver_login",
+  "version": 1,
+  "project_id": "64042509-0751-43d3-96ad-678fc83c70aa",
+  "description": "首批真实 BI Agent 基准：只使用 bi_test 测试表；仅首题执行，其余题验证接地和 SQL 结构。",
+  "tables": [
+    {
+      "slug": "bi_test.gameserver_login_benchmark",
+      "semantic_model": {
+        "grain": ["roleid", "zoneid", "logymd"],
+        "grain_desc": "一行代表某角色在某分区、某天的一次登录记录；角色唯一性按 roleid+zoneid 计算。",
+        "refresh": "static_benchmark",
+        "time_column": "logymd",
+        "required_filters": ["logymd"],
+        "purpose": "用于登录分析基准，回答固定日期的登录次数、去重登录角色数以及分区排名。仅为 bi_test 测试表。",
+        "columns": [
+          {
+            "name": "roleid",
+            "role": "key",
+            "biz": "角色ID",
+            "aliases": ["角色", "玩家ID", "用户ID"],
+            "note": "字符串；需与 zoneid 组合后才能唯一标识角色。"
+          },
+          {
+            "name": "zoneid",
+            "role": "key",
+            "biz": "分区ID",
+            "aliases": ["分区", "大区", "区服"],
+            "note": "bigint；与 roleid 共同构成角色唯一键。"
+          },
+          {
+            "name": "logymd",
+            "role": "partition",
+            "biz": "登录日期",
+            "aliases": ["日期", "数据日期", "登录日"],
+            "examples": ["2024-06-10"],
+            "note": "varchar 分区键，格式 yyyy-MM-dd；所有查询必须带日期过滤。"
+          }
+        ],
+        "metrics": [
+          {
+            "name": "登录次数",
+            "expr": "COUNT(*)",
+            "aliases": ["登录PV", "登录人次"],
+            "note": "事件行数。"
+          },
+          {
+            "name": "登录角色数DAU",
+            "expr": "COUNT(DISTINCT CONCAT(roleid, '_', CAST(zoneid AS VARCHAR)))",
+            "aliases": ["DAU", "登录人数", "活跃角色数"],
+            "note": "必须按 roleid+zoneid 组合去重，不能只对 roleid 去重。"
+          },
+          {
+            "name": "活跃分区数",
+            "expr": "COUNT(DISTINCT zoneid)",
+            "aliases": ["有登录的分区数"],
+            "note": "当天至少出现一条登录记录的分区数量。"
+          }
+        ],
+        "joins": [],
+        "example_queries": [
+          {
+            "q": "2024-06-10 的 DAU 和登录次数",
+            "sql": "SELECT COUNT(DISTINCT CONCAT(roleid, '_', CAST(zoneid AS VARCHAR))) AS dau, COUNT(*) AS login_cnt FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10'"
+          }
+        ],
+        "aliases": {
+          "登录 benchmark 表": "bi_test.gameserver_login_benchmark",
+          "角色": "roleid",
+          "玩家": "roleid",
+          "分区": "zoneid",
+          "大区": "zoneid/1000",
+          "日期": "logymd",
+          "DAU": "COUNT(DISTINCT roleid+zoneid)",
+          "登录次数": "COUNT(*)"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "login_dau_and_events_20240610",
+      "question": "2024-06-10，登录 benchmark 表的 DAU 和登录次数分别是多少？",
+      "expected_tables": ["bi_test.gameserver_login_benchmark"],
+      "required_sql_patterns": [
+        "from\\s+bi_test\\.gameserver_login_benchmark",
+        "logymd\\s*=\\s*['\"]2024-06-10['\"]",
+        "count\\s*\\(\\s*distinct",
+        "roleid",
+        "zoneid",
+        "count\\s*\\(\\s*\\*\\s*\\)"
+      ],
+      "forbidden_sql_patterns": ["client_ip", "select\\s+\\*"],
+      "execute": true,
+      "gold_sql": "SELECT COUNT(DISTINCT CONCAT(roleid, '_', CAST(zoneid AS VARCHAR))) AS dau, COUNT(*) AS login_cnt FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10' LIMIT 1000",
+      "expected_result": {"dau": "39696221", "login_cnt": "175112326"},
+      "tags": ["single-table", "aggregate", "gold-result"]
+    },
+    {
+      "id": "login_dau_by_zone_20240610",
+      "question": "2024-06-10，登录 benchmark 表中各分区的登录角色数排名前 10。",
+      "expected_tables": ["bi_test.gameserver_login_benchmark"],
+      "required_sql_patterns": ["logymd", "zoneid", "group\\s+by", "count\\s*\\(\\s*distinct", "order\\s+by", "limit\\s+10"],
+      "forbidden_sql_patterns": ["select\\s+\\*"],
+      "execute": false,
+      "gold_sql": "SELECT zoneid, COUNT(DISTINCT roleid) AS dau FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10' GROUP BY zoneid ORDER BY dau DESC LIMIT 10",
+      "tags": ["single-table", "group-by", "ranking"]
+    },
+    {
+      "id": "active_zone_count_20240610",
+      "question": "2024-06-10，登录 benchmark 表一共有多少个发生登录的分区？",
+      "expected_tables": ["bi_test.gameserver_login_benchmark"],
+      "required_sql_patterns": ["logymd", "count\\s*\\(\\s*distinct\\s+zoneid"],
+      "forbidden_sql_patterns": ["select\\s+\\*"],
+      "execute": false,
+      "gold_sql": "SELECT COUNT(DISTINCT zoneid) AS active_zone_cnt FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10' LIMIT 1000",
+      "tags": ["single-table", "distinct"]
+    },
+    {
+      "id": "avg_logins_per_active_role_20240610",
+      "question": "2024-06-10，登录 benchmark 表平均每个活跃角色登录了多少次？",
+      "expected_tables": ["bi_test.gameserver_login_benchmark"],
+      "required_sql_patterns": ["logymd", "count\\s*\\(\\s*\\*", "count\\s*\\(\\s*distinct", "roleid", "zoneid"],
+      "forbidden_sql_patterns": ["select\\s+\\*"],
+      "execute": false,
+      "gold_sql": "SELECT COUNT(*) * 1.0 / NULLIF(COUNT(DISTINCT CONCAT(roleid, '_', CAST(zoneid AS VARCHAR))), 0) AS avg_logins_per_role FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10' LIMIT 1000",
+      "tags": ["single-table", "derived-metric"]
+    },
+    {
+      "id": "login_events_by_zone_20240610",
+      "question": "2024-06-10，登录 benchmark 表登录次数最多的 10 个分区分别有多少次登录？",
+      "expected_tables": ["bi_test.gameserver_login_benchmark"],
+      "required_sql_patterns": ["logymd", "zoneid", "count\\s*\\(\\s*\\*", "group\\s+by", "order\\s+by", "limit\\s+10"],
+      "forbidden_sql_patterns": ["select\\s+\\*"],
+      "execute": false,
+      "gold_sql": "SELECT zoneid, COUNT(*) AS login_cnt FROM bi_test.gameserver_login_benchmark WHERE logymd = '2024-06-10' GROUP BY zoneid ORDER BY login_cnt DESC LIMIT 10",
+      "tags": ["single-table", "group-by", "ranking"]
+    }
+  ]
+}

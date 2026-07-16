@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from typing import Literal
 from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field
+
+
+EvalTarget = Literal["chat", "agent_chain", "agent_loop"]
 
 
 def _utcnow() -> datetime:
@@ -30,9 +34,12 @@ class EvalItem(BaseModel):
     folder_id: UUID | None = None        # 所属文件夹;None = 默认(未归类)
     folder_name: str = "默认"            # 文件夹名(列表时回填,便于展示)
     question: str
+    target: EvalTarget = "chat"             # chat=普通问答；agent_chain=固定链路 NL2SQL
+    agent_execute: bool = False              # 仅 agent_chain；仍受部署级执行总闸保护
     reference_answer: str | None = None  # 参考答案/要点(可选);填了裁判会对照
     expected_slugs: list[str] = Field(default_factory=list)  # 金标页模式(支持 glob 通配符 */?);任一检索页命中即算召回成功
     recall_goal: str | None = None       # 召回要求(自然语言);填了则由 LLM 判定检索页是否满足
+    criteria: dict = Field(default_factory=dict)  # Agent:SQL/结果/动作等确定性验收标准
     tags: list[str] = Field(default_factory=list)
     enabled: bool = True
     created_at: datetime = Field(default_factory=_utcnow)
@@ -46,6 +53,7 @@ class EvalResult(BaseModel):
     run_id: UUID
     item_id: UUID | None = None
     question: str
+    target: EvalTarget = "chat"
     folder: str = "默认"
     reference_answer: str | None = None
     answer: str = ""
@@ -53,6 +61,8 @@ class EvalResult(BaseModel):
     recall_hit: bool | None = None  # 召回是否命中金标(hit@k);None=该题无金标
     reason: str = ""
     refs: list[dict] = Field(default_factory=list)
+    details: dict = Field(default_factory=dict)  # agent_chain 的接地表/SQL/校验/执行详情
+    metrics: dict = Field(default_factory=dict)  # 按 target 计算的能力检查与 pass/fail
     created_at: datetime = Field(default_factory=_utcnow)
 
 
@@ -72,6 +82,7 @@ class EvalRun(BaseModel):
     recall_rate: float | None = None  # 召回成功率:有金标的题里 hit@k 占比(无金标题则为 None)
     # 各文件夹的得分明细:{folder_name: {"avg": float, "count": int, "recall": float, "recall_count": int}}
     folder_scores: dict[str, dict] = Field(default_factory=dict)
+    capability_scores: dict[str, dict] = Field(default_factory=dict)  # target→pass/check rates
     error: str | None = None
     created_at: datetime = Field(default_factory=_utcnow)
     finished_at: datetime | None = None

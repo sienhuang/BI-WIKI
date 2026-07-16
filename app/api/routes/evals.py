@@ -17,13 +17,13 @@ from __future__ import annotations
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.api.deps import get_eval_runner, get_eval_store, get_repo, verify_project_access
 from app.config import get_settings
 from app.domain.repository import WikiRepository
 from app.services.eval.feedback import propose_reviews
-from app.services.eval.models import EvalFolder, EvalItem, EvalResult, EvalRun
+from app.services.eval.models import EvalFolder, EvalItem, EvalResult, EvalRun, EvalTarget
 from app.services.eval.runner import EvalRunner
 from app.services.eval.store import EvalStore
 
@@ -44,11 +44,23 @@ class FolderUpdate(BaseModel):
 
 
 # ── 评测集 ──
+class EvalCriteriaPayload(BaseModel):
+    required_sql_terms: list[str] = Field(default_factory=list)
+    forbidden_sql_terms: list[str] = Field(default_factory=list)
+    expected_result: dict[str, str | int | float | bool | None] | None = None
+    answer_min_score: float = Field(default=70, ge=0, le=100)
+    expected_actions: list[str] = Field(default_factory=list)
+    require_correction: bool = False
+
+
 class ItemCreate(BaseModel):
     question: str
+    target: EvalTarget = "chat"
+    agent_execute: bool = False
     reference_answer: str | None = None
     expected_slugs: list[str] = []  # 金标页模式(glob 通配符);召回率 hit@k
     recall_goal: str | None = None  # 召回要求(自然语言),LLM 判定
+    criteria: EvalCriteriaPayload = Field(default_factory=EvalCriteriaPayload)
     folder_id: UUID | None = None  # 不填 → 落进「默认」文件夹
     tags: list[str] = []
     enabled: bool = True
@@ -56,9 +68,12 @@ class ItemCreate(BaseModel):
 
 class ItemUpdate(BaseModel):
     question: str | None = None
+    target: EvalTarget | None = None
+    agent_execute: bool | None = None
     reference_answer: str | None = None
     expected_slugs: list[str] | None = None
     recall_goal: str | None = None
+    criteria: EvalCriteriaPayload | None = None
     folder_id: UUID | None = None
     tags: list[str] | None = None
     enabled: bool | None = None
@@ -67,6 +82,8 @@ class ItemUpdate(BaseModel):
 class ImportFromChat(BaseModel):
     limit: int = 20  # 最多导入多少条(取最近的去重用户问题)
     folder_id: UUID | None = None  # 导入到哪个文件夹;不填 → 默认
+    target: EvalTarget = "chat"
+    agent_execute: bool = False
 
 
 class RunCreate(BaseModel):
@@ -137,8 +154,10 @@ async def create_item(
         raise HTTPException(status_code=400, detail="question 不能为空")
     item = EvalItem(
         project_id=project_id, question=payload.question.strip(),
+        target=payload.target, agent_execute=payload.agent_execute,
         reference_answer=payload.reference_answer or None,
         expected_slugs=payload.expected_slugs, recall_goal=payload.recall_goal or None,
+        criteria=payload.criteria.model_dump(exclude_none=True),
         folder_id=payload.folder_id, tags=payload.tags, enabled=payload.enabled,
     )
     return await store.create_item(item)
@@ -152,8 +171,10 @@ async def update_item(
     item = await store.update_item(
         project_id, item_id,
         question=payload.question, reference_answer=payload.reference_answer,
+        target=payload.target, agent_execute=payload.agent_execute,
         folder_id=payload.folder_id, tags=payload.tags, enabled=payload.enabled,
         expected_slugs=payload.expected_slugs, recall_goal=payload.recall_goal,
+        criteria=(payload.criteria.model_dump(exclude_none=True) if payload.criteria else None),
     )
     if item is None:
         raise HTTPException(status_code=404, detail="eval item not found")
@@ -194,7 +215,14 @@ async def import_from_chat(
     questions = questions[-payload.limit:] if payload.limit > 0 else questions
     created: list[EvalItem] = []
     for q in questions:
-        item = EvalItem(project_id=project_id, question=q, folder_id=payload.folder_id, tags=["from-chat"])
+        item = EvalItem(
+            project_id=project_id,
+            question=q,
+            folder_id=payload.folder_id,
+            target=payload.target,
+            agent_execute=payload.target != "chat" and payload.agent_execute,
+            tags=["from-chat"],
+        )
         created.append(await store.create_item(item))
     return created
 

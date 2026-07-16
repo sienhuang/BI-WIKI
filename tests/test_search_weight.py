@@ -57,6 +57,44 @@ async def test_keyword_search_weight(repo, project_id):
     assert all(sp.page.slug != "ml_ods_dev.t" for sp in res2)  # 低权被 SQL 挡掉
 
 
+async def test_explicit_identifier_beats_high_authority_noise(repo, project_id):
+    """显式点名 benchmark 时，低权测试表仍应压过含大量普通查询词的生产页。"""
+    await repo.upsert_page(Page(
+        project_id=project_id, slug="bi_test.login_benchmark", type="entity",
+        title="bi_test.login_benchmark", body="登录基准表", frontmatter={"weight": 0.3},
+    ))
+    await repo.upsert_page(Page(
+        project_id=project_id, slug="prod.login", type="entity", title="生产登录汇总",
+        body="登录 DAU 日期 次数 分区 活跃 用户", frontmatter={"weight": 1.4},
+    ))
+
+    result = await repo.keyword_search(
+        project_id, "benchmark 登录 DAU 日期 次数 分区", 10,
+        exact_query="benchmark 登录 DAU 日期 次数 分区",
+    )
+    assert result[0].page.slug == "bi_test.login_benchmark"
+
+
+async def test_hybrid_keeps_identifier_priority_after_authority_weight(
+    repo, project_id, vectors, embedder,
+):
+    await repo.upsert_page(Page(
+        project_id=project_id, slug="bi_test.login_benchmark", type="entity",
+        title="bi_test.login_benchmark", body="登录基准表", frontmatter={"weight": 0.3},
+    ))
+    await repo.upsert_page(Page(
+        project_id=project_id, slug="prod.login", type="entity", title="生产登录汇总",
+        body="登录 DAU 日期 次数 分区 活跃 用户", frontmatter={"weight": 1.4},
+    ))
+
+    result = await hybrid_search(
+        repo=repo, vectors=vectors, embedder=embedder, project_id=project_id,
+        query="benchmark 登录 DAU 日期 次数 分区", limit=10,
+        exact_query="benchmark 登录 DAU 日期 次数 分区",
+    )
+    assert result[0].slug == "bi_test.login_benchmark"
+
+
 # ── 向量路:weight 折进余弦 + min_weight 过滤 ──
 async def test_memory_vector_weight():
     vs = MemoryVectorStore()

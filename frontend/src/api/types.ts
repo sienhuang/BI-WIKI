@@ -192,15 +192,29 @@ export interface EvalFolder {
   item_count: number
 }
 
+export type EvalTarget = "chat" | "agent_chain" | "agent_loop"
+
+export interface EvalCriteria {
+  required_sql_terms?: string[]
+  forbidden_sql_terms?: string[]
+  expected_result?: Record<string, string | number | boolean | null>
+  answer_min_score?: number
+  expected_actions?: string[]
+  require_correction?: boolean
+}
+
 export interface EvalItem {
   id: string
   project_id: string
   folder_id: string | null
   folder_name: string
   question: string
+  target: EvalTarget
+  agent_execute: boolean
   reference_answer: string | null
   expected_slugs: string[]
   recall_goal: string | null
+  criteria: EvalCriteria
   tags: string[]
   enabled: boolean
   created_at: string
@@ -227,6 +241,11 @@ export interface EvalRun {
   avg_score: number | null
   recall_rate: number | null
   folder_scores: Record<string, FolderScore>
+  capability_scores: Record<string, {
+    count: number
+    pass_rate: number
+    check_rates: Record<string, number>
+  }>
   error: string | null
   created_at: string
   finished_at: string | null
@@ -237,6 +256,7 @@ export interface EvalResult {
   run_id: string
   item_id: string | null
   question: string
+  target: EvalTarget
   folder: string
   reference_answer: string | null
   answer: string
@@ -244,6 +264,25 @@ export interface EvalResult {
   recall_hit: boolean | null
   reason: string
   refs: { slug: string; title: string; type: string; score: number }[]
+  details: {
+    rewritten_query?: string
+    tables?: { slug: string; title: string; score: number; has_semantics: boolean }[]
+    sql?: string
+    explanation?: string
+    steps?: { step: number; thought?: string; action: string; action_input?: Record<string, unknown>; observation?: string; raw?: string }[]
+    validation?: { ok?: boolean; notes?: string[] }
+    execution?: Partial<ExecutionResult> & { preview_truncated?: boolean }
+  }
+  metrics: {
+    kind?: EvalTarget
+    checks?: Record<string, boolean>
+    passed?: boolean
+    score?: number | null
+    failed?: string[]
+    answer_score?: number | null
+    answer_reason?: string
+    recall_hit?: boolean
+  }
   created_at: string
 }
 
@@ -379,6 +418,7 @@ export interface ExecutionResult {
   row_count: number
   truncated: boolean
   engine: string
+  query_id: string                     // OneSQL queryId，用于审计/续接/取消
   executed_sql: string
   elapsed_s: number
   error: string                        // 非空即失败(未开启/被拒/报错/超时)

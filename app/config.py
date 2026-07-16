@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     # 真实部署请用 .env 覆盖,不要把生产密码提交进仓库。
     # 业务层只通过 WikiRepository 抽象访问数据,换库不影响上层代码。
     database_url: str = "postgresql+asyncpg://metadata_user:postgres123@localhost:5432/biwiki"
+    # pytest 专用 PostgreSQL 库；必须以 _test 结尾。留空时测试兼容性回退为 database_url + _test。
+    test_database_url: str = ""
 
     # ── 表级血缘库(MetaWIKI 落的字段级血缘所在 PG)──
     # 表页渲染时据此补上下游血缘。留空=关闭(渲染为占位,不阻断 ingest)。
@@ -184,10 +186,10 @@ class Settings(BaseSettings):
     agent_sql_engine: str = "PRESTO"      # OneSQL 引擎:交互式默认 Presto(大数据量再切 SPARK)
 
     # ── 可观测:OpenTelemetry 分布式追踪(默认关;开了才埋点/导出)──
-    otel_enabled: bool = True                # 总开关。关 → 全程 no-op,对现状零影响
+    otel_enabled: bool = False               # 总开关。关 → 全程 no-op,对现状零影响
     otel_service_name: str = "bi-wiki"        # trace 里的 service.name
     otel_exporter_endpoint: str = ""          # OTLP 端点,如 http://localhost:4317;空=控制台导出(dev)
-    otel_capture_content: bool = True        # ⚠️ 是否把 prompt/响应预览写进 span;默认关(合规)
+    otel_capture_content: bool = False       # ⚠️ 是否把 prompt/响应预览写进 span;默认关(合规)
 
     # ── 自动 ingest(上传即自动触发,移植自 llm_wiki source-watch 的过滤判定)──
     auto_ingest_default: bool = False   # 项目未显式设置 auto_ingest 时的默认值

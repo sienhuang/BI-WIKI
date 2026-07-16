@@ -87,6 +87,4 @@ async def rewrite_query(
     except Exception:  # noqa: BLE001 - 改写失败不阻断检索
         return query, used
     rewritten = (out or "").strip().splitlines()[0].strip() if out else ""
-    print("#########")
-    print(rewritten)
     return (rewritten or query), used

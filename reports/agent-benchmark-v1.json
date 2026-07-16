@@ -1,0 +1,144 @@
+{
+  "suite_id": "bi_test_gameserver_login",
+  "version": 1,
+  "case_count": 5,
+  "passed_count": 0,
+  "pass_rate": 0.0,
+  "check_rates": {
+    "execution_ok": 1.0,
+    "forbidden_sql": 1.0,
+    "grounded": 1.0,
+    "required_sql": 0.6,
+    "result_match": 0.0,
+    "table_hit": 0.0,
+    "validation_ok": 1.0
+  },
+  "results": [
+    {
+      "case_id": "login_dau_and_events_20240610",
+      "passed": false,
+      "checks": {
+        "grounded": true,
+        "validation_ok": true,
+        "table_hit": false,
+        "required_sql": false,
+        "forbidden_sql": true,
+        "execution_ok": true,
+        "result_match": false
+      },
+      "grounded_tables": [
+        "ml_ods.gameserver_first_login",
+        "ml_ods.gameserver_login",
+        "sgame_ods.gameserver_login",
+        "tgame_ods.gameserver_login",
+        "xgame_ods.gameserver_login"
+      ],
+      "sql": "SELECT COUNT(DISTINCT roleid) AS dau, COUNT(*) AS login_cnt FROM ml_ods.gameserver_login WHERE logymd = '20240610' LIMIT 1000",
+      "error": "table_hit；required_sql；result_match",
+      "execution": {
+        "ok": true,
+        "columns": [
+          "dau",
+          "login_cnt"
+        ],
+        "rows": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "engine": "PRESTO",
+        "query_id": "ca05ed4e087146b3a4e0f6a3cf80baec",
+        "executed_sql": "SELECT COUNT(DISTINCT roleid) AS dau, COUNT(*) AS login_cnt FROM ml_ods.gameserver_login WHERE logymd = '20240610' LIMIT 1000",
+        "elapsed_s": 2.43,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "login_dau_by_zone_20240610",
+      "passed": false,
+      "checks": {
+        "grounded": true,
+        "validation_ok": true,
+        "table_hit": false,
+        "required_sql": true,
+        "forbidden_sql": true
+      },
+      "grounded_tables": [
+        "ml_ods.gameserver_act_herobattle_pass_loginreward",
+        "ml_ods.gameserver_create_role",
+        "ml_ods.gameserver_first_login",
+        "ml_ods.gameserver_login",
+        "ml_ods.gameserver_loginv2"
+      ],
+      "sql": "SELECT zoneid, COUNT(DISTINCT roleid) AS login_role_cnt FROM ml_ods.gameserver_login WHERE logymd = '20240610' GROUP BY zoneid ORDER BY login_role_cnt DESC LIMIT 10",
+      "error": "table_hit",
+      "execution": {}
+    },
+    {
+      "case_id": "active_zone_count_20240610",
+      "passed": false,
+      "checks": {
+        "grounded": true,
+        "validation_ok": true,
+        "table_hit": false,
+        "required_sql": true,
+        "forbidden_sql": true
+      },
+      "grounded_tables": [
+        "ml_ods.gameserver_act_herobattle_pass_loginreward",
+        "ml_ods.gameserver_first_login",
+        "ml_ods.gameserver_gameserver_login_plugin_check",
+        "ml_ods.gameserver_login",
+        "ml_ods.gameserver_loginv2"
+      ],
+      "sql": "SELECT count(DISTINCT zoneid) AS login_partition_cnt FROM ml_ods.gameserver_login WHERE logymd = '20240610'",
+      "error": "table_hit",
+      "execution": {}
+    },
+    {
+      "case_id": "avg_logins_per_active_role_20240610",
+      "passed": false,
+      "checks": {
+        "grounded": true,
+        "validation_ok": true,
+        "table_hit": false,
+        "required_sql": false,
+        "forbidden_sql": true
+      },
+      "grounded_tables": [
+        "ml_ods.gameserver_act_herobattle_pass_loginreward",
+        "ml_ods.gameserver_act_newerlogin_task_complete",
+        "ml_ods.gameserver_first_login",
+        "ml_ods.gameserver_login",
+        "xgame_ods.gameserver_login"
+      ],
+      "sql": "SELECT CAST(COUNT(*) AS DOUBLE) / COUNT(DISTINCT roleid) AS avg_login_per_role FROM ml_ods.gameserver_login WHERE logymd = '20240610' LIMIT 1000",
+      "error": "table_hit；required_sql",
+      "execution": {}
+    },
+    {
+      "case_id": "login_events_by_zone_20240610",
+      "passed": false,
+      "checks": {
+        "grounded": true,
+        "validation_ok": true,
+        "table_hit": false,
+        "required_sql": true,
+        "forbidden_sql": true
+      },
+      "grounded_tables": [
+        "ml_ods.gameserver_first_login",
+        "ml_ods.gameserver_login",
+        "ml_ods.gameserver_login_friend_info",
+        "ml_ods.gameserver_loginv2",
+        "ml_ods_aliyun.gameserver_login"
+      ],
+      "sql": "SELECT zoneid, COUNT(*) AS login_count FROM ml_ods.gameserver_login WHERE logymd = '20240610' GROUP BY zoneid ORDER BY login_count DESC LIMIT 10",
+      "error": "table_hit",
+      "execution": {}
+    }
+  ]
+}

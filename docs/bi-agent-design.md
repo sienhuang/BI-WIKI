@@ -1,6 +1,6 @@
 # BI 分析 Agent — 设计文档
 
-> 状态:M0(SQL 建议)+ M1(只读执行,前端「自动执行」开关 + 后端总闸 + 静态校验多重闸)+ M2(ReAct 循环:run_sql 工具 + 报错自纠错重试 + max_sql_runs 护栏)已落地。M3 引导分析待做;`mtbi_cli_executor` 输出解析待对真实数仓核对。在 BI-WIKI 现有的 RAG 服务 + 语义层 + 自进化之上,**加一层编排,变成能自主查数、写 SQL、执行、解释的数据分析 agent**。
+> 状态:M0(SQL 建议)+ M1(只读执行,前端「自动执行」开关 + 后端总闸 + 静态校验多重闸)+ M2(ReAct 循环:run_sql 工具 + 报错自纠错重试 + max_sql_runs 护栏)已落地。`mtbi_cli_executor` 已按真实 OneSQL 成功/失败协议完成核对与改造；M3 引导分析待做。在 BI-WIKI 现有的 RAG 服务 + 语义层 + 自进化之上,**加一层编排,变成能自主查数、写 SQL、执行、解释的数据分析 agent**。
 > 核心判断:**agent 需要的手脚(知识、语义层、词表、执行后端、记忆、可观测)大部分已具备,真正要新建的只有两块——编排循环 + 接地在语义层上的 NL2SQL。**
 > 本文档随实施推进更新,末尾「进度日志」记录每一步。
 
@@ -178,3 +178,8 @@ agent 和已有的自进化闭环互相喂:
 | 2026-07-13 | M1 | 「分析」页展示执行结果 | ✅ 完成 | `Analyze.tsx` 加「回答」卡(高亮结论)+ `ExecutionView`(antd Table 结果 + 引擎/耗时/截断提示;未开执行显 info、真报错显 error);`types.ts` 加 `ExecutionResult` + `SqlSuggestion.execution/answer`;vite build 通过。⚠️ `mtbi_cli_executor` 的输出解析是**按约定 JSON 猜测**,接真实数仓前需核对 `mtbi-cli` 实际输出格式 |
 | 2026-07-13 | M1+ | NL2SQL 接引擎方言(修 Presto 语法) | ✅ 完成 | 实测生成的 `DATE_SUB(CURRENT_DATE,7)` 是 Spark/MySQL 味、Presto 不认。根因:生成 prompt 没告诉 LLM 目标引擎。加 `_DIALECT_HINTS`(Presto/Spark/Doris 各一份日期函数小抄,Presto 明确禁 `DATE_SUB`/`DATEDIFF`、给字符串分区列比较写法),`agent_sql_engine` 现同时流进 `generate_sql` 与 react prompt |
 | 2026-07-13 | M2 | 循环执行:run_sql 工具 + 自纠错 + 护栏 | ✅ 完成 | agent 循环真正会执行了。前端加「自动执行」Switch(逐次请求控制,`AskRequest.execute`);后端 `agent_execute_enabled` 保留为**部署级总闸**(按钮+总闸同真才跑)。loop 加 `run_sql` 工具:execute_sql 真跑→列名+样本行回喂;**报错回喂→agent 改 SQL 重试**(自纠错);`max_sql_runs` 护栏(默认 3);finalize 后基于成功执行 `interpret_result` 出 answer。react prompt 按 execute 条件性列 run_sql。chain 与 loop 统一由「按钮传不传 executor」控制。4 个 run_sql 循环单测(成功解释/报错自纠错/超预算被拒/执行关时拒绝)+ 全套 28 agent 测试绿;tsc+build 通过 |
+| 2026-07-14 | M1 | 核对真实 OneSQL CLI 协议并改造执行器 | ✅ 完成 | 用无表访问的 `SELECT 1` 和无效 `SELECT` 分别验证成功/失败协议：stdout 为 JSON 对象数组，stderr 携带 `queryId` 与错误，结果值可能为字符串。执行器改为严格解析对象数组、结构化保留 queryId、传递本地/远端超时、取消时回收子进程；未知输出不再伪装为成功结果。前端展示 queryId 摘要；真实执行器探针通过，PostgreSQL 全量 `304 passed`、Ruff/前端 build 通过。 |
+| 2026-07-14 | Eval | 建立首个真实 BI Agent 版本化基准并跑通 gold E2E | ✅ 基线完成 / 模型待恢复 | 新增 `bi_test_gameserver_login_v1` 5 题、准备/运行脚本与确定性评分器；修复显式英文表标识在关键词/混合排序中被权重淹没的问题。5/5 gold SQL 结构检查通过，首题经真实 OneSQL 执行并与精确预期结果一致。注意：gold 只验证接地→校验→执行→比对链路，不是模型准确率；当前 AIMana/Bedrock 因区域配置 HTTP 400 且无可用模型，恢复 provider 后需重跑真实 NL2SQL。全量 PostgreSQL `309 passed`、Ruff/前端 build 通过。 |
+| 2026-07-14 | Eval | 现有问答评估原生支持 `agent_chain/agent_loop` | ✅ 完成 | `EvalItem` 可选 `chat/agent_chain/agent_loop` 和默认关闭的只读执行；Chain 走固定 NL2SQL，Loop 复用分析页 ReAct、自纠错、最大步数与最大 SQL 次数护栏。候选表接入原召回率，改写词、SQL、循环步骤、校验、执行详情落入同一 PostgreSQL `EvalResult`。前端现有「问答评估」页可配置目标并查看 Agent 详情。第三方负责最终能力评测，内部 Eval 负责回归/定位/Review-Refine；独立 JSON benchmark 不再扩建第二套平台。PostgreSQL 全量 `312 passed`、Ruff/前端 build 通过。 |
+| 2026-07-14 | Eval | 对话批量导入先选择评测目标 | ✅ 完成 | 「从对话导入」弹窗可选择普通问答、Agent Chain 或 Agent Loop；Agent 批次可选只读执行，普通问答由后端强制关闭执行。解决整批默认导入为 chat 后需要逐题修改的问题。PostgreSQL 全量 `313 passed`、Ruff/前端 build 通过。 |
+| 2026-07-14 | Eval | 按 target 拆分评测标准与能力聚合 | ✅ 完成 | Chat 继续评回答质量/知识召回；Chain 确定性评选表、SQL 接地/校验、执行和结果；Loop 额外评动作、收敛、预算和自纠错。新增 `criteria/metrics/capability_scores` JSON 扩展点；前端按类型动态配置标准、逐项展示检查并分别绘制通过率，禁止把不同口径混成总均分。旧 avg/folder/recall 聚合只保留 Chat 兼容信号。PostgreSQL 全量 `314 passed`、Ruff/前端 build 通过。 |

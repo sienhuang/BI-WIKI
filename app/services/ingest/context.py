@@ -15,7 +15,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from app.domain.models import Page, Project, Source
+from app.domain.models import Project, Source
 from app.infra.storage.base import ObjectStore
 from app.infra.vectors.base import VectorStore
 from app.services.embedding import EmbeddingProvider

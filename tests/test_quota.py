@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest_asyncio
-
 from app.domain.models import Page, Source
 from app.services.auth.dev import DevAuthProvider
 

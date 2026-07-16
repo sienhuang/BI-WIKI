@@ -434,6 +434,8 @@ class SqlWikiRepository:
         - 逐 token 召回(中文 bigram / ASCII 词);这部分保证“召回”。
         - **整段精准匹配加权**:用 `exact_query`(通常是用户原始 query,未被改写打散)做连续子串匹配,
           标题完全相等 > 整段在标题 > 整段在正文,分数远超碎片累加 → 精准命中稳居前列。
+        - **标识符锚点**:查询里长度≥4、含字母的 ASCII token 命中标题/slug 时强加权；
+          显式点名 benchmark/gameserver 等资产标识应压过普通语义相关页。
           token 把词拆碎是为召回,精准匹配则把“整段命中”的页重新顶上来,二者互补。
         """
         tokens = tokenize(query)
@@ -482,6 +484,10 @@ class SqlWikiRepository:
                     score += 3.0   # 标题命中权重高
                 if t in body_l:
                     score += 1.0
+                # 明确资产标识(identity)优先于页面权威性(authority)。排除纯数字，避免日期年份
+                # 变成强锚；短词(如 dau)也不算，防常见业务词误触。
+                if len(t) >= 4 and any("a" <= ch <= "z" for ch in t) and t in title_l:
+                    score += 50.0
             # 整段精准匹配加权(压倒碎片累加):标题相等 ≫ 整段在标题 > 整段在正文
             if do_exact:
                 if title_l == eq:
