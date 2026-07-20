@@ -1,6 +1,7 @@
 import type {
   ChatEvent,
   Conversation,
+  AgentSkillMeta,
   EvalCriteria,
   EvalFolder,
   EvalItem,
@@ -278,10 +279,11 @@ export const api = {
     req<UserProfile>(`/projects/${pid}/profile`, { method: "PATCH", body: JSON.stringify(patch) }),
 
   // ── BI 分析 agent。mode: chain=固定链路 | agent=ReAct 循环;execute=是否自动执行 SQL ──
-  agentAsk: (pid: string, question: string, mode: "chain" | "agent" = "chain", execute = false, maxTables?: number) =>
+  listAgentSkills: (pid: string) => req<AgentSkillMeta[]>(`/projects/${pid}/agent/skills`),
+  agentAsk: (pid: string, question: string, mode: "chain" | "agent" = "chain", execute = false, maxTables?: number, skillId = "auto") =>
     req<SqlSuggestion>(`/projects/${pid}/agent/ask`, {
       method: "POST",
-      body: JSON.stringify({ question, mode, execute, max_tables: maxTables ?? null }),
+      body: JSON.stringify({ question, mode, execute, max_tables: maxTables ?? null, skill_id: skillId }),
     }),
 
   // ── 问答评估 ──

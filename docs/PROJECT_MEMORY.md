@@ -1,7 +1,7 @@
 # BI-WIKI 项目记忆
 
 > 用途：在不同 Codex session 之间传递稳定的项目背景、判断和决策。
-> 最近更新：2026-07-14（Asia/Shanghai）
+> 最近更新：2026-07-16（Asia/Shanghai）
 
 ## 项目定位
 
@@ -52,7 +52,7 @@ BI-WIKI 已经不只是一个 Wiki/RAG 项目。当前更准确的定位是：
 2026-07-14 已完成 PostgreSQL 测试基线治理：
 
 - 前端 `npm run build` 通过；主 JS 包约 2.44 MB（gzip 约 786 KB），后续可路由级拆包。
-- 真实 PostgreSQL 测试库下后端最新为 `314 passed`；Ruff 0 问题。
+- 真实 PostgreSQL 测试库下后端最新为 `317 passed`；Ruff 0 问题。
 - 测试优先读取显式 `TEST_DATABASE_URL`，未配置时兼容性回退为运行库名加 `_test`。
 - 测试执行任何 drop/create 前会硬校验：必须是 PostgreSQL、库名必须以 `_test` 结尾、
   测试 URL 不能等于运行 URL。
@@ -91,12 +91,61 @@ BI-WIKI 已经不只是一个 Wiki/RAG 项目。当前更准确的定位是：
 - 不同 target 的分数含义不同，前端趋势和运行记录按 `chat/agent_chain/agent_loop` 分别展示
   通过率，禁止混成“总均分”。旧 `avg_score/folder_scores/recall_rate` 仅继续承载 Chat 裁判与
   Chat Feedback 兼容信号，Agent 不混入弱类均分。
+- 已完成首个 BI Agent 运行时 Skill 纵切（不是 Codex `SKILL.md`）：定义 Skill 契约/注册表，
+  内置 `login_activity_analysis` v1。Loop 支持 `auto/none/显式 id` 选择；Skill 方法注入系统
+  Prompt，动作受 Skill 白名单约束，结果结构化记录 Skill id/version。分析页可选择并展示 Skill；
+  Eval 可配置运行 Skill、期望 Skill，并以 `skill_match` 确定性检查路由结果。
+- Loop 结果始终返回 Skill 路由状态，明确区分 `auto_matched`（自动命中）、`explicit`（显式
+  选择）、`disabled`（手动禁用）和 `no_match`（自动未命中并退化通用 Loop）；分析页即使未
+  接地或未产出 SQL 也会显示该状态，避免用户无法判断本次是否真正加载 Skill。
+- `login_activity_analysis` 规定登录活跃分析方法（时间/分区、角色唯一键、DAU 与登录次数区分、
+  区服拆解、空结果排查、证据化输出），不写死项目表/字段/指标口径，口径仍必须来自语义层。
+- Skill 第一阶段为代码内置且使用确定性触发词路由，无额外 LLM 路由成本。验证有效后再做数据库
+  版本化、项目覆盖、启停/审批和管理页面；不要在效果尚未验证时扩成大量 Skill。
 - 评测架构决策：第三方负责最终能力评估；项目内部以现有 PostgreSQL Eval 模块承担日常回归、
   历史趋势和 failure→Review/Refine。独立 JSON benchmark 不再扩建为第二套平台，只保留为临时
   开发调试/确定性链路探针，后续题目优先录入 Eval 的 Agent Chain 类型。
-- 本阶段完成后 PostgreSQL 全量 `314 passed`，Ruff、shell 语法与前端生产构建通过。
+- 本阶段完成后 PostgreSQL 全量 `317 passed`，Ruff、shell 语法与前端生产构建通过。
 - 本地 `.env` 第 12～20 行存在 python-dotenv 解析警告；未读取或记录其中内容，后续应由维护者
   检查其格式。HF Hub 未配置 token 的警告不影响本地向量模型加载。
+- 2026-07-16 已新增 `video/` Remotion 项目介绍视频：63 秒、1920×1080、30fps，覆盖语义生产线、
+  混合检索/图谱、Agent Loop + Skill、真实 OneSQL 指标、Eval→Review→Refine 飞轮和执行护栏。
+  可编辑源代码位于 `video/src/`，成片与封面位于 `video/out/`。视频后续改为 60fps 半帧插值，
+  降低弹跳和旋转幅度；音频改为 Flo 普通话单条连续旁白，并移除低频背景声，避免机械、压迫和
+  分段启停感。TypeScript 检查、关键帧视觉验收和 H.264 MP4 全量渲染均已通过。
+- 2026-07-17 另生成 Qwen3-TTS VoiceDesign 中文旁白的独立候选版本：单条音轨实测 72.32 秒，
+  镜头按相同比例延展至约 73 秒，成片为 `video/out/bi-wiki-qwen3-v1.mp4`。该版本不覆盖 Flo
+  版，待人工试听后决定采用哪一版；默认 Remotion `npm run render` 现导出 Qwen 版。
+- Qwen v1 的等比延展会令前几页在对应旁白结束前提前切换。2026-07-17 已根据音轨检测到的句末
+  停顿重定时八个分镜并全量导出 `video/out/bi-wiki-qwen3-v2-synced.mp4`；默认 `npm run render`
+  已改为此同步版本。
+- 2026-07-17 用户指出 Qwen v2 的静音检测对齐仍不满足“旁白与页面/字体直接对应”。因此放弃旧分镜
+  的修补，重建为 7 页、约 53 秒的 BI-WIKI 主链路视频：每页使用独立 Qwen3-TTS 音频，实测音频帧数
+  直接作为该页的 Remotion duration，消除跨页旁白漂移。成片为
+  `video/out/bi-wiki-rebuilt-qwen3.mp4`，生成脚本为 `video/scripts/generate_qwen_rebuild.py`；默认
+  `npm run render` 已指向重建版。TypeScript、H.264 全量渲染和 SQL 护栏页关键帧视觉抽检通过。
+- 重建版虽同步正确，但用户认为内容密度不及原 `bi-wiki-overview-with-audio.mp4`。因此 2026-07-17
+  恢复原八段丰富视觉（语义生产线、检索/图谱/血缘、Agent/Skill/OneSQL、Eval 飞轮、执行护栏与
+  品牌收束），为每页生成独立 Qwen3 音频并以实测帧数决定页面 duration。富内容成片为
+  `video/out/bi-wiki-rich-qwen3.mp4`，默认 `npm run render` 指向此版本；总长约 88 秒。
+- 2026-07-17 确认上述富内容候选使用 Qwen VoiceDesign 分段采样，会让各页独立抽取音色；不能作为
+  最终候选。当前改为每页从同一 Qwen 随机状态和同一声线描述开始采样，仍以实测音频帧数直接约束
+  页面时长。新独立成片为 `video/out/bi-wiki-rich-qwen3-seeded.mp4`（5,243 帧、约 87.4 秒），默认
+  `npm run render` 指向此版本；TypeScript 检查与 H.264 全量渲染已通过。旧版本均保留供人工试听。
+- 2026-07-17 用户试听后确认“同一随机状态”的 VoiceDesign 方案仍有明显分段感，因此不作为最终方案。
+  已下载并验证 Qwen3-TTS CustomVoice 固定 speaker `Vivian`，使用同一 speaker 重生八页完整文案；
+  每段前后静音实测不超过约 90ms，页面边界仍由实际音频帧数驱动。当前候选为
+  `video/out/bi-wiki-rich-qwen3-vivian.mp4`（6,393 帧、约 106.6 秒），默认 `npm run render` 指向它；
+  TypeScript 与 H.264 全量渲染均已通过。旧候选保留，等待人工试听确认。
+- 2026-07-17 用户继续指出固定 speaker 的逐段音频仍有“重新起句”的硬接感。最终策略改为一次
+  Qwen CustomVoice `Vivian` 连续生成完整八页旁白（106.24 秒），而非按页合成；八个视觉切换点
+  按该单条波形的自然句间停顿设置。当前候选为
+  `video/out/bi-wiki-rich-qwen3-vivian-continuous.mp4`（6,374 帧、约 106.2 秒），默认
+  `npm run render` 指向它；TypeScript 与 H.264 全量渲染均已通过。此前分段候选仅保留作历史对照。
+- 连续版首轮人工试听发现 01:08（第五页 Agent）仍在句子结束前切页；该停顿被误判。2026-07-17
+  已将该切点从 67.56 秒延至 70.62 秒，并同步修正后续页面时长，重渲染为
+  `video/out/bi-wiki-rich-qwen3-vivian-continuous-v2.mp4`；默认 `npm run render` 已指向 v2，
+  TypeScript 与 H.264 全量渲染通过。
 
 这些是当时工作树上的快照，不应永久视为事实；后续 session 应重新运行测试和静态检查确认。
 

@@ -51,6 +51,8 @@ class EvalCriteriaPayload(BaseModel):
     answer_min_score: float = Field(default=70, ge=0, le=100)
     expected_actions: list[str] = Field(default_factory=list)
     require_correction: bool = False
+    skill_id: str = "auto"
+    expected_skill: str | None = None
 
 
 class ItemCreate(BaseModel):

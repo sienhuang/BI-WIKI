@@ -17,6 +17,7 @@ from app.infra.vectors.base import VectorStore
 from app.services.agent.loop import run_agent_loop
 from app.services.agent.orchestrator import SqlSuggestion, suggest_sql
 from app.services.agent.sql_gateway import mtbi_cli_executor
+from app.services.agent.skills import get_skill_registry
 from app.services.chat import answer_once
 from app.services.embedding import EmbeddingProvider
 from app.services.eval.judge import judge_answer, judge_recall
@@ -123,6 +124,9 @@ def _agent_metrics(item: EvalItem, suggestion: SqlSuggestion, *, max_steps: int)
                 for step in steps
             )
             checks["self_correction"] = had_failure and bool(execution.get("ok"))
+        expected_skill = str(criteria.get("expected_skill") or "").strip()
+        if expected_skill:
+            checks["skill_match"] = suggestion.skill.get("id") == expected_skill
 
     failed = [name for name, ok in checks.items() if not ok]
     score = round(100 * sum(checks.values()) / len(checks), 2) if checks else 0.0
@@ -178,10 +182,16 @@ async def run_evaluation(
                     "executor": mtbi_cli_executor if it.agent_execute else None,
                 }
                 if it.target == "agent_loop":
+                    skill_selection = str(it.criteria.get("skill_id") or "auto")
+                    skill = get_skill_registry().resolve(
+                        skill_selection, it.question,
+                    )
                     suggestion = await run_agent_loop(
                         **common,
                         max_steps=settings.agent_max_steps,
                         max_sql_runs=settings.agent_max_sql_runs,
+                        skill=skill,
+                        skill_selection=skill_selection,
                     )
                 else:
                     suggestion = await suggest_sql(**common)

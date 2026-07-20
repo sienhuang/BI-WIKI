@@ -11,6 +11,7 @@ import json
 from app.config import get_settings
 from app.domain.models import Page
 from app.services.agent.loop import run_agent_loop
+from app.services.agent.skills import get_skill_registry
 from app.services.ingest.prompt_registry import PromptRegistry
 from app.services.llm.client import config_from_settings
 
@@ -95,6 +96,7 @@ async def test_loop_hits_max_steps_without_finalize(repo, vectors, embedder, pro
                      [_act("search_tables", query="x")], max_steps=3)
     assert res.sql == "" and len(res.steps) == 3
     assert res.validation["ok"] is False
+    assert res.skill == {"matched": False, "selection": "none", "reason": "disabled"}
 
 
 async def test_loop_parse_error_then_recovers(repo, vectors, embedder, project_id):
@@ -105,6 +107,30 @@ async def test_loop_parse_error_then_recovers(repo, vectors, embedder, project_i
     ])
     assert any(s["action"] == "(parse_error)" for s in res.steps)
     assert res.sql == "SELECT 1 LIMIT 1"
+
+
+async def test_loop_loads_skill_into_prompt_and_result(repo, vectors, embedder, project_id):
+    skill = get_skill_registry().get("login_activity_analysis")
+    assert skill is not None
+    seen = {}
+
+    async def fake(config, messages):
+        seen["system"] = messages[0].content
+        return _act("finalize", sql="SELECT 1 LIMIT 1", explanation="完成")
+
+    res = await run_agent_loop(
+        repo=repo, vectors=vectors, embedder=embedder,
+        llm_complete=fake, llm_config=config_from_settings(),
+        prompts=PromptRegistry(repo), project_id=project_id,
+        question="登录 DAU", max_tables=5, row_limit=100, max_steps=2,
+        skill=skill, skill_selection="login_activity_analysis",
+    )
+    assert "已加载分析 Skill" in seen["system"]
+    assert "角色唯一键" in seen["system"]
+    assert res.skill["id"] == "login_activity_analysis"
+    assert res.skill["version"] == 1
+    assert res.skill["matched"] is True
+    assert res.skill["reason"] == "explicit"
 
 
 # ── run_sql:循环内真跑 + 自纠错 + 护栏(fake executor,不碰真实数仓)──

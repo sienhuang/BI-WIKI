@@ -9,7 +9,7 @@ import {
 } from "@ant-design/icons"
 import * as echarts from "echarts"
 import { api } from "../api/client"
-import type { EvalCriteria, EvalFolder, EvalItem, EvalRun, EvalResult, EvalTarget } from "../api/types"
+import type { AgentSkillMeta, EvalCriteria, EvalFolder, EvalItem, EvalRun, EvalResult, EvalTarget } from "../api/types"
 import { useStore } from "../store"
 
 const STATUS_COLOR: Record<string, string> = {
@@ -70,6 +70,9 @@ function EvalSet({ projectId }: { projectId: string }) {
   const [answerMinScore, setAnswerMinScore] = useState(70)
   const [expectedActions, setExpectedActions] = useState<string[]>([])
   const [requireCorrection, setRequireCorrection] = useState(false)
+  const [skills, setSkills] = useState<AgentSkillMeta[]>([])
+  const [skillId, setSkillId] = useState("auto")
+  const [expectedSkill, setExpectedSkill] = useState<string | undefined>(undefined)
   const [fid, setFid] = useState<string | undefined>(undefined)
   // 金标页选择器:按标题/slug 远程搜项目页面,避免凭空填 slug
   const [pageOpts, setPageOpts] = useState<{ value: string; label: string }[]>([])
@@ -91,7 +94,11 @@ function EvalSet({ projectId }: { projectId: string }) {
       setLoading(false)
     }
   }
-  useEffect(() => { loadFolders() /* eslint-disable-next-line */ }, [projectId])
+  useEffect(() => {
+    loadFolders()
+    api.listAgentSkills(projectId).then(setSkills).catch(() => setSkills([]))
+    /* eslint-disable-next-line */
+  }, [projectId])
   useEffect(() => { loadItems() /* eslint-disable-next-line */ }, [projectId, sel])
 
   const total = useMemo(() => folders.reduce((a, f) => a + f.item_count, 0), [folders])
@@ -129,6 +136,7 @@ function EvalSet({ projectId }: { projectId: string }) {
     setEditing(null); setQ(""); setTarget("chat"); setAgentExecute(false); setRef(""); setExp([]); setGoal("")
     setRequiredSqlTerms([]); setForbiddenSqlTerms([]); setExpectedResult(""); setAnswerMinScore(70)
     setExpectedActions([]); setRequireCorrection(false)
+    setSkillId("auto"); setExpectedSkill(undefined)
     setFid(sel !== "全部" ? sel : defaultFid)
     searchPages("")
     setEditOpen(true)
@@ -143,6 +151,8 @@ function EvalSet({ projectId }: { projectId: string }) {
     setAnswerMinScore(it.criteria?.answer_min_score ?? 70)
     setExpectedActions(it.criteria?.expected_actions ?? [])
     setRequireCorrection(it.criteria?.require_correction ?? false)
+    setSkillId(it.criteria?.skill_id ?? "auto")
+    setExpectedSkill(it.criteria?.expected_skill ?? undefined)
     setFid(it.folder_id ?? defaultFid)
     searchPages("")
     setEditOpen(true)
@@ -167,6 +177,8 @@ function EvalSet({ projectId }: { projectId: string }) {
       if (target === "agent_loop") {
         criteria.expected_actions = expectedActions
         criteria.require_correction = requireCorrection
+        criteria.skill_id = skillId
+        criteria.expected_skill = expectedSkill ?? null
       }
     }
     const base: { question: string; target: EvalTarget; agent_execute: boolean; reference_answer: string | null; expected_slugs: string[]; recall_goal: string | null; criteria: EvalCriteria; folder_id?: string } = {
@@ -372,6 +384,21 @@ function EvalSet({ projectId }: { projectId: string }) {
         )}
         {target === "agent_loop" && (
           <>
+            <div style={{ margin: "12px 0 8px" }}>运行时 Skill</div>
+            <Select
+              style={{ width: "100%" }} value={skillId} onChange={setSkillId}
+              options={[
+                { value: "auto", label: "自动选择 Skill" },
+                { value: "none", label: "不使用 Skill（通用 Loop）" },
+                ...skills.map((skill) => ({ value: skill.id, label: `${skill.name} · v${skill.version}` })),
+              ]}
+            />
+            <div style={{ margin: "12px 0 8px" }}>期望选中的 Skill(可选,用于路由评测)</div>
+            <Select
+              allowClear style={{ width: "100%" }} value={expectedSkill} onChange={setExpectedSkill}
+              options={skills.map((skill) => ({ value: skill.id, label: `${skill.name} · v${skill.version}` }))}
+              placeholder="留空不检查 Skill 路由；选择后产生 skill_match 检查"
+            />
             <div style={{ margin: "12px 0 8px" }}>预期使用的循环动作(可选)</div>
             <Select
               mode="multiple" style={{ width: "100%" }} value={expectedActions}
@@ -724,6 +751,20 @@ function RunResults({ run, results }: { run: EvalRun; results: EvalResult[] }) {
                     <div style={{ fontSize: 12, marginTop: 6 }}>
                       {r.details?.rewritten_query && (
                         <div><span className="muted">改写检索词:</span> {r.details.rewritten_query}</div>
+                      )}
+                      {r.details?.skill?.id && (
+                        <div style={{ marginTop: 4 }}>
+                          <span className="muted">已加载 Skill:</span>{" "}
+                          <Tag color="purple">{r.details.skill.name} · v{r.details.skill.version}</Tag>
+                          <span className="muted">
+                            {r.details.skill.selection === "auto" ? "自动命中" : "显式选择"}
+                          </span>
+                        </div>
+                      )}
+                      {r.target === "agent_loop" && r.details?.skill && !r.details.skill.matched && (
+                        <div className="muted" style={{ marginTop: 4 }}>
+                          Skill: {r.details.skill.reason === "disabled" ? "手动禁用，使用通用 Loop" : "自动未命中，使用通用 Loop"}
+                        </div>
                       )}
                       {!!r.details?.tables?.length && (
                         <div style={{ marginTop: 4 }}>

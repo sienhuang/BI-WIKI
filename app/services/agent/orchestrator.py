@@ -39,6 +39,7 @@ class SqlSuggestion:
     steps: list[dict] = field(default_factory=list)   # agent 模式:每步 thought/action/观察摘要
     execution: dict = field(default_factory=dict)     # M1:QueryResult.as_dict();未执行为空
     answer: str = ""             # M1:基于真实返回数字的回答;未执行为空
+    skill: dict = field(default_factory=dict)         # Loop:本次加载的 Skill id/version；未使用为空
 
     def as_dict(self) -> dict:
         return asdict(self)

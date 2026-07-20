@@ -13,6 +13,20 @@ def fake_llm(reply: str):
     return _call
 
 
+async def test_agent_skills_api(client, project_id):
+    pid = str(project_id)
+    listed = await client.get(f"/api/v1/projects/{pid}/agent/skills")
+    assert listed.status_code == 200
+    assert listed.json()[0]["id"] == "login_activity_analysis"
+    assert listed.json()[0]["version"] == 1
+
+    invalid = await client.post(
+        f"/api/v1/projects/{pid}/agent/ask",
+        json={"question": "登录 DAU", "mode": "agent", "skill_id": "missing"},
+    )
+    assert invalid.status_code == 400
+
+
 async def test_eval_items_crud(client, project_id):
     pid = str(project_id)
     # 加题

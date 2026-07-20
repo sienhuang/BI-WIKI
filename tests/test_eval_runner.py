@@ -44,12 +44,14 @@ def test_agent_metrics_are_target_specific():
         "criteria": {
             "expected_actions": ["run_sql", "finalize"],
             "require_correction": True,
+            "expected_skill": "login_activity_analysis",
         },
     })
     loop = SqlSuggestion(
         question="Q", rewritten_query="", grounded=True,
         tables=[{"slug": "bi_test.login"}], sql="SELECT 1 LIMIT 1",
         validation={"ok": True}, execution={"ok": True}, mode="agent",
+        skill={"id": "login_activity_analysis", "version": 1},
         steps=[
             {"step": 1, "action": "run_sql", "observation": "执行失败:语法错误"},
             {"step": 2, "action": "run_sql", "observation": "跑通 1 行"},
@@ -60,6 +62,7 @@ def test_agent_metrics_are_target_specific():
     assert loop_metrics["checks"]["expected_actions"] is True
     assert loop_metrics["checks"]["self_correction"] is True
     assert loop_metrics["checks"]["within_step_budget"] is True
+    assert loop_metrics["checks"]["skill_match"] is True
 
 
 async def test_run_evaluation_recall_glob_and_nl(session_factory, project_id, monkeypatch):

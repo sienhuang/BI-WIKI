@@ -1,12 +1,12 @@
-import { useState } from "react"
-import { Button, Card, Input, Space, Tag, Alert, message, Typography, Empty, Segmented, Tooltip, Table, Switch } from "antd"
+import { useEffect, useState } from "react"
+import { Button, Card, Input, Space, Tag, Alert, message, Typography, Empty, Segmented, Tooltip, Table, Switch, Select } from "antd"
 import {
   ConsoleSqlOutlined, CopyOutlined, CheckCircleOutlined, WarningOutlined,
   SearchOutlined, ReadOutlined, SafetyCertificateOutlined, FlagOutlined,
   QuestionCircleOutlined, BranchesOutlined, ThunderboltOutlined, BulbOutlined, PlayCircleOutlined,
 } from "@ant-design/icons"
 import { api } from "../api/client"
-import type { SqlSuggestion, AgentStep, ExecutionResult } from "../api/types"
+import type { AgentSkillMeta, SqlSuggestion, AgentStep, ExecutionResult } from "../api/types"
 import { useStore } from "../store"
 
 const { TextArea } = Input
@@ -123,8 +123,15 @@ export default function Analyze() {
   const [question, setQuestion] = useState("")
   const [mode, setMode] = useState<Mode>("chain")
   const [execute, setExecute] = useState(false)
+  const [skills, setSkills] = useState<AgentSkillMeta[]>([])
+  const [skillId, setSkillId] = useState("auto")
   const [loading, setLoading] = useState(false)
   const [res, setRes] = useState<SqlSuggestion | null>(null)
+
+  useEffect(() => {
+    if (!projectId) { setSkills([]); return }
+    api.listAgentSkills(projectId).then(setSkills).catch(() => setSkills([]))
+  }, [projectId])
 
   const ask = async () => {
     if (!projectId) return
@@ -136,7 +143,7 @@ export default function Analyze() {
     setLoading(true)
     setRes(null)
     try {
-      setRes(await api.agentAsk(projectId, q, mode, execute))
+      setRes(await api.agentAsk(projectId, q, mode, execute, undefined, skillId))
     } catch (e) {
       message.error(String(e))
     } finally {
@@ -197,6 +204,30 @@ export default function Analyze() {
         默认<b>只生成、不执行</b>;开启只读执行后(需通过静态校验)会跑数并基于真实数字作答。
       </p>
 
+      {mode === "agent" && (
+        <Space style={{ marginBottom: 12 }} wrap>
+          <span className="muted">分析 Skill:</span>
+          <Select
+            size="small"
+            style={{ minWidth: 240 }}
+            value={skillId}
+            onChange={setSkillId}
+            options={[
+              { value: "auto", label: "自动选择 Skill" },
+              { value: "none", label: "不使用 Skill（通用 Loop）" },
+              ...skills.map((skill) => ({
+                value: skill.id,
+                label: `${skill.name} · v${skill.version}`,
+                title: skill.description,
+              })),
+            ]}
+          />
+          <Tooltip title="自动模式按问题触发词确定性匹配；没有命中时退化为通用 Loop。">
+            <QuestionCircleOutlined className="muted" />
+          </Tooltip>
+        </Space>
+      )}
+
       <Space.Compact style={{ width: "100%", marginBottom: 16 }}>
         <TextArea
           value={question}
@@ -214,6 +245,28 @@ export default function Analyze() {
           {execute ? "生成并执行" : "生成 SQL"}
         </Button>
       </Space.Compact>
+
+      {res?.mode === "agent" && res.skill && (
+        <Alert
+          style={{ marginBottom: 16 }}
+          type={res.skill.matched ? "success" : res.skill.reason === "no_match" ? "warning" : "info"}
+          showIcon
+          message={
+            res.skill.matched
+              ? <Space>本次已使用 Skill <Tag color="purple">{res.skill.name} · v{res.skill.version}</Tag></Space>
+              : res.skill.reason === "disabled"
+                ? "本次未使用 Skill（手动选择了通用 Loop）"
+                : "自动路由未命中 Skill，本次使用通用 Loop"
+          }
+          description={
+            res.skill.matched
+              ? `${res.skill.selection === "auto" ? "自动命中" : "显式选择"} · ${res.skill.description ?? ""}`
+              : res.skill.reason === "disabled"
+                ? "分析过程没有注入任何专业 Skill 方法。"
+                : "当前问题没有匹配到已注册 Skill，Agent 仍会使用通用 ReAct 流程继续分析。"
+          }
+        />
+      )}
 
       {res && !res.grounded && (
         <Space direction="vertical" style={{ width: "100%" }} size="middle">

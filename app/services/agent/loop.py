@@ -27,6 +27,7 @@ from app.infra.otel import traced
 from app.infra.vectors.base import VectorStore
 from app.services.agent.nl2sql import interpret_result, validate_sql
 from app.services.agent.orchestrator import SqlSuggestion
+from app.services.agent.skills.models import AgentSkill
 from app.services.agent.sql_gateway import SqlExecutor, execute_sql
 from app.services.agent.tools import (
     GroundedTable,
@@ -76,6 +77,8 @@ async def run_agent_loop(
     max_steps: int,
     executor: SqlExecutor | None = None,   # 传了且开总闸 → agent 可用 run_sql 真跑
     max_sql_runs: int = 3,
+    skill: AgentSkill | None = None,
+    skill_selection: str = "none",
 ) -> SqlSuggestion:
     """跑 ReAct 循环。executor=None(或总闸关)→ 只出候选 SQL;否则 agent 可 run_sql 真跑并自纠错。"""
     span = trace.get_current_span()
@@ -89,12 +92,16 @@ async def run_agent_loop(
     last_exec = None   # 最近一次**成功**的执行结果(QueryResult),供 finalize 后解释
     last_run = None    # 最近一次执行(成功或失败),用于把失败也浮到顶部(如 403 权限)
     span.set_attribute("agent.allow_exec", allow_exec)
+    span.set_attribute("agent.skill_id", skill.id if skill else "")
+    span.set_attribute("agent.skill_version", skill.version if skill else 0)
 
     sys_prompt = await prompts.render(
         project_id, "react",
         {"row_limit": row_limit, "engine": get_settings().agent_sql_engine, "execute": allow_exec},
         "agent",
     )
+    if skill is not None:
+        sys_prompt += skill.prompt_block()
     messages: list[ChatMessage] = [
         ChatMessage(role=Role.system, content=sys_prompt),
         ChatMessage(role=Role.user, content=f"分析问题:{question}"),
@@ -116,6 +123,13 @@ async def run_agent_loop(
         ainput = act.get("action_input") or {}
         thought = str(act.get("thought") or "")
         step_rec = {"step": i + 1, "thought": thought, "action": name, "action_input": ainput}
+
+        if skill is not None and skill.allowed_actions and name not in skill.allowed_actions:
+            obs = {"error": f"当前 Skill 不允许动作:{name}"}
+            step_rec["observation"] = "Skill 动作约束拒绝"
+            messages.append(ChatMessage(role=Role.user, content=_obs(obs)))
+            steps.append(step_rec)
+            continue
 
         if name == "finalize":
             final_sql = str(ainput.get("sql") or "").strip()
@@ -223,4 +237,17 @@ async def run_agent_loop(
         validation=(v.as_dict() if v else {"ok": False, "notes": ["未产出 SQL"]}),
         grounded=bool(known), mode="agent", steps=steps,
         execution=execution, answer=answer,
+        skill=(
+            {
+                **skill.as_dict(),
+                "matched": True,
+                "selection": skill_selection,
+                "reason": "auto_matched" if skill_selection == "auto" else "explicit",
+            }
+            if skill else {
+                "matched": False,
+                "selection": skill_selection,
+                "reason": "disabled" if skill_selection in {"", "none"} else "no_match",
+            }
+        ),
     )

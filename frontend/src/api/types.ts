@@ -201,6 +201,8 @@ export interface EvalCriteria {
   answer_min_score?: number
   expected_actions?: string[]
   require_correction?: boolean
+  skill_id?: string
+  expected_skill?: string | null
 }
 
 export interface EvalItem {
@@ -269,6 +271,7 @@ export interface EvalResult {
     tables?: { slug: string; title: string; score: number; has_semantics: boolean }[]
     sql?: string
     explanation?: string
+    skill?: AgentSkillRoute
     steps?: { step: number; thought?: string; action: string; action_input?: Record<string, unknown>; observation?: string; raw?: string }[]
     validation?: { ok?: boolean; notes?: string[] }
     execution?: Partial<ExecutionResult> & { preview_truncated?: boolean }
@@ -410,6 +413,20 @@ export interface AgentStep {
   observation?: string
   raw?: string                         // parse_error 时保留原始输出片段
 }
+export interface AgentSkillMeta {
+  id: string
+  name: string
+  version: number
+  description: string
+  triggers: string[]
+  allowed_actions: string[]
+  tags: string[]
+}
+export interface AgentSkillRoute extends Partial<AgentSkillMeta> {
+  matched?: boolean
+  selection?: string
+  reason?: "auto_matched" | "explicit" | "disabled" | "no_match"
+}
 // M1 只读执行结果(未执行时 execution 为空对象、answer 为空串)
 export interface ExecutionResult {
   ok: boolean
@@ -435,4 +452,5 @@ export interface SqlSuggestion {
   steps: AgentStep[]                   // agent 模式:每步摘要;chain 模式为空
   execution?: ExecutionResult          // M1:执行结果;未执行为 {} / undefined
   answer?: string                      // M1:基于真实数字的回答;未执行为空
+  skill?: AgentSkillRoute              // Loop Skill 路由结果；含命中/禁用/未命中状态
 }

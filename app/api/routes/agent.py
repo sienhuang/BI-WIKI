@@ -23,6 +23,7 @@ from app.config import get_settings
 from app.domain.repository import WikiRepository
 from app.services.agent.loop import run_agent_loop
 from app.services.agent.orchestrator import suggest_sql
+from app.services.agent.skills import get_skill_registry
 from app.services.agent.sql_gateway import mtbi_cli_executor
 from app.services.ingest.prompt_registry import PromptRegistry
 from app.services.llm.client import config_from_settings
@@ -39,6 +40,7 @@ class AskRequest(BaseModel):
     mode: str = "chain"          # chain=固定链路(一发)| agent=ReAct 多轮循环
     execute: bool = False        # 前端「自动执行」:是否真跑 SQL(仍受后端 agent_execute_enabled 总闸)
     max_tables: int | None = None
+    skill_id: str = "auto"       # 仅 agent loop:auto|none|具体 Skill id
 
 
 class SqlSuggestionOut(BaseModel):
@@ -53,6 +55,18 @@ class SqlSuggestionOut(BaseModel):
     steps: list[dict]
     execution: dict = {}     # M1:执行结果(列/行/是否截断/错误);未执行为空
     answer: str = ""         # M1:基于真实数字的回答;未执行为空
+    skill: dict = {}          # Loop 实际加载的 Skill 元数据；未命中/禁用为空
+
+
+@router.get("/agent/skills", response_model=list[dict])
+async def list_agent_skills(
+    project_id: UUID,
+    repo: WikiRepository = Depends(get_repo),
+) -> list[dict]:
+    """列出当前可供 Loop Agent 使用的运行时 Skill。"""
+    if await repo.get_project(project_id) is None:
+        raise HTTPException(status_code=404, detail="project not found")
+    return [skill.as_dict() for skill in get_skill_registry().list()]
 
 
 @router.post("/agent/ask", response_model=SqlSuggestionOut)
@@ -85,10 +99,16 @@ async def agent_ask(
     # 前端「自动执行」勾选才传执行器;是否真跑再由后端总闸 + 静态校验在 execute_sql 内把关
     executor = mtbi_cli_executor if body.execute else None
     if body.mode == "agent":
+        registry = get_skill_registry()
+        skill = registry.resolve(body.skill_id, body.question)
+        if body.skill_id not in {"", "auto", "none"} and skill is None:
+            raise HTTPException(status_code=400, detail=f"unknown skill:{body.skill_id}")
         # 循环:agent 可用 run_sql 真跑并自纠错(带 max_sql_runs 护栏)
         result = await run_agent_loop(
             **common, max_steps=s.agent_max_steps,
             executor=executor, max_sql_runs=s.agent_max_sql_runs,
+            skill=skill,
+            skill_selection=body.skill_id,
         )
     else:
         result = await suggest_sql(**common, executor=executor)
